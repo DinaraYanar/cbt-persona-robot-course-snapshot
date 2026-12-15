@@ -1,0 +1,184 @@
+/* "My page". It uses the supervisor's page styles (team.css) and adds:
+   1. the greeting
+   2. the small count next to a heading
+   3. a task row: a mark, what to do, which one, and a button or a word on the right
+   4. the row of the sessions block */
+
+/* 1. The greeting */
+.home-hello {
+  margin: var(--space-6) 0 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 32px;
+  line-height: 1.2;
+}
+
+/* 2. "3 pending · 2 done" next to a heading */
+.heading-count {
+  margin-left: var(--space-4);
+  color: var(--ink-muted);
+  letter-spacing: 0.04em;
+}
+
+/* A link that looks like a quiet button */
+a.quiet-button,
+a.admit {
+  display: inline-block;
+  text-decoration: none;
+}
+
+/* 3. A task row */
+.task-mark {
+  width: 1.2em;
+  text-align: center;
+  color: var(--ink-muted);
+}
+
+.task-label {
+  font-weight: 500;
+}
+
+/* A task that can be opened now (any order since 5 Dec 2026) */
+.row.task-open {
+  border-color: var(--teal);
+  border-left-width: 6px;
+}
+
+.row.task-open .task-mark {
+  color: var(--teal);
+}
+
+/* A finished task steps back */
+.row.task-done {
+  background: transparent;
+}
+
+.row.task-done .task-label,
+.row.task-done .row-detail {
+  color: var(--ink-muted);
+  font-weight: 400;
+}
+
+.task-state {
+  color: var(--ink-muted);
+}
+
+/* 4. The sessions block: a berry edge when a participant needs a human */
+.sessions-row.needs-human {
+  border-color: var(--berry);
+  border-left-width: 6px;
+}
+
+/* --- 5. In the mood of the public pages (27 Nov). The common part (top row, soft rows,
+   labels between thin lines, round buttons) is in team.css; here only what is my page's own. --- */
+
+/* The greeting: large, in the display font, with one quiet line under it */
+.home-main .home-hello {
+  margin: var(--space-10) 0 var(--space-2);
+  font-size: clamp(36px, 4vw, 52px);
+  line-height: 1.1;
+}
+
+.home-sub {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 22px;
+  color: var(--ink-muted);
+}
+
+/* An open task stands out: white, with a teal edge */
+.home-main .row.task-open {
+  background: var(--surface-raised);
+  box-shadow: inset 6px 0 0 var(--teal), 0 1px 0 var(--line);
+}
+
+.home-main .row.task-done {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.home-main .sessions-row.needs-human {
+  background: var(--surface-raised);
+  box-shadow: inset 6px 0 0 var(--berry);
+}
+
+/* Change password: a soft card under the settings */
+.home-main .change-password {
+  margin-top: var(--space-4);
+  padding: var(--space-6);
+  border-radius: var(--radius-lg);
+  background: var(--surface-soft);
+}
+
+.home-main .field {
+  display: block;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.home-main .field input {
+  margin-top: 6px;
+  font-weight: 400;
+}
+
+/* «Start again» on one's own «Play the client» (6 Dec 2026): a line under the row, with the reason */
+.restart-form {
+  flex-basis: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.restart-why {
+  flex: 1 1 16rem;
+  min-width: 0;
+  padding: var(--space-2) var(--space-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+}
+
+/* The calendar (12 Dec 2026) */
+.calendar-tools { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-2); }
+.calendar-tools a.quiet-button { text-decoration: none; display: inline-flex; align-items: center; }
+.calendar-link-box { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; margin-top: var(--space-2); }
+.calendar-link-box .row-detail { flex: 1 1 100%; margin: 0; }
+.calendar-link-url { flex: 1 1 320px; font: inherit; font-size: 0.85rem; padding: 6px 8px; border: 1px solid var(--line); border-radius: var(--radius-sm); }
+
+/* My page as a summary (13 Dec 2026): one card per tab; a card that needs me has a berry edge */
+.summary-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: var(--space-4);
+  margin: var(--space-6) 0 var(--space-8);
+}
+.summary-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4) var(--space-5, 20px);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface-raised);
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+.summary-card[hidden] { display: none; }
+.summary-card:hover, .summary-card:focus-visible { border-color: var(--ink-muted); transform: translateY(-1px); }
+.summary-card.card-needs-me { border-left-color: var(--berry); }
+.card-title { font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-muted); }
+.card-number { font-family: var(--font-display); font-weight: 700; font-size: 34px; line-height: 1.1; }
+.card-needs-me .card-number { color: var(--berry); }
+.card-text { flex: 1; font-size: 15px; line-height: 1.45; }
+.card-go { font-size: 14px; color: var(--ink-muted); }
+.summary-card:hover .card-go { color: inherit; }
+
+/* The address for «Forgot your password?» (13 Dec 2026) */
+.my-email-form { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; margin-left: auto; }
+.my-email-input { min-width: 16rem; padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px; font: inherit; }
+

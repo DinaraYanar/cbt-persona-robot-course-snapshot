@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- The main fonts at once, before the styles ask for them (no flash of a stand-in font) -->
+  <link rel="preload" href="fonts/nunito-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/nunito-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/playfair-display-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <title>Calendar · Sessions · CBT Persona Robot</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="icon" href="img/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/team.css">
+  <link rel="stylesheet" href="css/schedule.css">
+  <link rel="stylesheet" href="css/calendar.css">
+  <script src="js/team-nav.js" defer></script>
+  <script src="js/ask.js" defer></script>
+  <script src="js/info.js" defer></script>
+  <script src="js/calendar.js" defer></script>
+  <script src="js/alerts.js" defer></script>
+  <script src="js/supervising.js" defer></script>
+  <link rel="stylesheet" href="css/report.css">
+  <script src="js/report.js" defer></script>
+</head>
+<body class="team-page">
+
+  <!-- The week at a glance (Dinara, 11 Dec 2026): who is booked when, and who supervises, as in a
+       calendar. Only to look at: booking, moving and «Volunteer to supervise» stay on the Schedule.
+       It reads what the Schedule and Availability sub-tabs read; nothing new is stored.
+       Number (P001), session, language and mode only: no participant code, never the condition. -->
+
+  <header class="site-top">
+    <nav class="top-links" aria-label="Team pages">
+      <a class="pill" href="home.html">My page</a>
+      <a class="pill pill-current" href="team.html" aria-current="page">Sessions</a>
+    </nav>
+
+    <a class="site-mark" href="home.html">
+      <img src="img/logo-mark.svg" alt="" width="64" height="64">
+      <span class="site-name">CBT Persona Robot</span>
+    </a>
+
+    <div class="top-right">
+      <button class="pill logout" type="button">Log out</button>
+    </div>
+  </header>
+
+  <main class="team-main schedule-main calendar-main">
+    <!-- alerts.js: the browser plays sound only after a click on the page -->
+    <p class="sound-hint" hidden>Alert sounds start after your first click on this page.</p>
+    <p class="team-problem" role="alert" hidden></p>
+
+    <!-- A sub-tab of Sessions: while it is open, your sessions stay supervised (js/supervising.js) -->
+    <h1 data-info="Six sub-tabs. Supervision: who waits and who is in a session now. Schedule: the booked times, as a list or as a calendar week. Availability: when the team can supervise; participants book from it. Requests: times participants asked for. Flags: every flag of the helpers and the team's decision on it. Ended: finished sessions. While any of them is open, your sessions count as supervised." class="home-hello">Sessions</h1>
+    <div class="subtabs" role="tablist" aria-label="Sessions">
+      <a class="pill subtab" href="team.html" role="tab" aria-selected="false">Supervision</a>
+      <a class="pill subtab schedule-subtab pill-current" href="schedule.html" role="tab" aria-selected="true" aria-current="page">Schedule</a>
+      <a class="pill subtab" href="availability.html" role="tab" aria-selected="false">Availability</a>
+      <a class="pill subtab" href="requests.html" role="tab" aria-selected="false">Requests</a>
+      <a class="pill subtab" href="flags.html" role="tab" aria-selected="false">Flags</a>
+      <a class="pill subtab" href="team.html#ended" role="tab" aria-selected="false">Ended</a>
+    </div>
+    <!-- Schedule and Calendar are one sub-tab with two views (Dinara, 13 Dec 2026: «как в notion»); the last view is
+         remembered in this browser (js/team-nav.js) -->
+    <div class="view-switch" role="group" aria-label="View">
+      <a class="pill view-pill" href="schedule.html" data-view="list">List</a>
+      <a class="pill view-pill pill-current" href="calendar.html" data-view="calendar" aria-current="page">Calendar</a>
+    </div>
+    <p class="home-sub">The booked sessions of a week and who supervises them, over the team's free times. Turkey time. Click a session to volunteer, take it over or give it up.</p>
+    <!-- Your sessions in your own calendar (12 Dec 2026, as on My page): a file, or a personal link that a calendar follows -->
+    <div class="calendar-tools">
+      <a class="quiet-button" href="/api/team/calendar.ics" download>Add my sessions to my calendar (file)</a>
+      <button class="quiet-button calendar-link-show" type="button">Calendar link (subscribe)</button>
+    </div>
+    <div class="calendar-link-box" hidden>
+      <p class="row-detail">In Google Calendar: «Other calendars» → «+» → «From URL», paste this link. Google refreshes it every few hours; a moved session also comes to you by letter. The link is personal, like a password: do not share it.</p>
+      <input class="calendar-link-url" type="text" readonly>
+      <button class="quiet-button calendar-link-copy" type="button">Copy</button>
+      <button class="quiet-button calendar-link-new" type="button">New link (the old one stops working)</button>
+    </div>
+
+    <section class="team-section">
+      <div class="cal-bar">
+        <button class="pill cal-prev" type="button" aria-label="Previous week">‹</button>
+        <button class="pill cal-today" type="button">This week</button>
+        <button class="pill cal-next" type="button" aria-label="Next week">›</button>
+        <h2 data-info="Each block is one booked session: the participant's number, the session, the language and text or voice, and the supervisor (each supervisor has a colour). A red dashed block has no supervisor yet. The pale stripes behind are the team's free times from Availability. Click a block to see more." class="team-heading cal-title"><span class="cal-title-text"></span></h2>
+        <label class="cal-mine"><input class="only-mine" type="checkbox"> Only mine</label>
+      </div>
+      <div class="cal-legend"></div>
+      <div class="cal-scroll">
+        <div class="cal-grid" role="grid" aria-label="Sessions of the week"></div>
+      </div>
+      <div class="cal-detail" role="dialog" aria-live="polite" hidden>
+        <button class="quiet-button cal-detail-close" type="button">Close</button>
+        <dl class="cal-detail-list"></dl>
+      </div>
+    </section>
+
+    <section class="team-section cal-open-section" hidden>
+      <h2 data-info="Sessions booked for «any time until cancelled» (test participants): they have no place in the week." class="team-heading">Any time until cancelled</h2>
+      <ul class="rows cal-open-rows"></ul>
+    </section>
+  </main>
+
+</body>
+</html>

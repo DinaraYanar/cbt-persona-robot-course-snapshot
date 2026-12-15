@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- The main fonts at once, before the styles ask for them (no flash of a stand-in font) -->
+  <link rel="preload" href="fonts/nunito-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/nunito-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/playfair-display-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <title>Applications · CBT Persona Robot</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="icon" href="img/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/team.css">
+  <link rel="stylesheet" href="css/notes.css">
+  <script src="js/team-nav.js" defer></script>
+  <script src="js/ask.js" defer></script>
+  <script src="js/info.js" defer></script>
+  <script src="js/applications.js" defer></script>
+  <link rel="stylesheet" href="css/report.css">
+  <script src="js/report.js" defer></script>
+</head>
+<body class="team-page">
+
+  <!-- The «I want to take part» applications (decisions of 3 Dec 2026). ADMIN only: they hold
+       emails and names. «Written to» marks who has been contacted; «Delete» removes an application
+       when the person asks (or at the end of the study). -->
+
+  <header class="site-top">
+    <nav class="top-links" aria-label="Team pages">
+      <a class="pill" href="home.html">My page</a>
+      <a class="pill" href="team.html">Sessions</a>
+      <a class="pill" href="schedule.html">Schedule</a>
+      <a class="pill" href="sandbox.html">Sandbox</a>
+      <a class="pill pill-current" href="applications.html" aria-current="page">Applications</a>
+    </nav>
+
+    <a class="site-mark" href="home.html">
+      <img src="img/logo-mark.svg" alt="" width="64" height="64">
+      <span class="site-name">CBT Persona Robot</span>
+    </a>
+
+    <div class="top-right">
+      <button class="pill logout" type="button">Log out</button>
+    </div>
+  </header>
+
+  <main class="team-main notes-main">
+    <p class="team-problem" role="alert" hidden></p>
+
+    <h1 data-info="Applications from «I want to take part» (ADMIN only), newest first. A click opens all the answers; «Written to» marks a person as contacted; «Delete» removes the application." class="home-hello">Applications</h1>
+    <p class="home-sub apps-state"></p>
+
+    <div class="notes-tools">
+      <label><input class="apps-new-only" type="checkbox"> Only those not written to yet</label>
+      <span class="notes-count apps-count"></span>
+    </div>
+
+    <div class="note-mails apps-list"></div>
+    <p class="rows-empty apps-empty" hidden>No application yet.</p>
+  </main>
+
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- The main fonts at once, before the styles ask for them (no flash of a stand-in font) -->
+  <link rel="preload" href="fonts/nunito-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/nunito-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/playfair-display-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <title>Participants · CBT Persona Robot</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="icon" href="img/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/team.css">
+  <link rel="stylesheet" href="css/schedule.css">
+  <script src="js/team-nav.js" defer></script>
+  <script src="js/ask.js" defer></script>
+  <script src="js/info.js" defer></script>
+  <script src="js/marks.js" defer></script>
+  <script src="js/participants.js" defer></script>
+  <link rel="stylesheet" href="css/report.css">
+  <script src="js/page-tabs.js" defer></script>
+  <script src="js/report.js" defer></script>
+</head>
+<body class="team-page">
+
+  <!-- Everyone in the study in one place (decision of 3 Dec 2026): the pilot participants, the decisions
+       about people, the withdrawn, the test participants. What happens now is on the Sessions tab,
+       the slots on the Schedule tab. -->
+
+  <header class="site-top">
+    <nav class="top-links" aria-label="Team pages">
+      <a class="pill" href="home.html">My page</a>
+    </nav>
+
+    <a class="site-mark" href="home.html">
+      <img src="img/logo-mark.svg" alt="" width="64" height="64">
+      <span class="site-name">CBT Persona Robot</span>
+    </a>
+
+    <div class="top-right">
+      <button class="pill logout" type="button">Log out</button>
+    </div>
+  </header>
+
+  <main class="team-main">
+    <p class="team-problem" role="alert" hidden></p>
+
+    <h1 class="home-hello">Participants</h1>
+    <div class="subtabs local-tabs" role="tablist" aria-label="Participants">
+      <button class="pill subtab" data-tab="people">Participants</button>
+      <button class="pill subtab" data-tab="holds" data-needs-data="1">On hold</button>
+      <button class="pill subtab" data-tab="withdrawn" data-needs-data="1">Withdrawn</button>
+      <button class="pill subtab" data-tab="tests" data-needs-data="1">Test participants</button>
+    </div>
+    <p class="home-sub">Names and phone numbers are not on the site: the supervisor on duty keeps the coordinator's list open during the shift.</p>
+
+    <section data-panel="people" class="team-section people-section" hidden>
+      <h2 data-info="Everyone in the pilot: number, language, text or voice, code, and where they are (next session, booked or not). No names here: those stay on the coordinator&#x27;s list." class="team-heading">Pilot participants</h2>
+      <ul class="rows people-rows"></ul>
+    </section>
+
+    <!-- Participants whose next session waits for a team decision (after a stop, a safety flag,
+         or "no" on the consent screen). A team member talks with them first, then decides. -->
+    <section data-panel="holds" class="team-section holds-section" hidden>
+      <h2 data-info="After a stop, a safety flag or a «no» on the consent screen, the participant&#x27;s next session waits. A team member talks with them first, then decides here." class="team-heading">Waiting for a team decision</h2>
+      <p class="rows-empty hold-note">Talk with the person first. "Next session can open" lets them continue; "Withdraw" ends their part in the study, and their data is not used. An admin can then delete it under "Withdrawn".</p>
+      <ul class="rows hold-rows"></ul>
+    </section>
+
+    <!-- Participants who left the study. Their data is kept until an ADMIN deletes it here
+         (never by itself). What is deleted and what stays: server/deletion.py. -->
+    <section data-panel="withdrawn" class="team-section withdrawn-section" hidden>
+      <h2 data-info="People who left the study. Their data stays until an ADMIN deletes it here; an ADMIN can also withdraw someone by their code." class="team-heading">Withdrawn</h2>
+      <ul class="rows withdrawn-rows"></ul>
+      <!-- Admins only: withdraw anyone by their code (someone writes "I want to stop"),
+           not only a participant waiting for a team decision. -->
+      <form class="withdraw-form" hidden>
+        <label class="row-detail" for="withdraw-code">Withdraw a participant by their code:</label>
+        <input class="delete-code withdraw-code" id="withdraw-code" type="text" autocomplete="off">
+        <button class="quiet-button" type="submit">Withdraw</button>
+        <span class="withdraw-confirm" hidden>
+          <span class="row-detail withdraw-question"></span>
+          <button class="stop withdraw-yes" type="button">Yes, withdraw</button>
+          <button class="quiet-button withdraw-no" type="button">Cancel</button>
+        </span>
+        <span class="row-detail withdraw-note"></span>
+      </form>
+    </section>
+
+    <section data-panel="tests" class="team-section test-section" hidden>
+      <h2 data-info="Test codes (P900–P999) for trying the site: no booking needed, sessions on the same day, «Start again» begins from session 1. Their data is left out of the analysis." class="team-heading">Test participants</h2>
+      <p class="home-sub">P900–P999: they need no slot, their sessions open on the same day (a team member still lets them in), and "Start again" deletes their test data so they begin from session 1.</p>
+      <ul class="rows test-rows"></ul>
+    </section>
+  </main>
+
+</body>
+</html>

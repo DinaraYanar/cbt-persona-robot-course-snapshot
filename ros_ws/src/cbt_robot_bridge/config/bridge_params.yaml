@@ -1,0 +1,12 @@
+bridge_node:
+  ros__parameters:
+    server_url: "http://127.0.0.1:8000"
+    poll_interval_sec: 0.25
+    face_mode: "server"  # "server" (read-only) or "robot" (POST /api/robot/face)
+    reply_format: "json"  # "json" (compatible with avatar/TTS nodes) or "text" (legacy)
+    target_session: ""  # optional public session id; empty = lock to first active session
+    single_session_lock: true  # /api/robot/events is global; prevents mixing concurrent sessions
+
+avatar_node:
+  ros__parameters:
+    default_emotion: "neutral"

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- The main fonts at once, before the styles ask for them (no flash of a stand-in font) -->
+  <link rel="preload" href="fonts/nunito-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/nunito-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/playfair-display-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <title>My tasks · Tasks · CBT Persona Robot</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="icon" href="img/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/team.css">
+  <link rel="stylesheet" href="css/schedule.css">
+  <link rel="stylesheet" href="css/home.css">
+  <script src="js/team-nav.js" defer></script>
+  <script src="js/info.js" defer></script>
+  <script src="js/tasks-mine.js" defer></script>
+  <script src="js/alerts.js" defer></script>
+  <link rel="stylesheet" href="css/report.css">
+  <script src="js/report.js" defer></script>
+</head>
+<body class="team-page">
+
+
+  <header class="site-top">
+    <nav class="top-links" aria-label="Team pages">
+      <a class="pill" href="home.html">My page</a>
+      <a class="pill pill-current" href="team.html" aria-current="page">Sessions</a>
+    </nav>
+
+    <a class="site-mark" href="home.html">
+      <img src="img/logo-mark.svg" alt="" width="64" height="64">
+      <span class="site-name">CBT Persona Robot</span>
+    </a>
+
+    <div class="top-right">
+      <button class="pill logout" type="button">Log out</button>
+    </div>
+  </header>
+
+    <main class="team-main">
+    <p class="sound-hint" hidden>Alert sounds start after your first click on this page.</p>
+    <p class="team-problem" role="alert" hidden></p>
+    <h1 data-info="My tasks: your own tasks in the project (play the client in a conversation, or rate a transcript), with Start, Give it up and, for your own «Play the client», Start again. All tasks: everyone's tasks, adding and changing them (the core team)." class="home-hello">Tasks</h1>
+    <div class="subtabs" role="tablist" aria-label="Tasks">
+      <a class="pill subtab pill-current" href="tasks-mine.html" role="tab" aria-selected="true" aria-current="page">My tasks</a>
+      <a class="pill subtab" href="tasks.html" role="tab" data-needs="supervise" aria-selected="false">All tasks</a>
+    </div>
+    <section class="team-section">
+      <h2 data-info="Your tasks in the project: play the client in a conversation, or rate a transcript. Open one with its button; a task with an opening time waits until then. «Give it up»: ask someone else to take it, with a reason; until they accept, it stays yours." class="team-heading">My tasks <span class="heading-count tasks-count"></span></h2>
+      <ul class="rows task-rows"></ul>
+      <p class="rows-empty tasks-empty" hidden>You have no tasks yet.</p>
+    </section>
+  </main>
+
+</body>
+</html>

@@ -1,0 +1,7 @@
+# Tracker v0.2 (3 Dec 2026)
+
+- **Decision (Dinara, 1–3 Dec 2026):** a simple tracker gives the persona hidden `<step>` hints from a minute schedule, and the persona's `<character>` block is given again with the user's 8th and 16th message.
+- **Source:** the document "Step hints — template v0.2 (session & time tracker)" in Aigerim's workspace on Drive (24 Nov 2026). `tracker.json` is the JSON block of that document, copied without changes to the steps; only `character_reminder_turns` was added. Session 1 is about 20 minutes (14 steps), sessions 2 and 3 about 17 minutes (12 steps). The document says the minutes are a proposal, to be confirmed by the project lead.
+- **How it is used (the document's "simple version"):** each step's `hint_now` is sent once, as `<step id="S3" kind="now">…</step>`, with the first message the participant writes at or after its `start_min`. At most one step tag per message: if several steps became due since the last message, only the latest is sent. `hint_late` and `done_when` are kept for the "agent version" and are not used yet.
+- **To change the times or texts:** copy this folder to `prompts/tracker/<new name>/`, edit `tracker.json`, and set `CBT_TRACKER=<new name>` in the server's environment (or `off`). The site does not need a code change.
+- Hints never appear on the participant's page; the team sees them in the session view, and every one is written to `logs/tracker.jsonl`.

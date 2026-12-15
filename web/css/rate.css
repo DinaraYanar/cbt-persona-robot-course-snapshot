@@ -1,0 +1,382 @@
+/* The rating page. It uses the team page styles (team.css) and adds:
+   1. two columns, each one screen high and scrolling by itself: the transcript and the form
+   2. the transcript: who speaks, then the text
+   3. one item of the form: the number and name, seven score buttons, the descriptions
+   4. the bottom of the form: the total, "Submit", the warning, the end */
+
+/* 1. Two columns */
+.rate-top {
+  max-width: none;
+}
+
+/* The top row (site.css) is about 96px high: the two columns take the rest of the window */
+.rate {
+  height: calc(100vh - 100px);
+  padding: 0 var(--space-6) var(--space-6);
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(380px, 0.9fr);
+  gap: var(--space-10);
+}
+
+.rate-transcript,
+.rate-form {
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: var(--space-4);
+}
+
+.rate-problem {
+  margin: 0 var(--space-6) var(--space-4);
+}
+
+/* The clock: quiet while there is time, berry in the last five minutes */
+.timer {
+  margin: 0;
+  padding: 4px var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 18px;
+  font-variant-numeric: tabular-nums;
+}
+
+.timer.ending {
+  border-color: var(--berry);
+  background: var(--berry);
+  color: var(--on-berry);
+}
+
+.time-note {
+  margin: 0 var(--space-6) var(--space-4);
+  color: var(--ink-muted);
+}
+
+/* After the time ran out: the same line, now the one thing to read */
+.time-note.time-up {
+  color: var(--berry);
+  font-weight: 500;
+  font-size: 18px;
+}
+
+/* 2. The transcript */
+.transcript-code {
+  margin-left: var(--space-2);
+  color: var(--ink);
+}
+
+.turn {
+  margin: 0 0 var(--space-6);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.turn-who {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.turn-agent .turn-who {
+  color: var(--teal);
+}
+
+/* 3. One item */
+.directions,
+.item {
+  margin-bottom: var(--space-4);
+  padding: var(--space-4) var(--space-6);
+  background: var(--surface-raised);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+}
+
+.directions summary {
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.directions p {
+  font-size: 15px;
+}
+
+.part-heading {
+  margin: var(--space-6) 0 var(--space-2);
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+}
+
+.item-name {
+  margin: 0 0 var(--space-2);
+  font-weight: 500;
+}
+
+/* A scored item: a teal edge, so the unscored ones are easy to find */
+.item.scored {
+  border-left: 6px solid var(--teal);
+}
+
+.scores {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.score {
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--ink-muted);
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  cursor: pointer;
+}
+
+/* The chosen score: filled, and marked with aria-pressed for screen readers */
+.score[aria-pressed="true"] {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: var(--sand);
+  font-weight: 500;
+}
+
+.score:disabled {
+  cursor: default;
+}
+
+.score:focus-visible {
+  outline: 3px solid var(--teal);
+  outline-offset: 2px;
+}
+
+.item-note {
+  margin: var(--space-2) 0 0;
+  font-size: 14px;
+  color: var(--ink-muted);
+}
+
+.descriptors {
+  margin-top: var(--space-2);
+  font-size: 14px;
+}
+
+.descriptors summary {
+  cursor: pointer;
+  color: var(--ink-muted);
+}
+
+.descriptors dl {
+  margin: var(--space-2) 0 0;
+  display: grid;
+  grid-template-columns: 1.5em 1fr;
+  gap: var(--space-2) var(--space-2);
+}
+
+.descriptors dt {
+  font-weight: 500;
+}
+
+.descriptors dd {
+  margin: 0;
+}
+
+/* 4. The bottom of the form */
+.rate-bottom {
+  margin-top: var(--space-6);
+  padding-bottom: var(--space-10);
+}
+
+.rate-total {
+  margin: 0 0 var(--space-4);
+  font-size: 18px;
+}
+
+.submit:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.submit-confirm {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.submit-question {
+  margin: 0;
+  width: 100%;
+  font-weight: 500;
+  color: var(--berry);
+}
+
+.submitted-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 22px;
+}
+
+.submitted-links {
+  display: flex;
+  gap: var(--space-4);
+}
+
+/* 4. Notes (decisions of 2 Dec 2026): marked words in the transcript, the note window,
+   the notes under each item, and the general comment. Turquoise marks: never text colour. */
+.notes-hint {
+  margin: 0 0 var(--space-6);
+  color: var(--ink-muted);
+}
+
+.notes-hint.warn {
+  color: var(--berry);
+}
+
+.note-mark {
+  padding: 0 1px;
+  border-radius: 2px;
+  background: rgba(95, 179, 168, 0.25);
+  border-bottom: 2px solid var(--turquoise);
+  color: inherit;
+  cursor: pointer;
+}
+
+.note-mark-overlap {
+  background: rgba(95, 179, 168, 0.5);
+}
+
+.note-mark.flash {
+  outline: 2px solid var(--berry);
+}
+
+.note-editor {
+  position: fixed;
+  z-index: 20;
+  width: min(420px, calc(100vw - 32px));
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  background: var(--surface-raised);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  box-shadow: 0 8px 24px rgba(43, 43, 46, 0.18);
+}
+
+.note-editor[hidden] {
+  display: none;
+}
+
+.note-quote {
+  margin: 0;
+  max-height: 5.5em;
+  overflow-y: auto;
+  padding-left: var(--space-2);
+  border-left: 3px solid var(--turquoise);
+  color: var(--ink-muted);
+  font-style: italic;
+}
+
+.note-label {
+  font-weight: 500;
+  font-size: 14px;
+}
+
+.note-item,
+.note-text,
+.general-comment {
+  width: 100%;
+  box-sizing: border-box;
+  padding: var(--space-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface-raised);
+  color: var(--ink);
+  font: inherit;
+}
+
+.note-text,
+.general-comment {
+  resize: vertical;
+}
+
+.note-error {
+  margin: 0;
+  color: var(--berry);
+  font-size: 14px;
+}
+
+.note-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.item-notes {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item-notes li {
+  padding: 6px var(--space-2);
+  background: var(--surface-soft);
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.note-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--teal);
+  font: inherit;
+  font-style: italic;
+  text-align: left;
+  text-decoration: underline;
+  text-decoration-color: var(--turquoise);
+  cursor: pointer;
+}
+
+.general {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+
+.general-state {
+  min-height: 1.2em;
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: 13px;
+}
+
+/* An item without a note yet (decision of 5 Dec 2026: each item needs a highlighted passage with an explanation) */
+.item.needs-note {
+  border-left: 4px solid var(--berry);
+}
+
+.item.needs-note .item-name::after {
+  content: "needs a note: highlight a passage and explain";
+  margin-left: var(--space-2);
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--berry);
+}
+

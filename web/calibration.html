@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- The main fonts at once, before the styles ask for them (no flash of a stand-in font) -->
+  <link rel="preload" href="fonts/nunito-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/nunito-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/playfair-display-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <title>Play the client · Transcript notes · CBT Persona Robot</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="icon" href="img/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/team.css">
+  <link rel="stylesheet" href="css/schedule.css">
+  <script src="js/team-nav.js" defer></script>
+  <script src="js/info.js" defer></script>
+  <script src="js/calibration.js" defer></script>
+  <link rel="stylesheet" href="css/report.css">
+  <script src="js/report.js" defer></script>
+</head>
+<body class="team-page">
+
+  <!-- The prompt calibration (decision of 4 Dec 2026): the marks the team put on the persona's replies
+       while playing the client, and the form at the end of each task. For the prompt's author and the
+       report; raters never see this page. Kept in <data>/calibration/ (server/calibration.py). -->
+
+  <header class="site-top">
+    <nav class="top-links" aria-label="Team pages">
+      <a class="pill" href="home.html">My page</a>
+    </nav>
+
+    <a class="site-mark" href="home.html">
+      <img src="img/logo-mark.svg" alt="" width="64" height="64">
+      <span class="site-name">CBT Persona Robot</span>
+    </a>
+
+    <div class="top-right">
+      <button class="pill logout" type="button">Log out</button>
+    </div>
+  </header>
+
+  <main class="team-main">
+    <p class="team-problem" role="alert" hidden></p>
+
+    <h1 data-info="Notes on transcripts, in three sub-tabs. Ratings (CTRS): the raters&#x27; scores and notes on blind transcripts; only the project lead, the coordinator and the CTRS trainers see it, never the model or the condition. Play the client: what the team marked while playing the client (calibration, exam, training, Stage 1)." class="home-hello">Transcript notes</h1>
+    <!-- Two sub-tabs (11 Dec 2026): one menu item «Transcript notes»; each sub-tab keeps its own readers
+         (team-nav.js hides the one a person may not open: data-needs) -->
+    <div class="subtabs" role="tablist" aria-label="Transcript notes">
+      <a class="pill subtab" aria-selected="false" href="notes.html" role="tab" data-needs="rating_notes">Ratings (CTRS)</a>
+      <a class="pill subtab pill-current" aria-selected="true" aria-current="page" href="calibration.html" role="tab" data-needs="supervise">Play the client</a>
+      <a class="pill subtab" aria-selected="false" href="session-notes.html" role="tab" data-needs="supervise">Sessions</a>
+    </div>
+    <p class="home-sub">What the team marked while playing the client, next to the persona's replies, and the form each player filled in at the end. Newest first. <a class="csv-link" href="/api/team/calibration.csv" hidden>Download all (CSV)</a></p>
+
+    <section class="team-section">
+      <div class="slot-filters">
+        <label>Model <select class="f-model"><option value="">all</option><option>CL</option><option>GP</option></select></label>
+        <label>Language <select class="f-language"><option value="">all</option><option>TR</option><option>EN</option><option>RU</option></select></label>
+        <label>Mark <select class="f-kind"><option value="">all</option></select></label>
+        <label>Sort <select class="f-sort"><option value="newest">newest first</option><option value="oldest">oldest first</option><option value="conversation">conversation</option><option value="most">most marks first</option><option value="person">player</option></select></label>
+      </div>
+      <h2 data-info="The calibration conversations that match the filters above. A click opens the marks and the form." class="team-heading">Conversations <span class="heading-count cal-count"></span></h2>
+      <div class="cal-list"></div>
+      <p class="rows-empty cal-empty" hidden>No marks or forms yet.</p>
+    </section>
+  </main>
+
+</body>
+</html>

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- The main fonts at once, before the styles ask for them (no flash of a stand-in font) -->
+  <link rel="preload" href="fonts/nunito-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/nunito-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/playfair-display-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <title>CBT Persona Robot</title>
+  <link rel="icon" href="img/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/site.css">
+  <!-- The texts in three languages; i18n.js puts them in (data-t, data-t-html) -->
+  <script src="lang/en.js" defer></script>
+  <script src="lang/tr.js" defer></script>
+  <script src="lang/ru.js" defer></script>
+  <script src="js/i18n.js" defer></script>
+  <link rel="stylesheet" href="css/report.css">
+  <script src="js/report.js" defer></script>
+  <script src="js/support.js" defer></script>
+</head>
+<body>
+
+  <!-- The front page of the project.
+       It says what the project is, in plain words. It says nothing about how the study
+       is designed: future participants must not know it before they take part.
+       The English words below are only a fallback: the texts are in web/lang/.
+       The project's name: CBT Persona Robot (decided 27 Nov). -->
+
+  <header class="site-top">
+    <nav class="top-links" aria-label="Sections">
+      <a class="pill" href="#how" data-t="site.how">How it works</a>
+      <a class="pill" href="#who" data-t="site.who">Who we are</a>
+    </nav>
+
+    <a class="site-mark" href="index.html">
+      <img src="img/logo-mark.svg" alt="" width="64" height="64">
+      <span class="site-name">CBT Persona Robot</span>
+    </a>
+
+    <div class="top-right">
+      <nav class="languages" aria-label="Language">
+        <button class="pill language is-current" type="button" lang="en">EN</button>
+        <button class="pill language" type="button" lang="tr">TR</button>
+        <button class="pill language" type="button" lang="ru">RU</button>
+      </nav>
+      <a class="pill pill-strong" href="login.html" data-t="site.login">Log in</a>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- 1. One statement in the display font: the first sentence bold, the rest regular -->
+    <section class="wrap intro">
+      <h1 class="statement"><span class="statement-lead" data-t-html="home.title">A twenty-minute conversation with an AI <em>persona</em></span>. <span class="statement-rest" data-t="home.text">A character on your screen, with a face, a name and a voice, guides you through one structured exercise about an everyday situation. This is research, not therapy.</span></h1>
+      <div class="intro-buttons">
+        <a class="button button-main button-big" href="join.html"><span data-t="home.participate">Participate</span> <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
+    <!-- 2. The large panel. PLACEHOLDER: the mascot's animation comes here (Dinara, later).
+         (img/logo-mark-animated.svg, the breathing flame, is kept in web/img but not shown.) -->
+    <section class="wrap showcase">
+      <div class="showcase-panel">
+        <p class="showcase-label"><span class="dot" aria-hidden="true"></span><span data-t="home.eyebrow">A student research project</span> · <span data-t="site.where">Hacettepe University · ASBÜ</span></p>
+        <div class="showcase-placeholder" aria-hidden="true">mascot</div>
+      </div>
+    </section>
+
+    <!-- 3. Three short answers, each with the facts in rows -->
+    <section class="wrap cards">
+      <article class="card">
+        <p class="card-label"><span class="dot" aria-hidden="true"></span><span data-t="home.what_is">What it is</span></p>
+        <p class="card-text" data-t="home.what_is_text">An AI persona leads a short, structured conversation. It uses one technique based on cognitive behavioural therapy (CBT): you look at a difficult thought and check it against the facts.</p>
+        <dl class="card-rows">
+          <div><dt data-t="home.row_duration">Duration</dt><dd data-t="home.row_duration_v">about 20 minutes</dd></div>
+          <div><dt data-t="home.row_languages">Languages</dt><dd>Türkçe · English · Русский</dd></div>
+        </dl>
+      </article>
+      <article class="card">
+        <p class="card-label"><span class="dot" aria-hidden="true"></span><span data-t="home.what_not">What it is not</span></p>
+        <p class="card-text" data-t="home.what_not_text">It is not therapy. The persona is not a psychologist or a doctor, and it does not diagnose or treat. It is a research system that is still being tested.</p>
+        <dl class="card-rows">
+          <div><dt data-t="home.row_danger">If you are in danger</dt><dd data-t="home.row_danger_v">call 112</dd></div>
+        </dl>
+      </article>
+      <article class="card">
+        <p class="card-label"><span class="dot" aria-hidden="true"></span><span data-t="home.who_with">Who is with you</span></p>
+        <p class="card-text" data-t="home.who_with_text">A member of our team follows your session live on this site for the whole session. You can stop at any time, and one button brings a human into the conversation.</p>
+        <dl class="card-rows">
+          <div><dt data-t="home.row_stop">Stopping</dt><dd data-t="home.row_stop_v">at any time</dd></div>
+        </dl>
+      </article>
+    </section>
+
+    <!-- 4. How a session goes -->
+    <section class="wrap steps-section" id="how">
+      <p class="rule-label" data-t="site.how">How it works</p>
+      <h2 class="section-title" data-t-html="home.steps_title">A session has three <em>steps</em></h2>
+      <ol class="steps">
+        <li>
+          <h3 data-t="home.step1">You enter your code</h3>
+          <p data-t="home.step1_text">The team gives each participant a personal code. A team member lets you in.</p>
+        </li>
+        <li>
+          <h3 data-t="home.step2">The persona introduces itself</h3>
+          <p data-t="home.step2_text">It tells you what will happen, what will be saved and who will read it.</p>
+        </li>
+        <li>
+          <h3 data-t="home.step3">You talk for about 20 minutes</h3>
+          <p data-t="home.step3_text">In Turkish, English or Russian, about one everyday situation.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- 5. Who we are, and where the project is now -->
+    <section class="wrap two-columns" id="who">
+      <div>
+        <p class="rule-label" data-t="site.who">Who we are</p>
+        <h2 class="section-title" data-t-html="home.who_we_are">Who we <em>are</em></h2>
+        <p data-t="home.who_we_are_text">AI engineering students at Hacettepe University, working with psychology students from the Social Sciences University of Ankara (ASBÜ). The project started in the course AID466 Human–Robot Interaction.</p>
+      </div>
+      <div>
+        <p class="rule-label" data-t="site.now">Now</p>
+        <h2 class="section-title" data-t-html="home.now">Where the project is <em>now</em></h2>
+        <dl class="timeline">
+          <dt data-t="home.now_1_when">December 2026</dt>
+          <dd data-t="home.now_1">A pilot with a small group. Participants play a role from a card and do not talk about their own lives.</dd>
+          <dt data-t="home.now_2_when">2027</dt>
+          <dd data-t="home.now_2">The main study is planned.</dd>
+        </dl>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-bottom">
+    <div class="wrap site-bottom-grid">
+      <div class="bottom-mark">
+        <img src="img/logo-mark-light.svg" alt="" width="56" height="56">
+        <span class="site-name">CBT Persona<br>Robot</span>
+      </div>
+      <div>
+        <p class="bottom-label" data-t="home.eyebrow">A student research project</p>
+        <p data-t="site.where">Hacettepe University · ASBÜ</p>
+      </div>
+      <div>
+        <p class="bottom-label" data-t="site.contact_label">Contact</p>
+        <p data-t-html="site.contact">Dinara Aliyeva, project lead ·<a href="mailto:contact@cbtpersonarobot.com">contact@cbtpersonarobot.com</a></p>
+      </div>
+      <div>
+        <p class="bottom-label" data-t="site.login">Log in</p>
+        <p><a href="login.html"><span data-t="site.login_link">Participants and team</span> <span aria-hidden="true">→</span></a></p>
+      </div>
+    </div>
+    <div class="wrap site-bottom-line">
+      <p data-t="site.footer_note">CBT Persona Robot is a research project, not a health service. If you are in danger, call 112.</p>
+      <p>© 2026</p>
+    </div>
+  </footer>
+
+</body>
+</html>

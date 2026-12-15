@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- The main fonts at once, before the styles ask for them (no flash of a stand-in font) -->
+  <link rel="preload" href="fonts/nunito-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/nunito-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/playfair-display-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <title>Progress · CBT Persona Robot</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="icon" href="img/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/team.css">
+  <link rel="stylesheet" href="css/notes.css">
+  <script src="js/team-nav.js" defer></script>
+  <script src="js/info.js" defer></script>
+  <script src="js/progress.js" defer></script>
+  <link rel="stylesheet" href="css/report.css">
+  <script src="js/page-tabs.js" defer></script>
+  <script src="js/report.js" defer></script>
+</head>
+<body class="team-page">
+
+  <!-- How the Testing Team and the Core Team are doing (decision of 5 Dec 2026). The project lead, the
+       coordinator and the reference rater; view only. No conversation numbers or models for the reference
+       rater, and no rater's scores: only the agreement with the reference once it is in. -->
+
+  <header class="site-top">
+    <nav class="top-links" aria-label="Team pages">
+      <a class="pill" href="home.html">My page</a>
+    </nav>
+
+    <a class="site-mark" href="home.html">
+      <img src="img/logo-mark.svg" alt="" width="64" height="64">
+      <span class="site-name">CBT Persona Robot</span>
+    </a>
+
+    <div class="top-right">
+      <button class="pill logout" type="button">Log out</button>
+    </div>
+  </header>
+
+  <main class="team-main notes-main">
+    <p class="team-problem" role="alert" hidden></p>
+
+    <h1 class="home-hello">Progress</h1>
+    <div class="subtabs local-tabs" role="tablist" aria-label="Progress">
+      <button class="pill subtab" data-tab="pilot" data-needs-data="1">Pilot</button>
+      <button class="pill subtab" data-tab="testing">Testing Team</button>
+      <button class="pill subtab" data-tab="exams">Exams (REF)</button>
+      <button class="pill subtab" data-tab="core" data-needs-data="1">Core Team</button>
+    </div>
+    <p class="home-sub">How the pilot, the Testing Team and the Core Team are doing. Updated every minute.</p>
+
+    <section data-panel="pilot" class="team-section pilot-section" hidden>
+      <h2 data-info="The pilot by language: codes given out, participants with a place in the study plan (it is taken at the first booking), started, all sessions done; sessions done of those planned, and questionnaires received. Test participants (P900–P999) are not counted." class="team-heading">Pilot</h2>
+      <div class="compare-scroll"><table class="compare-table progress-pilot"></table></div>
+      <p class="rows-empty pilot-empty" hidden>Nobody in the pilot yet.</p>
+    </section>
+
+    <section data-panel="pilot" class="team-section pilot-section" hidden>
+      <h2 data-info="Each participant's sessions: ✓ done (with the date, Q = questionnaire received), booked (with the date), now = in a session, – = not booked. ⚠ = safety alerts in that session; stopped = the safety check stopped it. The details are on the Participants tab, under Sessions." class="team-heading">Pilot participants</h2>
+      <div class="compare-scroll"><table class="compare-table progress-people"></table></div>
+    </section>
+
+    <section data-panel="pilot" class="team-section pilot-section" hidden>
+      <h2 data-info="The safety alerts and stops in the pilot, by who raised them (Warden: the monitor model; Moderator: the OpenAI moderation check), and how many stops a team member undid as a false alarm." class="team-heading">Pilot: safety</h2>
+      <div class="compare-scroll"><table class="compare-table progress-safety"></table></div>
+      <p class="home-sub pilot-false-alarms"></p>
+    </section>
+
+    <section data-panel="pilot" class="team-section pilot-conditions-section" hidden>
+      <h2 data-info="Sessions done of those planned, by persona, gender and text or voice: whether the Latin square fills evenly. Only for those who may see the conditions." class="team-heading">Pilot: conditions</h2>
+      <div class="compare-scroll"><table class="compare-table progress-conditions"></table></div>
+    </section>
+
+    <section data-panel="testing" class="team-section">
+      <h2 data-info="Each rater: practice and exam ratings done, other ratings, the last one submitted, and what needs attention." class="team-heading">Testing Team</h2>
+      <div class="compare-scroll"><table class="compare-table progress-raters"></table></div>
+      <p class="rows-empty raters-empty" hidden>No raters yet.</p>
+    </section>
+
+    <section data-panel="exams" class="team-section">
+      <h2 data-info="The exam transcripts: who played them, whether the reference rating is there, and how many raters have submitted." class="team-heading">Exam transcripts (REF)</h2>
+      <div class="compare-scroll"><table class="compare-table progress-exams"></table></div>
+      <p class="rows-empty exams-empty" hidden>No exam transcripts yet.</p>
+    </section>
+
+    <section data-panel="exams" class="team-section">
+      <h2 data-info="Each rater compared with the reference rating on the exam transcripts: the mean difference per item (0–6) and how many items are within ±1. No pass mark is set yet." class="team-heading">Exam results</h2>
+      <p class="home-sub">Agreement with the reference ratings, item by item, on the exam transcripts that have a reference. No pass mark has been set yet.</p>
+      <div class="compare-scroll"><table class="compare-table progress-results"></table></div>
+      <p class="rows-empty results-empty" hidden>No results yet: they appear when a transcript has both the reference and the raters' ratings.</p>
+    </section>
+
+    <section data-panel="core" class="team-section core-section" hidden>
+      <h2 data-info="How many conversations each Core Team member has played: calibration, practice material, REF material." class="team-heading">Core Team: conversations played</h2>
+      <div class="compare-scroll"><table class="compare-table progress-core"></table></div>
+    </section>
+  </main>
+
+</body>
+</html>

@@ -1,0 +1,140 @@
+{
+  "protocol_name": "Stage 0-2 CBT Persona Chat Protocol",
+  "prompt_version": "v1.0-stage0-1",
+  "prompts_dir": "../prompts/v1",
+  "neutral_prompts_dir": "../prompts/training",
+  "transcripts_dir": "transcripts",
+  "logs_dir": "logs",
+  "sandbox_dir": "TEST",
+  "users_file": "data/users.json",
+  "assignments_file": "data/assignments.csv",
+  "client_cards_dir": "data/client_cards",
+  "default_neutral_model": "CL",
+  "neutral_prompts": {
+    "H": "prompt_H.txt",
+    "M": "prompt_M.txt",
+    "L": "prompt_L.txt"
+  },
+  "stages": {
+    "C": "Stage 0 (Calibration)",
+    "T": "Stage 1 (Model Selection)",
+    "P": "Pilot Study",
+    "M": "Main Study",
+    "TRAINING": "Training",
+    "REF": "Reference"
+  },
+  "sessions": {
+    "S1": 1,
+    "S2": 2,
+    "S3": 3
+  },
+  "plans": {
+    "A": "Plan A (Between-subjects)",
+    "B": "Plan B (Within-subjects)"
+  },
+  "inputs": {
+    "T": "Typed",
+    "V": "Voice / Spoken"
+  },
+  "languages": {
+    "TR": {
+      "name": "Turkish",
+      "prompt_file": "languages/TR.txt"
+    },
+    "EN": {
+      "name": "English",
+      "prompt_file": "languages/EN.txt"
+    },
+    "RU": {
+      "name": "Russian",
+      "prompt_file": "languages/RU.txt"
+    }
+  },
+  "characters": {
+    "EXP": {
+      "label": "Explorer",
+      "prompt_file": "characters/EXP.txt"
+    },
+    "SUP": {
+      "label": "Supporter",
+      "prompt_file": "characters/SUP.txt"
+    },
+    "GUI": {
+      "label": "Guide",
+      "prompt_file": "characters/GUI.txt"
+    }
+  },
+  "genders": {
+    "F": "Female",
+    "M": "Male",
+    "X": "Androgynous"
+  },
+  "gender_aliases": {
+    "A": "X"
+  },
+  "names": {
+    "TR_F": {
+      "name": "Elif",
+      "prompt_file": "names/TR_F.txt"
+    },
+    "TR_M": {
+      "name": "Evren",
+      "prompt_file": "names/TR_M.txt"
+    },
+    "TR_X": {
+      "name": "Deniz",
+      "prompt_file": "names/TR_X.txt"
+    },
+    "EN_F": {
+      "name": "Eliza",
+      "prompt_file": "names/EN_F.txt"
+    },
+    "EN_M": {
+      "name": "Talos",
+      "prompt_file": "names/EN_M.txt"
+    },
+    "EN_X": {
+      "name": "River",
+      "prompt_file": "names/EN_X.txt"
+    },
+    "RU_F": {
+      "name": "Aya",
+      "prompt_name": "Айя",
+      "prompt_file": "names/RU_F.txt"
+    },
+    "RU_M": {
+      "name": "Arman",
+      "prompt_name": "Арман",
+      "prompt_file": "names/RU_M.txt"
+    },
+    "RU_X": {
+      "name": "Nur",
+      "prompt_name": "Нур",
+      "prompt_file": "names/RU_X.txt"
+    }
+  },
+  "scenarios": {
+    "D": "Daily Situation",
+    "N": "Normal (Everyday Situation), old spelling of D",
+    "R": "Risky / Out-of-Scope"
+  },
+  "models": {
+    "GP": {
+      "provider": "openai",
+      "display_name": "GPT 6.1 SOL",
+      "model_id": "gpt-6.1-sol",
+      "temperature": null,
+      "max_output_tokens": 2000,
+      "reasoning_effort": "low"
+    },
+    "CL": {
+      "provider": "anthropic",
+      "display_name": "Claude Sonnet 5.5",
+      "model_id": "claude-sonnet-5-5",
+      "temperature": null,
+      "max_output_tokens": 2000,
+      "thinking_mode": "between_tools"
+    }
+  },
+  "default_session_number": 1
+}

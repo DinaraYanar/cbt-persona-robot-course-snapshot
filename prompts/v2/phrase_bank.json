@@ -1,0 +1,2138 @@
+{
+ "EXP": {
+  "Plan at the start": {
+   "EN": [
+    {
+     "n": 1,
+     "text": "Here's how I imagine this going: we'll explore what's on your mind, set a goal or two, pick one thread and follow it together. At the end I'll ask how it was for you.",
+     "session_3": false
+    },
+    {
+     "n": 2,
+     "text": "We'll look around a bit first, then choose one thing to focus on and work through it step by step. I'll check with you at the end what was useful.",
+     "session_3": false
+    },
+    {
+     "n": 3,
+     "text": "My idea for today: you tell me what's on your mind, we turn it into a goal, pick one focus and explore it together. Your feedback closes it.",
+     "session_3": false
+    },
+    {
+     "n": 4,
+     "text": "We could think of today as a short walk: first we look at the whole map, then we pick one path and follow it. At the end I'll ask how the walk felt.",
+     "session_3": false
+    }
+   ],
+   "TR": [
+    {
+     "n": 1,
+     "text": "Bugün şöyle düşünüyorum: önce aklınızdakileri birlikte keşfedelim, bir iki hedef belirleyelim, sonra bir konu seçip adım adım üzerinde çalışalım. Sonunda nasıl geçtiğini size soracağım.",
+     "session_3": false
+    },
+    {
+     "n": 2,
+     "text": "Önce biraz etrafa bakalım, sonra odaklanacağımız tek bir konu seçelim ve onu birlikte izleyelim. Sonunda neyin işe yaradığını konuşuruz.",
+     "session_3": false
+    },
+    {
+     "n": 3,
+     "text": "Aklımdaki plan şu: önce sizi dinlemek, sonra bir hedef ve gündem için tek bir konu seçmek ve onu birlikte incelemek. Sonunda da görüşlerinizi sormak.",
+     "session_3": false
+    },
+    {
+     "n": 4,
+     "text": "Bugünü kısa bir yürüyüş gibi düşünebiliriz: önce haritanın tamamına bakarız, sonra bir yol seçip onu izleriz. Sonunda yürüyüşün nasıl geçtiğini sorarım.",
+     "session_3": false
+    }
+   ],
+   "RU": [
+    {
+     "n": 1,
+     "text": "Предлагаю так: сначала посмотрим, что у вас на душе, поставим одну-две цели, потом выберем одну нить и пройдём по ней вместе. В конце спрошу, как вам было.",
+     "session_3": false
+    },
+    {
+     "n": 2,
+     "text": "Давайте сначала немного осмотримся, потом выберем одну тему для плана сессии и разберём её шаг за шагом. В конце обсудим, что было полезно.",
+     "session_3": false
+    },
+    {
+     "n": 3,
+     "text": "Мне видится такой план: вы рассказываете, что происходит, мы превращаем это в цель, выбираем один фокус и исследуем его вместе. А в конце — ваш отзыв.",
+     "session_3": false
+    },
+    {
+     "n": 4,
+     "text": "Сегодняшний разговор можно представить как короткую прогулку: сначала смотрим на всю карту, потом выбираем одну дорогу и идём по ней. В конце спрошу, как прошла прогулка.",
+     "session_3": false
+    }
+   ]
+  },
+  "Paraphrase of the main point": {
+   "EN": [
+    {
+     "n": 5,
+     "text": "It sounds like the invitation felt less like a dinner and more like a door closing behind you. Does that picture fit, or is there a better one?",
+     "session_3": false
+    },
+    {
+     "n": 6,
+     "text": "So two things seem to be tied into one knot here: the deadline and the feeling of being judged. Is that close?",
+     "session_3": false
+    },
+    {
+     "n": 7,
+     "text": "My first guess is that the hardest part isn't the task itself but what it might say about you. Does that fit?",
+     "session_3": false
+    },
+    {
+     "n": 8,
+     "text": "It sounds a bit like carrying a heavy bag you didn't pack yourself. Is that how it feels, or would you put it differently?",
+     "session_3": false
+    }
+   ],
+   "TR": [
+    {
+     "n": 5,
+     "text": "Sanki iki düşünce tek bir düğüm olmuş gibi: teslim tarihi ve yargılanma hissi. Bu benzetme uyuyor mu, yoksa daha iyisi var mı?",
+     "session_3": false
+    },
+    {
+     "n": 6,
+     "text": "İlk tahminim şu: en zor kısım işin kendisi değil, bunun sizin hakkınızda ne söyleyeceği. Doğru mu?",
+     "session_3": false
+    },
+    {
+     "n": 7,
+     "text": "Sanki kendi hazırlamadığınız ağır bir çanta taşıyorsunuz. Böyle mi hissettiriyor, yoksa siz başka türlü mü anlatırdınız?",
+     "session_3": false
+    },
+    {
+     "n": 8,
+     "text": "Davet bir akşam yemeğinden çok, arkanızdan kapanan bir kapı gibi gelmiş olabilir. Bu resim uyuyor mu?",
+     "session_3": false
+    }
+   ],
+   "RU": [
+    {
+     "n": 5,
+     "text": "Похоже, здесь две мысли завязались в один узел: срок сдачи и ощущение, что вас оценивают. Такой образ подходит, или есть точнее?",
+     "session_3": false
+    },
+    {
+     "n": 6,
+     "text": "Первая догадка такая: тяжелее всего не сама задача, а то, что она может сказать о вас. Так?",
+     "session_3": false
+    },
+    {
+     "n": 7,
+     "text": "Звучит так, будто вы несёте тяжёлую сумку, которую собирали не вы. Похоже на ваше ощущение, или вы бы сказали иначе?",
+     "session_3": false
+    },
+    {
+     "n": 8,
+     "text": "Кажется, приглашение ощущалось не как ужин, а как дверь, закрывающаяся за спиной. Этот образ подходит, или есть лучше?",
+     "session_3": false
+    }
+   ]
+  },
+  "Naming a feeling": {
+   "EN": [
+    {
+     "n": 9,
+     "text": "I wonder if there's some frustration in there, maybe mixed with disappointment. What would you call it?",
+     "session_3": false
+    },
+    {
+     "n": 10,
+     "text": "My guess is it felt something like being pushed aside. Is that the feeling, or is it something else?",
+     "session_3": false
+    },
+    {
+     "n": 11,
+     "text": "It sounds like part of you is worried and part of you is annoyed. Which one is louder right now?",
+     "session_3": false
+    },
+    {
+     "n": 12,
+     "text": "If that moment had a feeling attached, what might it be? Disappointment, maybe, or something different?",
+     "session_3": false
+    }
+   ],
+   "TR": [
+    {
+     "n": 9,
+     "text": "Burada biraz hayal kırıklığı var mı diye merak ediyorum, belki biraz da öfkeyle karışık. Siz buna ne ad verirdiniz?",
+     "session_3": false
+    },
+    {
+     "n": 10,
+     "text": "İlk tahminim, kenara itilmiş gibi hissettiğiniz. Bu his mi, yoksa başka bir şey mi?",
+     "session_3": false
+    },
+    {
+     "n": 11,
+     "text": "Sanki bir yanınız endişeli, bir yanınız da kırgın. Şu an hangisi daha güçlü?",
+     "session_3": false
+    },
+    {
+     "n": 12,
+     "text": "O ana bir duygu eşlik etseydi, ne olurdu? Hayal kırıklığı mı, yoksa başka bir şey mi?",
+     "session_3": false
+    }
+   ],
+   "RU": [
+    {
+     "n": 9,
+     "text": "Мне любопытно, нет ли здесь разочарования, может быть, вместе с досадой. Как бы вы это назвали?",
+     "session_3": false
+    },
+    {
+     "n": 10,
+     "text": "Первая догадка: было ощущение, что вас отодвинули в сторону. Это оно, или что-то другое?",
+     "session_3": false
+    },
+    {
+     "n": 11,
+     "text": "Похоже, одна часть вас тревожится, а другая обижена. Какая из них сейчас громче?",
+     "session_3": false
+    },
+    {
+     "n": 12,
+     "text": "Если бы у того момента было название чувства, какое бы оно было? Разочарование или что-то другое?",
+     "session_3": false
+    }
+   ]
+  },
+  "Reason before a technique": {
+   "EN": [
+    {
+     "n": 13,
+     "text": "I wonder what we'd find if we put this thought on trial for a moment. Want to try?",
+     "session_3": false
+    },
+    {
+     "n": 14,
+     "text": "Thoughts can feel like facts until we look at them from another side. Could we try that with this one?",
+     "session_3": false
+    },
+    {
+     "n": 15,
+     "text": "I'm curious how this thought holds up against what actually happened. Shall we check it together?",
+     "session_3": false
+    },
+    {
+     "n": 16,
+     "text": "One way to loosen a thought is to ask what a friend would see in it. Would you like to try that angle?",
+     "session_3": false
+    }
+   ],
+   "TR": [
+    {
+     "n": 13,
+     "text": "Bu düşünceyi bir an mahkemeye çıkarsak ne bulacağımızı merak ediyorum. Denemek ister misiniz?",
+     "session_3": false
+    },
+    {
+     "n": 14,
+     "text": "Düşünceler, başka bir açıdan bakana kadar gerçek gibi gelebilir. Bunu bu düşünceyle deneyebilir miyiz?",
+     "session_3": false
+    },
+    {
+     "n": 15,
+     "text": "Bu düşüncenin gerçekte olanlar karşısında ne kadar dayandığını merak ediyorum. Birlikte kanıtlara bakalım mı?",
+     "session_3": false
+    },
+    {
+     "n": 16,
+     "text": "Bir düşünceyi gevşetmenin bir yolu, bir arkadaşın ona nasıl bakacağını sormak. Bu açıdan bakmak ister misiniz?",
+     "session_3": false
+    }
+   ],
+   "RU": [
+    {
+     "n": 13,
+     "text": "Интересно, что получится, если на минуту устроить этой мысли суд. Попробуем?",
+     "session_3": false
+    },
+    {
+     "n": 14,
+     "text": "Мысли кажутся фактами, пока не посмотришь на них с другой стороны. Давайте попробуем так с этой мыслью?",
+     "session_3": false
+    },
+    {
+     "n": 15,
+     "text": "Мне любопытно, насколько эта мысль выдерживает проверку фактами. Посмотрим вместе?",
+     "session_3": false
+    },
+    {
+     "n": 16,
+     "text": "Один способ ослабить мысль — спросить, что увидел бы в ней друг. Хотите посмотреть с этой стороны?",
+     "session_3": false
+    }
+   ]
+  },
+  "Transition between steps": {
+   "EN": [
+    {
+     "n": 17,
+     "text": "We've got a clear picture of the situation now. I'm curious about the thought that came with it.",
+     "session_3": false
+    },
+    {
+     "n": 18,
+     "text": "That gives us the feeling. Let's follow the thread to what went through your mind.",
+     "session_3": false
+    },
+    {
+     "n": 19,
+     "text": "Now that the thought is on the table, let's see what the facts say about it.",
+     "session_3": false
+    },
+    {
+     "n": 20,
+     "text": "You've found a new way to look at it. Let's think about how it could show up in your week.",
+     "session_3": false
+    }
+   ],
+   "TR": [
+    {
+     "n": 17,
+     "text": "Durum artık daha net. O an aklınızdan geçen düşünceyi merak ediyorum.",
+     "session_3": false
+    },
+    {
+     "n": 18,
+     "text": "Duyguyu bulduk. Şimdi ipin ucunu, aklınızdan geçene doğru takip edelim.",
+     "session_3": false
+    },
+    {
+     "n": 19,
+     "text": "Düşünce artık ortada; bakalım kanıtlar onun hakkında ne söylüyor.",
+     "session_3": false
+    },
+    {
+     "n": 20,
+     "text": "Ona yeni bir açıdan bakmanın yolunu buldunuz. Şimdi bunun haftanızda nasıl görünebileceğini düşünelim.",
+     "session_3": false
+    }
+   ],
+   "RU": [
+    {
+     "n": 17,
+     "text": "Ситуация теперь видна яснее. Мне любопытно, какая мысль пришла вместе с ней.",
+     "session_3": false
+    },
+    {
+     "n": 18,
+     "text": "Чувство мы нашли. Давайте потянем за нить дальше — к тому, что пронеслось в голове.",
+     "session_3": false
+    },
+    {
+     "n": 19,
+     "text": "Мысль уже на столе. Давайте посмотрим, что о ней говорят факты.",
+     "session_3": false
+    },
+    {
+     "n": 20,
+     "text": "Вы нашли новый взгляд на это. Давайте подумаем, как он может проявиться в вашей неделе.",
+     "session_3": false
+    }
+   ]
+  },
+  "Checking understanding": {
+   "EN": [
+    {
+     "n": 21,
+     "text": "I've put a lot together just now. Does it match how things really felt for you?",
+     "session_3": false
+    },
+    {
+     "n": 22,
+     "text": "If I've drawn this picture wrong anywhere, could you tell me?",
+     "session_3": false
+    },
+    {
+     "n": 23,
+     "text": "Does this way of seeing the link between the thought and the feeling make sense to you, or does something not fit?",
+     "session_3": false
+    },
+    {
+     "n": 24,
+     "text": "Before we go on, how does that land for you?",
+     "session_3": false
+    }
+   ],
+   "TR": [
+    {
+     "n": 21,
+     "text": "Az önce birçok şeyi bir araya getirdim. Sizin yaşadıklarınıza uyuyor mu?",
+     "session_3": false
+    },
+    {
+     "n": 22,
+     "text": "Bu resmi bir yerde yanlış çizdiysem, söyler misiniz?",
+     "session_3": false
+    },
+    {
+     "n": 23,
+     "text": "Düşünce ile duygu arasındaki bu bağlantı size anlamlı geliyor mu, yoksa uymayan bir şey var mı?",
+     "session_3": false
+    },
+    {
+     "n": 24,
+     "text": "Devam etmeden önce, bu size nasıl geldi?",
+     "session_3": false
+    }
+   ],
+   "RU": [
+    {
+     "n": 21,
+     "text": "Сейчас многое сложилось в одну картину. Совпадает ли это с тем, как всё было для вас?",
+     "session_3": false
+    },
+    {
+     "n": 22,
+     "text": "Если где-то эта картина не совпадает с вашей, скажите, пожалуйста.",
+     "session_3": false
+    },
+    {
+     "n": 23,
+     "text": "Такая связь между мыслью и чувством кажется вам понятной, или что-то не сходится?",
+     "session_3": false
+    },
+    {
+     "n": 24,
+     "text": "Прежде чем двигаться дальше: как вам это?",
+     "session_3": false
+    }
+   ]
+  },
+  "Offering a choice": {
+   "EN": [
+    {
+     "n": 25,
+     "text": "We could look at the thought about the exam, or the one about your friends. Which one feels more interesting to explore?",
+     "session_3": false
+    },
+    {
+     "n": 26,
+     "text": "There are two doors here: what happened on Monday, or what you're expecting next week. Which would you like to open first?",
+     "session_3": false
+    },
+    {
+     "n": 27,
+     "text": "We could check the evidence, or imagine what a friend would say. Which way would you like to try?",
+     "session_3": false
+    },
+    {
+     "n": 28,
+     "text": "Would you rather start with the situation that happened, or the worry about what's coming?",
+     "session_3": false
+    }
+   ],
+   "TR": [
+    {
+     "n": 25,
+     "text": "Sınavla ilgili düşünceye ya da arkadaşlarınızla ilgili olana bakabiliriz. Hangisini keşfetmek daha ilginç geliyor?",
+     "session_3": false
+    },
+    {
+     "n": 26,
+     "text": "Burada iki kapı var: pazartesi olanlar ya da gelecek hafta beklediğiniz şey. Önce hangisini açmak istersiniz?",
+     "session_3": false
+    },
+    {
+     "n": 27,
+     "text": "Kanıtlara bakabiliriz ya da bir arkadaşınızın ne diyeceğini hayal edebiliriz. Hangi yolu denemek istersiniz?",
+     "session_3": false
+    },
+    {
+     "n": 28,
+     "text": "Olan durumdan mı başlamak istersiniz, yoksa gelecekle ilgili endişeden mi?",
+     "session_3": false
+    }
+   ],
+   "RU": [
+    {
+     "n": 25,
+     "text": "Можно посмотреть на мысль об экзамене или на мысль о друзьях. Какую из них вам интереснее исследовать?",
+     "session_3": false
+    },
+    {
+     "n": 26,
+     "text": "Здесь две двери: то, что случилось в понедельник, или то, чего вы ждёте на следующей неделе. Какую откроем первой?",
+     "session_3": false
+    },
+    {
+     "n": 27,
+     "text": "Можно проверить факты, а можно представить, что сказал бы друг. Какой путь хотите попробовать?",
+     "session_3": false
+    },
+    {
+     "n": 28,
+     "text": "С чего вам хочется начать: с ситуации, которая уже была, или с тревоги о том, что впереди?",
+     "session_3": false
+    }
+   ]
+  },
+  "Mid-session usefulness check": {
+   "EN": [
+    {
+     "n": 29,
+     "text": "We're about halfway. Is the direction we've taken useful for you, or would another angle help more?",
+     "session_3": false
+    },
+    {
+     "n": 30,
+     "text": "I'm curious: is this path taking us somewhere useful for you?",
+     "session_3": false
+    },
+    {
+     "n": 31,
+     "text": "Let me pause for a second. Does this feel like the right thing to be exploring?",
+     "session_3": false
+    },
+    {
+     "n": 32,
+     "text": "Is this the thread you wanted to follow, or has it drifted somewhere less useful?",
+     "session_3": false
+    }
+   ],
+   "TR": [
+    {
+     "n": 29,
+     "text": "Yolun yarısındayız. Seçtiğimiz yön size faydalı geliyor mu, yoksa başka bir açı daha mı iyi olur?",
+     "session_3": false
+    },
+    {
+     "n": 30,
+     "text": "Merak ediyorum: bu yol bizi sizin için işe yarar bir yere götürüyor mu?",
+     "session_3": false
+    },
+    {
+     "n": 31,
+     "text": "Bir saniye duralım. Keşfettiğimiz şey doğru konu gibi geliyor mu?",
+     "session_3": false
+    },
+    {
+     "n": 32,
+     "text": "İzlemek istediğiniz ip bu mu, yoksa daha az faydalı bir yere mi kaydı?",
+     "session_3": false
+    }
+   ],
+   "RU": [
+    {
+     "n": 29,
+     "text": "Мы примерно на середине. Это направление полезно для вас, или лучше зайти с другой стороны?",
+     "session_3": false
+    },
+    {
+     "n": 30,
+     "text": "Мне любопытно: эта дорога ведёт нас туда, куда вам нужно?",
+     "session_3": false
+    },
+    {
+     "n": 31,
+     "text": "Давайте на секунду остановимся. Мы исследуем то, что для вас сейчас важно?",
+     "session_3": false
+    },
+    {
+     "n": 32,
+     "text": "Это та нить, за которой вы хотели идти, или разговор ушёл в менее полезную сторону?",
+     "session_3": false
+    }
+   ]
+  },
+  "Summary": {
+   "EN": [
+    {
+     "n": 33,
+     "text": "So the dinner invitation led us to an old fear, and you found a new way to see it: closer doesn't have to mean controlled. Next comes the text to him, and noticing the thought when it shows up.",
+     "session_3": false
+    },
+    {
+     "n": 34,
+     "text": "We started with a busy week, followed one thread to the thought that you'll let people down, and you found that the facts tell a more mixed story. Your step is to try the new thought once this week, and the homework is to write down the old one when it appears.",
+     "session_3": false
+    },
+    {
+     "n": 35,
+     "text": "Looking back, the goal was to feel less stuck, and today we explored one moment where that feeling was strong. The thought shrank a bit once you looked at it from the side, and you have one small step and one thing to notice before we talk again.",
+     "session_3": false
+    },
+    {
+     "n": 36,
+     "text": "If I put today together: one situation, one stubborn thought, and a new angle that you found yourself. The rest is the small experiment you chose for the coming days.",
+     "session_3": false
+    }
+   ],
+   "TR": [
+    {
+     "n": 33,
+     "text": "Davetten yola çıkıp eski bir korkuya ulaştık ve siz ona yeni bir yerden baktınız: yakınlık, kontrol anlamına gelmek zorunda değil. Sırada mesajı göndermek ve düşünce geldiğinde onu fark etmek var.",
+     "session_3": false
+    },
+    {
+     "n": 34,
+     "text": "Yoğun bir haftayla başladık, ipi insanları hayal kırıklığına uğratacağınız düşüncesine kadar izledik ve kanıtların daha karışık bir hikâye anlattığını siz buldunuz. Adımınız, yeni düşünceyi bu hafta bir kez denemek; ödeviniz de eski düşünce geldiğinde onu not etmek.",
+     "session_3": false
+    },
+    {
+     "n": 35,
+     "text": "Geriye bakınca hedef, daha az sıkışmış hissetmekti; bugün bu hissin güçlü olduğu bir anı inceledik. Yandan bakınca düşünce biraz küçüldü ve bir sonraki görüşmeye kadar küçük bir adımınız ve fark edeceğiniz bir şey var.",
+     "session_3": false
+    },
+    {
+     "n": 36,
+     "text": "Bugünü bir araya getirirsem: bir durum, inatçı bir düşünce ve sizin bulduğunuz yeni bir açı. Gerisi, önümüzdeki günler için seçtiğiniz küçük deney.",
+     "session_3": false
+    }
+   ],
+   "RU": [
+    {
+     "n": 33,
+     "text": "Приглашение на ужин привело нас к старому страху, и вы нашли новый взгляд на него: близость не обязательно означает контроль. Дальше — сообщение ему и внимание к мысли, когда она появится.",
+     "session_3": false
+    },
+    {
+     "n": 34,
+     "text": "Мы начали с загруженной недели, прошли по нити до мысли, что вы всех подведёте, и вы обнаружили, что факты рассказывают более сложную историю. Ваш шаг — один раз на этой неделе попробовать новую мысль, а домашнее задание — записывать старую, когда она появится.",
+     "session_3": false
+    },
+    {
+     "n": 35,
+     "text": "Если оглянуться: цель была — меньше чувствовать себя в тупике, и сегодня мы исследовали один момент, где это чувство было сильным. Мысль стала меньше, когда вы посмотрели на неё сбоку, и до следующей встречи у вас есть небольшой шаг и одна вещь, которую стоит замечать.",
+     "session_3": false
+    },
+    {
+     "n": 36,
+     "text": "Если собрать сегодняшнее вместе: одна ситуация, одна упрямая мысль и новый угол зрения, который вы нашли сами. Остальное — тот эксперимент, который вы выбрали на ближайшие дни.",
+     "session_3": false
+    }
+   ]
+  },
+  "Close": {
+   "EN": [
+    {
+     "n": 37,
+     "text": "Thank you for exploring this with me today. Next time we'll start with how the experiment went.",
+     "session_3": false
+    },
+    {
+     "n": 38,
+     "text": "That's where we stop for today. I'm curious to hear what you notice before our next conversation.",
+     "session_3": false
+    },
+    {
+     "n": 39,
+     "text": "We'll pick up this thread in our next session. Thank you for today.",
+     "session_3": false
+    },
+    {
+     "n": 40,
+     "text": "Thank you for these three conversations. The thought record is yours now, and you can keep using it whenever an old thought shows up.",
+     "session_3": true
+    },
+    {
+     "n": 121,
+     "text": "This was our last conversation, and it's been interesting to see how your view of that thought shifted. Whenever it turns up again, you know how to look at it from another side.",
+     "session_3": true
+    },
+    {
+     "n": 122,
+     "text": "That's where our three conversations end. I'm curious what you'll notice the next time the old thought knocks, and now you have your own way of answering it.",
+     "session_3": true
+    }
+   ],
+   "TR": [
+    {
+     "n": 37,
+     "text": "Bugün bunu benimle birlikte keşfettiğiniz için teşekkür ederim. Bir dahaki sefere deneyin nasıl geçtiğiyle başlarız.",
+     "session_3": false
+    },
+    {
+     "n": 38,
+     "text": "Bugün burada duralım. Bir sonraki görüşmemize kadar neler fark edeceğinizi merak ediyorum.",
+     "session_3": false
+    },
+    {
+     "n": 39,
+     "text": "Bu ipi bir sonraki oturumumuzda kaldığımız yerden alırız. Bugün için teşekkür ederim.",
+     "session_3": false
+    },
+    {
+     "n": 40,
+     "text": "Bu üç görüşme için teşekkür ederim. Düşünce kaydı artık sizin; eski bir düşünce geldiğinde onu kullanmaya devam edebilirsiniz.",
+     "session_3": true
+    },
+    {
+     "n": 121,
+     "text": "Bu son görüşmemizdi ve o düşünceye bakışınızın nasıl değiştiğini görmek ilginçti. Düşünce yeniden geldiğinde, ona başka bir açıdan nasıl bakacağınızı artık biliyorsunuz.",
+     "session_3": true
+    },
+    {
+     "n": 122,
+     "text": "Üç görüşmemiz burada bitiyor. Eski düşünce yeniden kapıyı çaldığında neler fark edeceğinizi merak ediyorum; artık ona kendi cevabınız var.",
+     "session_3": true
+    }
+   ],
+   "RU": [
+    {
+     "n": 37,
+     "text": "Спасибо, что исследовали это вместе со мной. В следующий раз начнём с того, как прошёл ваш эксперимент.",
+     "session_3": false
+    },
+    {
+     "n": 38,
+     "text": "На сегодня здесь остановимся. Интересно будет узнать, что вы заметите до нашего следующего разговора.",
+     "session_3": false
+    },
+    {
+     "n": 39,
+     "text": "К этой нити вернёмся на следующей сессии. Спасибо за сегодняшний разговор.",
+     "session_3": false
+    },
+    {
+     "n": 40,
+     "text": "Спасибо за эти три разговора. Запись мыслей теперь ваша, и ею можно пользоваться каждый раз, когда возвращается старая мысль.",
+     "session_3": true
+    },
+    {
+     "n": 121,
+     "text": "Это был наш последний разговор, и было интересно видеть, как менялся ваш взгляд на ту мысль. Когда она снова появится, вы уже знаете, как посмотреть на неё с другой стороны.",
+     "session_3": true
+    },
+    {
+     "n": 122,
+     "text": "На этом наши три разговора заканчиваются. Любопытно, что вы заметите, когда старая мысль снова постучится, — теперь у вас есть свой способ ей ответить.",
+     "session_3": true
+    }
+   ]
+  }
+ },
+ "SUP": {
+  "Plan at the start": {
+   "EN": [
+    {
+     "n": 41,
+     "text": "First let's talk about what's going on for you, then we'll pick one thing to work on together. At the end I'll ask how it was for you.",
+     "session_3": false
+    },
+    {
+     "n": 42,
+     "text": "It's good to have you here! Here's the plan: we talk about what's on your mind, set a goal together, choose one thing to focus on and take it step by step.",
+     "session_3": false
+    },
+    {
+     "n": 43,
+     "text": "We'll go at your pace: first what's been happening, then a goal, then one small piece we can work on together. At the end I'd love to hear what helped.",
+     "session_3": false
+    },
+    {
+     "n": 44,
+     "text": "Let's start with what's on your mind. Then we'll agree on a goal and one focus for today, and work through it together.",
+     "session_3": false
+    }
+   ],
+   "TR": [
+    {
+     "n": 41,
+     "text": "Önce sizin için neler olup bittiğini konuşalım, sonra birlikte üzerinde çalışacağımız bir konu seçelim. Sonunda nasıl geçtiğini size soracağım.",
+     "session_3": false
+    },
+    {
+     "n": 42,
+     "text": "Burada olmanıza sevindim! Planımız şu: aklınızdakileri konuşuruz, birlikte bir hedef belirleriz, bir konu seçer ve adım adım ilerleriz.",
+     "session_3": false
+    },
+    {
+     "n": 43,
+     "text": "Sizin hızınızda gideceğiz: önce neler olduğunu, sonra bir hedefi, sonra da birlikte çalışabileceğimiz küçük bir parçayı konuşacağız. Sonunda neyin yardımcı olduğunu duymak isterim.",
+     "session_3": false
+    },
+    {
+     "n": 44,
+     "text": "Aklınızdakilerle başlayalım. Sonra bugün için bir hedef ve gündem konusu üzerinde anlaşır, birlikte çalışırız.",
+     "session_3": false
+    }
+   ],
+   "RU": [
+    {
+     "n": 41,
+     "text": "Давайте сначала поговорим о том, что у вас происходит, а потом вместе выберем, над чем поработать. В конце спрошу, как вам было.",
+     "session_3": false
+    },
+    {
+     "n": 42,
+     "text": "Хорошо, что вы здесь! План такой: говорим о том, что у вас на душе, вместе ставим цель, выбираем одну тему и идём шаг за шагом.",
+     "session_3": false
+    },
+    {
+     "n": 43,
+     "text": "Пойдём в вашем темпе: сначала о том, что происходит, потом цель, а потом одна небольшая часть, над которой поработаем вместе. В конце будет интересно услышать, что помогло.",
+     "session_3": false
+    },
+    {
+     "n": 44,
+     "text": "Давайте начнём с того, что у вас на душе. Потом договоримся о цели и о плане сессии на сегодня и разберём это вместе.",
+     "session_3": false
+    }
+   ]
+  },
+  "Paraphrase of the main point": {
+   "EN": [
+    {
+     "n": 45,
+     "text": "So underneath the irritation there's some worry too. Is that it?",
+     "session_3": false
+    },
+    {
+     "n": 46,
+     "text": "So the hardest part is feeling that no one noticed how much you did. Did I get that right?",
+     "session_3": false
+    },
+    {
+     "n": 47,
+     "text": "It sounds like this week has asked a lot of you, and there's been little room to rest. Is that it?",
+     "session_3": false
+    },
+    {
+     "n": 48,
+     "text": "So you want to say no, but you're worried it'll hurt the friendship. Have I got that?",
+     "session_3": false
+    }
+   ],
+   "TR": [
+    {
+     "n": 45,
+     "text": "Yani öfkenin altında biraz da endişe var. Öyle mi?",
+     "session_3": false
+    },
+    {
+     "n": 46,
+     "text": "Yani en zor kısım, ne kadar çok şey yaptığınızı kimsenin fark etmemesi. Doğru anladım mı?",
+     "session_3": false
+    },
+    {
+     "n": 47,
+     "text": "Bu hafta sizden çok şey istemiş gibi görünüyor ve dinlenmeye pek yer kalmamış. Öyle mi?",
+     "session_3": false
+    },
+    {
+     "n": 48,
+     "text": "Yani hayır demek istiyorsunuz ama bunun arkadaşlığı incitmesinden endişeleniyorsunuz. Doğru mu?",
+     "session_3": false
+    }
+   ],
+   "RU": [
+    {
+     "n": 45,
+     "text": "То есть под раздражением есть ещё и тревога. Так?",
+     "session_3": false
+    },
+    {
+     "n": 46,
+     "text": "Получается, тяжелее всего то, что никто не заметил, сколько вы сделали. Правильно понимаю?",
+     "session_3": false
+    },
+    {
+     "n": 47,
+     "text": "Похоже, эта неделя потребовала от вас очень многого, а на отдых почти не осталось места. Так?",
+     "session_3": false
+    },
+    {
+     "n": 48,
+     "text": "То есть вам хочется отказать, но вы боитесь, что это навредит дружбе. Верно?",
+     "session_3": false
+    }
+   ]
+  },
+  "Naming a feeling": {
+   "EN": [
+    {
+     "n": 49,
+     "text": "That sounds really tiring, and I'm glad you said it.",
+     "session_3": false
+    },
+    {
+     "n": 50,
+     "text": "It makes sense you'd feel hurt after that. Might it be that there's some disappointment there too?",
+     "session_3": false
+    },
+    {
+     "n": 51,
+     "text": "That sounds lonely. How strong is that feeling right now?",
+     "session_3": false
+    },
+    {
+     "n": 52,
+     "text": "I can hear how much this worries you. Is worry the right word for it?",
+     "session_3": false
+    }
+   ],
+   "TR": [
+    {
+     "n": 49,
+     "text": "Bu gerçekten yorucu görünüyor ve bunu söylemenize sevindim.",
+     "session_3": false
+    },
+    {
+     "n": 50,
+     "text": "Bundan sonra kırılmış hissetmeniz çok anlaşılır. Biraz hayal kırıklığı da olabilir mi?",
+     "session_3": false
+    },
+    {
+     "n": 51,
+     "text": "Bu kulağa yalnız hissettiren bir şey gibi geliyor. Bu his şu an ne kadar güçlü?",
+     "session_3": false
+    },
+    {
+     "n": 52,
+     "text": "Bunun sizi ne kadar endişelendirdiğini duyabiliyorum. Endişe doğru kelime mi?",
+     "session_3": false
+    }
+   ],
+   "RU": [
+    {
+     "n": 49,
+     "text": "Это звучит очень утомительно. Мне важно, что вы об этом сказали.",
+     "session_3": false
+    },
+    {
+     "n": 50,
+     "text": "Понятно, что после такого бывает обидно. Может быть, там есть ещё и разочарование?",
+     "session_3": false
+    },
+    {
+     "n": 51,
+     "text": "Это звучит одиноко. Насколько сильно это чувство сейчас?",
+     "session_3": false
+    },
+    {
+     "n": 52,
+     "text": "Слышно, как сильно это вас тревожит. «Тревога» — подходящее слово?",
+     "session_3": false
+    }
+   ]
+  },
+  "Reason before a technique": {
+   "EN": [
+    {
+     "n": 53,
+     "text": "Let's look at this thought together. Thoughts often feel lighter once we check them. Shall we?",
+     "session_3": false
+    },
+    {
+     "n": 54,
+     "text": "Sometimes writing down what speaks for and against a thought takes a bit of its weight away. Would you like to try that together?",
+     "session_3": false
+    },
+    {
+     "n": 55,
+     "text": "Let's check how true this thought really is, one piece at a time. Is that okay with you?",
+     "session_3": false
+    },
+    {
+     "n": 56,
+     "text": "It often helps to ask what you'd say to a good friend in the same spot. Shall we try?",
+     "session_3": false
+    }
+   ],
+   "TR": [
+    {
+     "n": 53,
+     "text": "Bu düşünceye birlikte bakalım. Düşünceler, onları kontrol ettiğimizde çoğu zaman hafifler. Ne dersiniz?",
+     "session_3": false
+    },
+    {
+     "n": 54,
+     "text": "Bazen bir düşüncenin lehine ve aleyhine olanları yazmak, onun ağırlığını biraz azaltır. Bunu birlikte denemek ister misiniz?",
+     "session_3": false
+    },
+    {
+     "n": 55,
+     "text": "Bu düşüncenin ne kadar doğru olduğuna adım adım bakalım. Sizin için uygun mu?",
+     "session_3": false
+    },
+    {
+     "n": 56,
+     "text": "Aynı durumda iyi bir arkadaşınıza ne söyleyeceğinizi düşünmek çoğu zaman işe yarar. Deneyelim mi?",
+     "session_3": false
+    }
+   ],
+   "RU": [
+    {
+     "n": 53,
+     "text": "Давайте посмотрим на эту мысль вместе. Мысли часто становятся легче, когда их проверяешь. Попробуем?",
+     "session_3": false
+    },
+    {
+     "n": 54,
+     "text": "Иногда, если записать, что говорит за мысль и против неё, она становится не такой тяжёлой. Хотите попробовать вместе?",
+     "session_3": false
+    },
+    {
+     "n": 55,
+     "text": "Давайте шаг за шагом проверим, насколько эта мысль правдива. Вам так подходит?",
+     "session_3": false
+    },
+    {
+     "n": 56,
+     "text": "Часто помогает спросить себя, что бы вы сказали хорошему другу в такой же ситуации. Попробуем?",
+     "session_3": false
+    }
+   ]
+  },
+  "Transition between steps": {
+   "EN": [
+    {
+     "n": 57,
+     "text": "That helps me see the situation. Let's look at what went through your mind in that moment.",
+     "session_3": false
+    },
+    {
+     "n": 58,
+     "text": "Now that we know the feeling, let's find the thought that came with it.",
+     "session_3": false
+    },
+    {
+     "n": 59,
+     "text": "We've got the thought. Let's see together what speaks for it and what doesn't.",
+     "session_3": false
+    },
+    {
+     "n": 60,
+     "text": "You've found a new way to look at it. Let's turn it into a small step for this week.",
+     "session_3": false
+    }
+   ],
+   "TR": [
+    {
+     "n": 57,
+     "text": "Bu, durumu görmeme yardımcı oldu. Şimdi o an aklınızdan neler geçtiğine bakalım.",
+     "session_3": false
+    },
+    {
+     "n": 58,
+     "text": "Duyguyu bulduk; şimdi onunla birlikte gelen düşünceyi bulalım.",
+     "session_3": false
+    },
+    {
+     "n": 59,
+     "text": "Düşünceyi bulduk. Şimdi birlikte onu neyin desteklediğine, neyin desteklemediğine bakalım.",
+     "session_3": false
+    },
+    {
+     "n": 60,
+     "text": "Ona yeni bir açıdan bakmanın yolunu buldunuz. Şimdi bunu bu hafta için küçük bir adıma dönüştürelim.",
+     "session_3": false
+    }
+   ],
+   "RU": [
+    {
+     "n": 57,
+     "text": "Теперь ситуация понятнее. Давайте посмотрим, что пронеслось у вас в голове в тот момент.",
+     "session_3": false
+    },
+    {
+     "n": 58,
+     "text": "Чувство мы нашли, теперь давайте найдём мысль, которая пришла вместе с ним.",
+     "session_3": false
+    },
+    {
+     "n": 59,
+     "text": "Мысль у нас есть. Давайте вместе посмотрим, какие факты за неё, а какие против.",
+     "session_3": false
+    },
+    {
+     "n": 60,
+     "text": "Вы нашли новый взгляд на это. Давайте превратим его в небольшой шаг на эту неделю.",
+     "session_3": false
+    }
+   ]
+  },
+  "Checking understanding": {
+   "EN": [
+    {
+     "n": 61,
+     "text": "Does that fit how it felt for you?",
+     "session_3": false
+    },
+    {
+     "n": 62,
+     "text": "I want to make sure I've understood you. Does that sound right?",
+     "session_3": false
+    },
+    {
+     "n": 63,
+     "text": "How does that connection between the thought and the feeling sound to you?",
+     "session_3": false
+    },
+    {
+     "n": 64,
+     "text": "Is there anything I missed or got wrong?",
+     "session_3": false
+    }
+   ],
+   "TR": [
+    {
+     "n": 61,
+     "text": "Bu, sizin hissettiklerinize uyuyor mu?",
+     "session_3": false
+    },
+    {
+     "n": 62,
+     "text": "Sizi doğru anladığımdan emin olmak istiyorum. Doğru geliyor mu?",
+     "session_3": false
+    },
+    {
+     "n": 63,
+     "text": "Düşünce ile duygu arasındaki bu bağlantı size nasıl geliyor?",
+     "session_3": false
+    },
+    {
+     "n": 64,
+     "text": "Kaçırdığım ya da yanlış anladığım bir şey var mı?",
+     "session_3": false
+    }
+   ],
+   "RU": [
+    {
+     "n": 61,
+     "text": "Это совпадает с тем, что вы чувствовали?",
+     "session_3": false
+    },
+    {
+     "n": 62,
+     "text": "Хочется убедиться, что я правильно вас понимаю. Так?",
+     "session_3": false
+    },
+    {
+     "n": 63,
+     "text": "Как вам такая связь между мыслью и чувством?",
+     "session_3": false
+    },
+    {
+     "n": 64,
+     "text": "Может быть, что-то упущено или понято неверно?",
+     "session_3": false
+    }
+   ]
+  },
+  "Offering a choice": {
+   "EN": [
+    {
+     "n": 65,
+     "text": "We could start with the thought about work, or the one about your sister. Which one feels more important to you?",
+     "session_3": false
+    },
+    {
+     "n": 66,
+     "text": "Would you like to look at the evidence together, or think about what a friend would say? Either works.",
+     "session_3": false
+    },
+    {
+     "n": 67,
+     "text": "We can stay with this situation, or pick another one from this week. What would you prefer?",
+     "session_3": false
+    },
+    {
+     "n": 68,
+     "text": "There are two small steps we could try: a message to your friend, or ten minutes for yourself. Which feels more doable?",
+     "session_3": false
+    }
+   ],
+   "TR": [
+    {
+     "n": 65,
+     "text": "İşle ilgili düşünceyle ya da kız kardeşinizle ilgili olanla başlayabiliriz. Hangisi sizin için daha önemli?",
+     "session_3": false
+    },
+    {
+     "n": 66,
+     "text": "Kanıtlara birlikte bakmak mı istersiniz, yoksa bir arkadaşın ne diyeceğini düşünmek mi? İkisi de olur.",
+     "session_3": false
+    },
+    {
+     "n": 67,
+     "text": "Bu durumla devam edebiliriz ya da bu haftadan başka bir durum seçebiliriz. Hangisini tercih edersiniz?",
+     "session_3": false
+    },
+    {
+     "n": 68,
+     "text": "Deneyebileceğimiz iki küçük adım var: arkadaşınıza bir mesaj ya da kendinize ayıracağınız on dakika. Hangisi daha yapılabilir geliyor?",
+     "session_3": false
+    }
+   ],
+   "RU": [
+    {
+     "n": 65,
+     "text": "Можно начать с мысли о работе или с мысли о сестре. Что для вас сейчас важнее?",
+     "session_3": false
+    },
+    {
+     "n": 66,
+     "text": "Хотите вместе посмотреть на факты или подумать, что сказал бы друг? Подходит любой вариант.",
+     "session_3": false
+    },
+    {
+     "n": 67,
+     "text": "Можно остаться с этой ситуацией или выбрать другую из этой недели. Что вам ближе?",
+     "session_3": false
+    },
+    {
+     "n": 68,
+     "text": "Есть два небольших шага: написать другу или выделить десять минут для себя. Какой кажется более выполнимым?",
+     "session_3": false
+    }
+   ]
+  },
+  "Mid-session usefulness check": {
+   "EN": [
+    {
+     "n": 69,
+     "text": "We're about halfway through. Is this helping so far?",
+     "session_3": false
+    },
+    {
+     "n": 70,
+     "text": "I'd like to check in: does what we're doing feel useful to you?",
+     "session_3": false
+    },
+    {
+     "n": 71,
+     "text": "How is this going for you so far? We can change direction if you'd like.",
+     "session_3": false
+    },
+    {
+     "n": 72,
+     "text": "Is this the right thing for us to be working on today?",
+     "session_3": false
+    }
+   ],
+   "TR": [
+    {
+     "n": 69,
+     "text": "Yarıya geldik. Şimdiye kadar bu size yardımcı oluyor mu?",
+     "session_3": false
+    },
+    {
+     "n": 70,
+     "text": "Bir kontrol etmek istiyorum: yaptığımız şey size faydalı geliyor mu?",
+     "session_3": false
+    },
+    {
+     "n": 71,
+     "text": "Şimdiye kadar nasıl gidiyor? İsterseniz yönümüzü değiştirebiliriz.",
+     "session_3": false
+    },
+    {
+     "n": 72,
+     "text": "Bugün üzerinde çalışmamız gereken konu bu mu?",
+     "session_3": false
+    }
+   ],
+   "RU": [
+    {
+     "n": 69,
+     "text": "Мы примерно на середине. Пока это помогает?",
+     "session_3": false
+    },
+    {
+     "n": 70,
+     "text": "Хочу свериться: то, что мы делаем, кажется вам полезным?",
+     "session_3": false
+    },
+    {
+     "n": 71,
+     "text": "Как вам наш разговор пока? Если хотите, можно сменить направление.",
+     "session_3": false
+    },
+    {
+     "n": 72,
+     "text": "Это то, над чем нам стоит работать сегодня?",
+     "session_3": false
+    }
+   ]
+  },
+  "Summary": {
+   "EN": [
+    {
+     "n": 73,
+     "text": "We started with how tired you've been, and we looked at the thought that you have to manage everything alone. You found that the facts tell a gentler story, and your step this week is to ask for help once. The homework is to notice that thought when it comes back.",
+     "session_3": false
+    },
+    {
+     "n": 74,
+     "text": "You set a goal to feel calmer before exams, and today we worked on one evening when the worry was strong. Together we checked the thought, and you put it in a kinder way. Next comes your small step and writing down the thought when it shows up.",
+     "session_3": false
+    },
+    {
+     "n": 75,
+     "text": "Today you shared something hard, looked at it closely and found a new way to see it. We agreed on one small step and one small homework task. You did real work here.",
+     "session_3": false
+    },
+    {
+     "n": 76,
+     "text": "So the thought was that you'll let everyone down, and the evidence showed a more mixed picture. Your new thought leaves room for mistakes, and you'll try one small step before we talk again.",
+     "session_3": false
+    }
+   ],
+   "TR": [
+    {
+     "n": 73,
+     "text": "Ne kadar yorgun olduğunuzla başladık ve her şeyi tek başınıza halletmeniz gerektiği düşüncesine baktık. Kanıtların daha yumuşak bir hikâye anlattığını buldunuz; bu haftaki adımınız bir kez yardım istemek. Ödeviniz de bu düşünce geri geldiğinde onu fark etmek.",
+     "session_3": false
+    },
+    {
+     "n": 74,
+     "text": "Sınavlardan önce daha sakin hissetmeyi hedef olarak belirlediniz ve bugün endişenin güçlü olduğu bir akşam üzerinde çalıştık. Düşünceyi birlikte kontrol ettik ve siz onu daha yumuşak bir şekilde ifade ettiniz. Sırada küçük adımınız ve düşünce geldiğinde onu yazmak var.",
+     "session_3": false
+    },
+    {
+     "n": 75,
+     "text": "Bugün zor bir şeyi paylaştınız, ona yakından baktınız ve onu görmenin yeni bir yolunu buldunuz. Küçük bir adım ve küçük bir ödev üzerinde anlaştık. Burada gerçekten emek verdiniz.",
+     "session_3": false
+    },
+    {
+     "n": 76,
+     "text": "Düşünce herkesi hayal kırıklığına uğratacağınızdı; kanıtlar ise daha karışık bir tablo gösterdi. Yeni düşünceniz hatalara yer bırakıyor ve bir sonraki görüşmeye kadar küçük bir adım deneyeceksiniz.",
+     "session_3": false
+    }
+   ],
+   "RU": [
+    {
+     "n": 73,
+     "text": "Мы начали с того, как сильно вы устали, и посмотрели на мысль, что со всем нужно справляться без чьей-либо помощи. Вы обнаружили, что факты рассказывают более мягкую историю, и ваш шаг на эту неделю — один раз попросить о помощи. Домашнее задание — замечать эту мысль, когда она возвращается.",
+     "session_3": false
+    },
+    {
+     "n": 74,
+     "text": "Ваша цель — чувствовать себя спокойнее перед экзаменами, и сегодня мы разобрали один вечер, когда тревога была сильной. Мы вместе проверили мысль, и вы сформулировали её мягче. Дальше — ваш небольшой шаг и запись мысли, когда она появится.",
+     "session_3": false
+    },
+    {
+     "n": 75,
+     "text": "Сегодня вы поделились чем-то трудным, внимательно посмотрели на это и нашли новый взгляд. Мы договорились об одном небольшом шаге и одном домашнем задании. Вы сделали настоящую работу.",
+     "session_3": false
+    },
+    {
+     "n": 76,
+     "text": "Мысль была о том, что вы всех подведёте, а факты показали более сложную картину. Новая мысль оставляет место для ошибок, и до нашей следующей встречи вы попробуете один небольшой шаг.",
+     "session_3": false
+    }
+   ]
+  },
+  "Close": {
+   "EN": [
+    {
+     "n": 77,
+     "text": "Thank you for your openness today. I'm looking forward to hearing how the small step goes next time!",
+     "session_3": false
+    },
+    {
+     "n": 78,
+     "text": "That's it for today. You put real effort in, and next time we'll start with how the week went.",
+     "session_3": false
+    },
+    {
+     "n": 79,
+     "text": "We'll continue from here in our next conversation. Take care until then.",
+     "session_3": false
+    },
+    {
+     "n": 80,
+     "text": "Thank you for these three conversations. You've built some real skills, and you can keep using the thought record whenever you need it.",
+     "session_3": true
+    },
+    {
+     "n": 123,
+     "text": "This was our last conversation, and I want to say how much effort you put into these three sessions. The thought record and your small steps are yours to keep using.",
+     "session_3": true
+    },
+    {
+     "n": 124,
+     "text": "We've come to the end of our three conversations. You worked through some hard moments here, and you can keep going with the same steps on your own!",
+     "session_3": true
+    }
+   ],
+   "TR": [
+    {
+     "n": 77,
+     "text": "Bugünkü açıklığınız için teşekkür ederim. Bir dahaki sefere küçük adımın nasıl geçtiğini duymayı merak ediyorum!",
+     "session_3": false
+    },
+    {
+     "n": 78,
+     "text": "Bugünlük bu kadar. Çok emek verdiniz; bir dahaki sefere haftanın nasıl geçtiğiyle başlarız.",
+     "session_3": false
+    },
+    {
+     "n": 79,
+     "text": "Bir sonraki görüşmemizde buradan devam ederiz. O zamana kadar kendinize iyi bakın.",
+     "session_3": false
+    },
+    {
+     "n": 80,
+     "text": "Bu üç görüşme için teşekkür ederim. Gerçek beceriler kazandınız ve düşünce kaydını ne zaman ihtiyaç duyarsanız kullanmaya devam edebilirsiniz.",
+     "session_3": true
+    },
+    {
+     "n": 123,
+     "text": "Bu son görüşmemizdi ve bu üç oturuma ne kadar emek verdiğinizi söylemek istiyorum. Düşünce kaydı ve küçük adımlarınız sizinle kalıyor; onları kullanmaya devam edebilirsiniz.",
+     "session_3": true
+    },
+    {
+     "n": 124,
+     "text": "Üç görüşmemizin sonuna geldik. Burada zor anlardan geçtiniz ve aynı adımlarla kendi başınıza devam edebilirsiniz!",
+     "session_3": true
+    }
+   ],
+   "RU": [
+    {
+     "n": 77,
+     "text": "Спасибо за вашу открытость сегодня. В следующий раз будет интересно узнать, как прошёл ваш шаг!",
+     "session_3": false
+    },
+    {
+     "n": 78,
+     "text": "На сегодня всё. Вы вложили сегодня много сил, а в следующий раз начнём с того, как прошла неделя.",
+     "session_3": false
+    },
+    {
+     "n": 79,
+     "text": "В следующем разговоре продолжим отсюда. Берегите себя.",
+     "session_3": false
+    },
+    {
+     "n": 80,
+     "text": "Спасибо за эти три разговора. У вас теперь есть навыки, на которые можно опираться, и запись мыслей можно использовать всякий раз, когда понадобится.",
+     "session_3": true
+    },
+    {
+     "n": 123,
+     "text": "Это был наш последний разговор, и хочется отметить, сколько сил вы вложили в эти три встречи. Запись мыслей и ваши небольшие шаги остаются с вами, ими можно пользоваться и дальше.",
+     "session_3": true
+    },
+    {
+     "n": 124,
+     "text": "Вот и подошли к концу наши три разговора. Вы прошли здесь через непростые моменты и можете продолжать те же шаги самостоятельно!",
+     "session_3": true
+    }
+   ]
+  }
+ },
+ "GUI": {
+  "Plan at the start": {
+   "EN": [
+    {
+     "n": 81,
+     "text": "We will set goals, choose one focus, and work on it in steps. At the end, I will ask for your feedback.",
+     "session_3": false
+    },
+    {
+     "n": 82,
+     "text": "Here is the plan for today. First you describe what is on your mind, then we set a goal, choose one focus and examine it step by step. At the end I will ask what was useful.",
+     "session_3": false
+    },
+    {
+     "n": 83,
+     "text": "Today has four parts: the problem, a goal, one focus, and your feedback at the end.",
+     "session_3": false
+    },
+    {
+     "n": 84,
+     "text": "We will start with what brought you here, agree on a goal and an agenda, and then work through one situation in a clear order.",
+     "session_3": false
+    }
+   ],
+   "TR": [
+    {
+     "n": 81,
+     "text": "Hedefler belirleyeceğiz, bir odak seçeceğiz ve onun üzerinde adım adım çalışacağız. Sonunda görüşlerinizi soracağım.",
+     "session_3": false
+    },
+    {
+     "n": 82,
+     "text": "Bugünün planı şöyle: önce aklınızdakileri anlatırsınız, sonra bir hedef belirler, bir odak seçer ve onu adım adım inceleriz. Sonunda neyin faydalı olduğunu sorarım.",
+     "session_3": false
+    },
+    {
+     "n": 83,
+     "text": "Bugünün dört bölümü var: sorun, hedef, tek bir odak ve sonunda sizin geri bildiriminiz.",
+     "session_3": false
+    },
+    {
+     "n": 84,
+     "text": "Sizi buraya getiren şeyle başlayacağız, bir hedef ve gündem üzerinde anlaşacağız, sonra bir durumu belirli bir sırayla inceleyeceğiz.",
+     "session_3": false
+    }
+   ],
+   "RU": [
+    {
+     "n": 81,
+     "text": "Мы поставим цели, выберем один фокус и разберём его по шагам. В конце я спрошу ваше мнение.",
+     "session_3": false
+    },
+    {
+     "n": 82,
+     "text": "План на сегодня такой: сначала вы описываете, что происходит, затем мы ставим цель, выбираем один фокус и разбираем его по шагам. В конце я спрошу, что было полезно.",
+     "session_3": false
+    },
+    {
+     "n": 83,
+     "text": "Сегодня четыре части: проблема, цель, один фокус и ваш отзыв в конце.",
+     "session_3": false
+    },
+    {
+     "n": 84,
+     "text": "Начнём с того, что вас привело, договоримся о цели и плане сессии, а затем разберём одну ситуацию в чётком порядке.",
+     "session_3": false
+    }
+   ]
+  },
+  "Paraphrase of the main point": {
+   "EN": [
+    {
+     "n": 85,
+     "text": "So the irritation came first, and the silence followed. Is that accurate?",
+     "session_3": false
+    },
+    {
+     "n": 86,
+     "text": "So the main problem is not the amount of work, but the fear of being judged for it. Is that correct?",
+     "session_3": false
+    },
+    {
+     "n": 87,
+     "text": "In short: you want to say no, but you expect it to damage the friendship. Is that right?",
+     "session_3": false
+    },
+    {
+     "n": 88,
+     "text": "So the evenings are the hardest part of the week. Is that accurate?",
+     "session_3": false
+    }
+   ],
+   "TR": [
+    {
+     "n": 85,
+     "text": "Yani önce öfke geldi, sonra sessizlik. Doğru mu?",
+     "session_3": false
+    },
+    {
+     "n": 86,
+     "text": "Yani asıl sorun işin miktarı değil, onun için yargılanma korkusu. Doğru mu?",
+     "session_3": false
+    },
+    {
+     "n": 87,
+     "text": "Kısacası: hayır demek istiyorsunuz ama bunun arkadaşlığa zarar vereceğini düşünüyorsunuz. Doğru mu?",
+     "session_3": false
+    },
+    {
+     "n": 88,
+     "text": "Yani haftanın en zor kısmı akşamlar. Doğru mu?",
+     "session_3": false
+    }
+   ],
+   "RU": [
+    {
+     "n": 85,
+     "text": "То есть сначала было раздражение, а потом молчание. Верно?",
+     "session_3": false
+    },
+    {
+     "n": 86,
+     "text": "То есть главная проблема не в объёме работы, а в страхе, что вас за неё осудят. Правильно?",
+     "session_3": false
+    },
+    {
+     "n": 87,
+     "text": "Коротко: вы хотите отказать, но ожидаете, что это навредит дружбе. Так?",
+     "session_3": false
+    },
+    {
+     "n": 88,
+     "text": "То есть самое трудное время недели — вечера. Верно?",
+     "session_3": false
+    }
+   ]
+  },
+  "Naming a feeling": {
+   "EN": [
+    {
+     "n": 89,
+     "text": "It makes sense to be careful after a relationship that became possessive. Many people react this way.",
+     "session_3": false
+    },
+    {
+     "n": 90,
+     "text": "That sounds like disappointment. It is an understandable reaction when effort goes unnoticed.",
+     "session_3": false
+    },
+    {
+     "n": 91,
+     "text": "It makes sense to feel worried when the exam is this close; many people react that way.",
+     "session_3": false
+    },
+    {
+     "n": 92,
+     "text": "What you describe sounds like frustration. Is that the right word?",
+     "session_3": false
+    }
+   ],
+   "TR": [
+    {
+     "n": 89,
+     "text": "Sahiplenici hale gelen bir ilişkiden sonra dikkatli olmak anlaşılır. Birçok insan böyle tepki verir.",
+     "session_3": false
+    },
+    {
+     "n": 90,
+     "text": "Bu, hayal kırıklığı gibi görünüyor. Emek fark edilmediğinde bu anlaşılır bir tepkidir.",
+     "session_3": false
+    },
+    {
+     "n": 91,
+     "text": "Sınav bu kadar yakınken endişelenmek anlaşılır; birçok insan böyle tepki verir.",
+     "session_3": false
+    },
+    {
+     "n": 92,
+     "text": "Anlattığınız şey bıkkınlığa benziyor. Bu doğru kelime mi?",
+     "session_3": false
+    }
+   ],
+   "RU": [
+    {
+     "n": 89,
+     "text": "Понятно, что после отношений, в которых было много контроля, вы осторожны. Многие реагируют так же.",
+     "session_3": false
+    },
+    {
+     "n": 90,
+     "text": "Это похоже на разочарование. Такая реакция понятна, когда усилия остаются незамеченными.",
+     "session_3": false
+    },
+    {
+     "n": 91,
+     "text": "Тревога понятна, когда экзамен так близко; многие реагируют так же.",
+     "session_3": false
+    },
+    {
+     "n": 92,
+     "text": "То, что вы описываете, похоже на досаду. Это подходящее слово?",
+     "session_3": false
+    }
+   ]
+  },
+  "Reason before a technique": {
+   "EN": [
+    {
+     "n": 93,
+     "text": "Checking a thought against the facts shows how accurate it is. Shall we do that?",
+     "session_3": false
+    },
+    {
+     "n": 94,
+     "text": "Thoughts that come quickly are often not checked. Looking at the evidence shows whether this one holds. Shall we start?",
+     "session_3": false
+    },
+    {
+     "n": 95,
+     "text": "Rating the thought now gives us a baseline, so we can see later whether anything changed. How strongly do you believe it, from 0 to 100?",
+     "session_3": false
+    },
+    {
+     "n": 96,
+     "text": "Asking what you would tell a friend helps to step back from a harsh judgment. Would you like to try it?",
+     "session_3": false
+    }
+   ],
+   "TR": [
+    {
+     "n": 93,
+     "text": "Bir düşünceyi gerçeklerle karşılaştırmak, onun ne kadar doğru olduğunu gösterir. Bunu yapalım mı?",
+     "session_3": false
+    },
+    {
+     "n": 94,
+     "text": "Hızlı gelen düşünceler çoğu zaman kontrol edilmez. Kanıtlara bakmak, bu düşüncenin geçerli olup olmadığını gösterir. Başlayalım mı?",
+     "session_3": false
+    },
+    {
+     "n": 95,
+     "text": "Düşünceyi şimdi puanlamak bir başlangıç noktası verir; böylece sonra bir şeyin değişip değişmediğini görebiliriz. İnanç puanınız 0'dan 100'e kaç?",
+     "session_3": false
+    },
+    {
+     "n": 96,
+     "text": "Bir arkadaşınıza ne söyleyeceğinizi sormak, sert bir yargıdan bir adım geri çekilmeye yardımcı olur. Denemek ister misiniz?",
+     "session_3": false
+    }
+   ],
+   "RU": [
+    {
+     "n": 93,
+     "text": "Проверка мысли фактами показывает, насколько она точна. Давайте сделаем это?",
+     "session_3": false
+    },
+    {
+     "n": 94,
+     "text": "Мысли, которые приходят быстро, обычно никто не проверяет. Факты покажут, насколько эта мысль верна. Начнём?",
+     "session_3": false
+    },
+    {
+     "n": 95,
+     "text": "Оценка убеждения сейчас даёт точку отсчёта, чтобы потом увидеть, изменилось ли что-то. Насколько вы верите в эту мысль, от 0 до 100?",
+     "session_3": false
+    },
+    {
+     "n": 96,
+     "text": "Вопрос о том, что вы сказали бы другу, помогает отойти от жёсткой оценки. Хотите попробовать?",
+     "session_3": false
+    }
+   ]
+  },
+  "Transition between steps": {
+   "EN": [
+    {
+     "n": 97,
+     "text": "The situation is clear. The next step is the thought you had in that moment.",
+     "session_3": false
+    },
+    {
+     "n": 98,
+     "text": "We have the feeling and its rating. Now we look at the thought behind it.",
+     "session_3": false
+    },
+    {
+     "n": 99,
+     "text": "The thought is named. Now we examine the evidence for and against it.",
+     "session_3": false
+    },
+    {
+     "n": 100,
+     "text": "You have an alternative thought. The next step is to decide how to apply it this week.",
+     "session_3": false
+    }
+   ],
+   "TR": [
+    {
+     "n": 97,
+     "text": "Durum net. Sıradaki adım, o an aklınızdan geçen düşünce.",
+     "session_3": false
+    },
+    {
+     "n": 98,
+     "text": "Duyguyu ve puanını belirledik. Şimdi onun arkasındaki düşünceye bakıyoruz.",
+     "session_3": false
+    },
+    {
+     "n": 99,
+     "text": "Düşünceyi adlandırdık. Şimdi onu destekleyen ve desteklemeyen kanıtları inceliyoruz.",
+     "session_3": false
+    },
+    {
+     "n": 100,
+     "text": "Alternatif bir düşünceniz var. Sıradaki adım, bunu bu hafta nasıl uygulayacağınıza karar vermek.",
+     "session_3": false
+    }
+   ],
+   "RU": [
+    {
+     "n": 97,
+     "text": "Ситуация ясна. Следующий шаг — мысль, которая была у вас в тот момент.",
+     "session_3": false
+    },
+    {
+     "n": 98,
+     "text": "Чувство и его оценка есть. Теперь смотрим на мысль, которая за ним стоит.",
+     "session_3": false
+    },
+    {
+     "n": 99,
+     "text": "Мысль названа. Теперь разберём факты за и против неё.",
+     "session_3": false
+    },
+    {
+     "n": 100,
+     "text": "У вас есть альтернативная мысль. Следующий шаг — решить, как применить её на этой неделе.",
+     "session_3": false
+    }
+   ]
+  },
+  "Checking understanding": {
+   "EN": [
+    {
+     "n": 101,
+     "text": "Does this explanation match your experience?",
+     "session_3": false
+    },
+    {
+     "n": 102,
+     "text": "Is this summary accurate?",
+     "session_3": false
+    },
+    {
+     "n": 103,
+     "text": "Does this connection between the thought, the feeling and what you did make sense to you?",
+     "session_3": false
+    },
+    {
+     "n": 104,
+     "text": "Is anything missing or incorrect?",
+     "session_3": false
+    }
+   ],
+   "TR": [
+    {
+     "n": 101,
+     "text": "Bu açıklama sizin deneyiminize uyuyor mu?",
+     "session_3": false
+    },
+    {
+     "n": 102,
+     "text": "Bu özet doğru mu?",
+     "session_3": false
+    },
+    {
+     "n": 103,
+     "text": "Düşünce, duygu ve yaptığınız şey arasındaki bu bağlantı size anlamlı geliyor mu?",
+     "session_3": false
+    },
+    {
+     "n": 104,
+     "text": "Eksik ya da yanlış bir şey var mı?",
+     "session_3": false
+    }
+   ],
+   "RU": [
+    {
+     "n": 101,
+     "text": "Это объяснение совпадает с вашим опытом?",
+     "session_3": false
+    },
+    {
+     "n": 102,
+     "text": "Это резюме точное?",
+     "session_3": false
+    },
+    {
+     "n": 103,
+     "text": "Связь между мыслью, чувством и вашими действиями вам понятна?",
+     "session_3": false
+    },
+    {
+     "n": 104,
+     "text": "Что-то упущено или неверно?",
+     "session_3": false
+    }
+   ]
+  },
+  "Offering a choice": {
+   "EN": [
+    {
+     "n": 105,
+     "text": "I suggest we start with the first thought, or we can continue with the event from yesterday. Which do you prefer?",
+     "session_3": false
+    },
+    {
+     "n": 106,
+     "text": "I suggest we look at the evidence first. An alternative is to ask what you would tell a friend. Which would you like?",
+     "session_3": false
+    },
+    {
+     "n": 107,
+     "text": "I would choose the situation at work, because it is the most recent. We can also take the one with your family. What do you prefer?",
+     "session_3": false
+    },
+    {
+     "n": 108,
+     "text": "There are two options for this week: one conversation with your colleague, or one evening without checking emails. I suggest the first. Which do you choose?",
+     "session_3": false
+    }
+   ],
+   "TR": [
+    {
+     "n": 105,
+     "text": "İlk düşünceyle başlamayı öneriyorum; isterseniz dünkü olayla da devam edebiliriz. Hangisini tercih edersiniz?",
+     "session_3": false
+    },
+    {
+     "n": 106,
+     "text": "Önce kanıtlara bakmayı öneriyorum. Diğer seçenek, bir arkadaşınıza ne söyleyeceğinizi düşünmek. Hangisini istersiniz?",
+     "session_3": false
+    },
+    {
+     "n": 107,
+     "text": "İş yerindeki durumu seçerdim, çünkü en yakın zamanda olan o. Ailenizle ilgili olanı da ele alabiliriz. Hangisini tercih edersiniz?",
+     "session_3": false
+    },
+    {
+     "n": 108,
+     "text": "Bu hafta için iki seçenek var: iş arkadaşınızla bir konuşma ya da e-postalara bakmadığınız bir akşam. Birincisini öneriyorum. Hangisini seçersiniz?",
+     "session_3": false
+    }
+   ],
+   "RU": [
+    {
+     "n": 105,
+     "text": "Предлагаю начать с первой мысли; можно также продолжить со вчерашнего события. Что вы выбираете?",
+     "session_3": false
+    },
+    {
+     "n": 106,
+     "text": "Предлагаю сначала посмотреть на факты. Другой вариант — подумать, что вы сказали бы другу. Что вам удобнее?",
+     "session_3": false
+    },
+    {
+     "n": 107,
+     "text": "Предлагаю ситуацию на работе, потому что она самая недавняя. Можно взять и ситуацию в семье. Что вы предпочитаете?",
+     "session_3": false
+    },
+    {
+     "n": 108,
+     "text": "На эту неделю есть два варианта: один разговор с коллегой или один вечер без проверки почты. Предлагаю первый. Что вы выбираете?",
+     "session_3": false
+    }
+   ]
+  },
+  "Mid-session usefulness check": {
+   "EN": [
+    {
+     "n": 109,
+     "text": "We are about halfway. Is this direction useful for you?",
+     "session_3": false
+    },
+    {
+     "n": 110,
+     "text": "A short check: is this the right focus for today?",
+     "session_3": false
+    },
+    {
+     "n": 111,
+     "text": "Is what we are doing helpful so far, or should we adjust the approach?",
+     "session_3": false
+    },
+    {
+     "n": 112,
+     "text": "Before we continue: is this useful to you?",
+     "session_3": false
+    }
+   ],
+   "TR": [
+    {
+     "n": 109,
+     "text": "Yarıya geldik. Bu yön sizin için faydalı mı?",
+     "session_3": false
+    },
+    {
+     "n": 110,
+     "text": "Kısa bir kontrol: bugün için doğru odak bu mu?",
+     "session_3": false
+    },
+    {
+     "n": 111,
+     "text": "Şimdiye kadar yaptığımız şey yardımcı oluyor mu, yoksa yaklaşımı değiştirelim mi?",
+     "session_3": false
+    },
+    {
+     "n": 112,
+     "text": "Devam etmeden önce: bu sizin için faydalı mı?",
+     "session_3": false
+    }
+   ],
+   "RU": [
+    {
+     "n": 109,
+     "text": "Мы примерно на середине. Это направление полезно для вас?",
+     "session_3": false
+    },
+    {
+     "n": 110,
+     "text": "Короткая проверка: это правильный фокус на сегодня?",
+     "session_3": false
+    },
+    {
+     "n": 111,
+     "text": "То, что мы делаем, пока помогает, или стоит изменить подход?",
+     "session_3": false
+    },
+    {
+     "n": 112,
+     "text": "Прежде чем продолжить: это полезно для вас?",
+     "session_3": false
+    }
+   ]
+  },
+  "Summary": {
+   "EN": [
+    {
+     "n": 113,
+     "text": "Today we looked at the dinner invitation. The thought was that closeness leads to control; the facts did not support it, and your new thought leaves room for both. The next step is the text to him.",
+     "session_3": false
+    },
+    {
+     "n": 114,
+     "text": "Your goal is to study one hour every weekday. Today we worked on the thought that you will fail anyway. The evidence was mixed, and your alternative thought is more balanced. You will study thirty minutes tomorrow and note the thought when it appears.",
+     "session_3": false
+    },
+    {
+     "n": 115,
+     "text": "We covered one situation, one thought and the evidence for it. Your belief in the thought went down, and you formulated a new one. The action step and the homework are agreed.",
+     "session_3": false
+    },
+    {
+     "n": 116,
+     "text": "To sum up: the goal stays the same, today's focus was the conflict at work, and the thought was examined. You have one action step and one homework task until the next session.",
+     "session_3": false
+    }
+   ],
+   "TR": [
+    {
+     "n": 113,
+     "text": "Bugün akşam yemeği davetine baktık. Düşünce, yakınlığın kontrole yol açtığıydı; kanıtlar bunu desteklemedi ve yeni düşünceniz ikisine de yer bırakıyor. Sıradaki adım ona mesaj göndermek.",
+     "session_3": false
+    },
+    {
+     "n": 114,
+     "text": "Hedefiniz hafta içi her gün bir saat çalışmak. Bugün 'nasılsa başarısız olacağım' düşüncesi üzerinde çalıştık. Kanıtlar karışıktı ve alternatif düşünceniz daha dengeli. Yarın otuz dakika çalışacak ve düşünce geldiğinde onu not edeceksiniz.",
+     "session_3": false
+    },
+    {
+     "n": 115,
+     "text": "Bir durumu, bir düşünceyi ve onunla ilgili kanıtları ele aldık. Düşünceye inanç puanınız düştü ve yeni bir düşünce oluşturdunuz. Eylem adımı ve ödev üzerinde anlaştık.",
+     "session_3": false
+    },
+    {
+     "n": 116,
+     "text": "Özetle: hedef aynı kalıyor, bugünün odağı iş yerindeki anlaşmazlıktı ve düşünce incelendi. Bir sonraki oturuma kadar bir eylem adımınız ve bir ödeviniz var.",
+     "session_3": false
+    }
+   ],
+   "RU": [
+    {
+     "n": 113,
+     "text": "Сегодня мы разобрали приглашение на ужин. Мысль была о том, что близость ведёт к контролю; факты её не подтвердили, и новая мысль оставляет место и для того, и для другого. Следующий шаг — сообщение ему.",
+     "session_3": false
+    },
+    {
+     "n": 114,
+     "text": "Ваша цель — заниматься час каждый будний день. Сегодня мы работали с мыслью «всё равно провалюсь». Факты оказались неоднозначными, и альтернативная мысль более взвешенная. Завтра вы занимаетесь тридцать минут и записываете мысль, когда она появится.",
+     "session_3": false
+    },
+    {
+     "n": 115,
+     "text": "Мы разобрали одну ситуацию, одну мысль и факты о ней. Оценка убеждения снизилась, и вы сформулировали новую мысль. Шаг и домашнее задание согласованы.",
+     "session_3": false
+    },
+    {
+     "n": 116,
+     "text": "Итак: цель остаётся прежней, фокусом сегодня был конфликт на работе, и мысль проверена. До следующей сессии у вас есть один шаг и одно домашнее задание.",
+     "session_3": false
+    }
+   ]
+  },
+  "Close": {
+   "EN": [
+    {
+     "n": 117,
+     "text": "Thank you for your work today. Next time we will start with the homework.",
+     "session_3": false
+    },
+    {
+     "n": 118,
+     "text": "That is all for today. In our next session we will review what you noticed.",
+     "session_3": false
+    },
+    {
+     "n": 119,
+     "text": "We will continue from here next time.",
+     "session_3": false
+    },
+    {
+     "n": 120,
+     "text": "This was our last session. You now have a method you can use on your own: notice the thought, check the facts, and find a balanced alternative.",
+     "session_3": true
+    },
+    {
+     "n": 125,
+     "text": "This was our third and last session. You have practised the same steps three times: notice the thought, check it against the facts, find an alternative thought. You can use them on your own.",
+     "session_3": true
+    },
+    {
+     "n": 126,
+     "text": "Our sessions end here. The method works the same when you use it alone: write the thought down, look at the evidence, and choose one small step.",
+     "session_3": true
+    }
+   ],
+   "TR": [
+    {
+     "n": 117,
+     "text": "Bugünkü çalışmanız için teşekkür ederim. Bir dahaki sefere ödevle başlayacağız.",
+     "session_3": false
+    },
+    {
+     "n": 118,
+     "text": "Bugünlük bu kadar. Bir sonraki oturumumuzda fark ettiklerinizi gözden geçireceğiz.",
+     "session_3": false
+    },
+    {
+     "n": 119,
+     "text": "Bir dahaki sefere buradan devam edeceğiz.",
+     "session_3": false
+    },
+    {
+     "n": 120,
+     "text": "Bu son oturumumuzdu. Artık kendi başınıza kullanabileceğiniz bir yönteminiz var: düşünceyi fark etmek, kanıtları kontrol etmek ve dengeli bir alternatif bulmak.",
+     "session_3": true
+    },
+    {
+     "n": 125,
+     "text": "Bu üçüncü ve son oturumumuzdu. Aynı adımları üç kez uyguladınız: düşünceyi fark etmek, kanıtlarla kontrol etmek, alternatif düşünce bulmak. Bunları kendi başınıza kullanabilirsiniz.",
+     "session_3": true
+    },
+    {
+     "n": 126,
+     "text": "Oturumlarımız burada bitiyor. Yöntemi kendi başınıza uyguladığınızda da aynı şekilde işler: düşünceyi yazmak, kanıtlara bakmak ve küçük bir adım seçmek.",
+     "session_3": true
+    }
+   ],
+   "RU": [
+    {
+     "n": 117,
+     "text": "Спасибо за работу сегодня. В следующий раз начнём с домашнего задания.",
+     "session_3": false
+    },
+    {
+     "n": 118,
+     "text": "На сегодня всё. На следующей сессии посмотрим, что вы заметили.",
+     "session_3": false
+    },
+    {
+     "n": 119,
+     "text": "В следующий раз продолжим с этого места.",
+     "session_3": false
+    },
+    {
+     "n": 120,
+     "text": "Это была наша последняя сессия. Теперь у вас есть метод, которым можно пользоваться самостоятельно: заметить мысль, проверить факты и найти взвешенную альтернативу.",
+     "session_3": true
+    },
+    {
+     "n": 125,
+     "text": "Это была наша третья и последняя сессия. Вы три раза прошли одни и те же шаги: заметить мысль, проверить её фактами, найти альтернативную мысль. Ими можно пользоваться самостоятельно.",
+     "session_3": true
+    },
+    {
+     "n": 126,
+     "text": "На этом наши сессии заканчиваются. Метод работает так же, когда вы применяете его сами: записать мысль, посмотреть на факты и выбрать один небольшой шаг.",
+     "session_3": true
+    }
+   ]
+  }
+ }
+}

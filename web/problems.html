@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- The main fonts at once, before the styles ask for them (no flash of a stand-in font) -->
+  <link rel="preload" href="fonts/nunito-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/nunito-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/playfair-display-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <title>Problems · CBT Persona Robot</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="icon" href="img/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/team.css">
+  <script src="js/team-nav.js" defer></script>
+  <script src="js/info.js" defer></script>
+  <script src="js/problems.js" defer></script>
+  <link rel="stylesheet" href="css/report.css">
+  <script src="js/report.js" defer></script>
+</head>
+<body class="team-page">
+
+  <!-- Problems of the system and «Report a problem» messages (decision of 3 Dec 2026: their own tab,
+       not on the Sessions page). «Done» takes one off the list and off the alerts, for everyone;
+       every detail stays in logs/problems.jsonl in the data folder. -->
+
+  <header class="site-top">
+    <nav class="top-links" aria-label="Team pages">
+      <a class="pill" href="home.html">My page</a>
+    </nav>
+
+    <a class="site-mark" href="home.html">
+      <img src="img/logo-mark.svg" alt="" width="64" height="64">
+      <span class="site-name">CBT Persona Robot</span>
+    </a>
+
+    <div class="top-right">
+      <button class="pill logout" type="button">Log out</button>
+    </div>
+  </header>
+
+  <main class="team-main">
+    <p class="team-problem" role="alert" hidden></p>
+
+    <h1 data-info="Everything that waits for you, in one place. Inbox: all of it, newest first. Tasks: tasks someone asks you to take, and the answers to your own requests. Supervise: sessions without a supervisor and times participants asked for. Problems: what went wrong in the system. Support: the participants' technical help (the lead)." class="home-hello">Messages</h1>
+    <div class="subtabs" role="tablist" aria-label="Messages">
+      <a class="pill subtab" href="messages.html" role="tab" aria-selected="false">Inbox <span class="heading-count inbox-tab-count"></span></a>
+      <a class="pill subtab" href="messages-tasks.html" role="tab" aria-selected="false">Tasks</a>
+      <a class="pill subtab" href="messages-supervise.html" role="tab" data-needs="supervise" aria-selected="false">Supervise</a>
+      <a class="pill subtab pill-current" href="problems.html" role="tab" data-needs="supervise" aria-selected="true" aria-current="page">Problems</a>
+      <a class="pill subtab" href="support.html" role="tab" data-needs="admin" aria-selected="false">Support</a>
+    </div>
+    <p class="home-sub">What went wrong in the system (a model, a check, the voice), and what people sent with «Report a problem». Urgent ones come from participants. When a problem is dealt with, press «Done»: it leaves this list for everyone.</p>
+
+    <section class="team-section">
+      <h2 data-info="What went wrong in the system (a model, a check, the voice, a letter) and what people sent with «Report a problem». Urgent ones come from participants. Press «Done» when it is dealt with." class="team-heading">Open <span class="heading-count open-count"></span></h2>
+      <ul class="rows open-rows"></ul>
+      <p class="rows-empty open-empty" hidden>No open problems.</p>
+    </section>
+
+    <section class="team-section done-section" hidden>
+      <details>
+        <summary data-info="Problems marked «Done», with who and when. They also stay in the log." class="team-heading">Done recently</summary>
+        <ul class="rows done-rows"></ul>
+      </details>
+    </section>
+  </main>
+
+</body>
+</html>

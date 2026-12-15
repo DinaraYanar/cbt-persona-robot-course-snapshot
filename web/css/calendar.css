@@ -1,0 +1,204 @@
+/* The Calendar sub-tab of Sessions (calendar.html, js/calendar.js): a week of booked sessions. */
+
+.calendar-main { max-width: 1240px; }
+
+.cal-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-2);
+}
+.cal-bar .cal-title { margin: 0 var(--space-4) 0 var(--space-2); }
+.cal-bar .cal-mine { margin-left: auto; color: var(--ink-muted); font-size: 0.95rem; }
+.cal-prev, .cal-next { min-width: 40px; font-size: 1.2rem; line-height: 1; }
+
+.cal-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  margin: var(--space-2) 0 var(--space-4);
+  font-size: 0.9rem;
+  color: var(--ink-muted);
+}
+.cal-key { display: inline-flex; align-items: center; gap: 6px; }
+.cal-quiet { font-style: italic; }
+.cal-swatch {
+  width: 14px;
+  height: 14px;
+  border-radius: var(--radius-sm);
+  border-left: 4px solid var(--cal-edge);
+  background: var(--cal-fill);
+}
+
+.cal-scroll { overflow-x: auto; }
+
+.cal-grid {
+  display: grid;
+  grid-template-columns: 52px repeat(7, minmax(118px, 1fr));
+  min-width: 880px;
+  background: var(--surface-raised);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+}
+
+.cal-corner, .cal-head, .cal-allday-label, .cal-allday { border-bottom: 1px solid var(--line); }
+.cal-head {
+  padding: var(--space-2);
+  text-align: center;
+  font-weight: 600;
+  border-left: 1px solid var(--line);
+}
+.cal-head.cal-is-today { color: var(--berry); }
+.cal-allday-label {
+  padding: 6px 4px;
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+  text-align: right;
+}
+.cal-allday {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 4px;
+  min-height: 30px;
+  border-left: 1px solid var(--line);
+}
+
+.cal-hours, .cal-day { height: calc(var(--hours) * var(--hour-px)); }
+.cal-hour {
+  height: var(--hour-px);
+  padding-right: 6px;
+  text-align: right;
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+  transform: translateY(-0.6em);
+}
+.cal-hour:first-child { transform: none; }
+.cal-day {
+  position: relative;
+  border-left: 1px solid var(--line);
+  background-image: repeating-linear-gradient(to bottom, var(--line) 0 1px, transparent 1px var(--hour-px));
+}
+.cal-day.cal-is-today { background-color: #FBF7F4; }
+.cal-day.cal-is-past { background-color: #FAF8F7; }
+
+/* The team's free times: pale stripes behind the sessions */
+.cal-free {
+  position: absolute;
+  border-radius: var(--radius-sm);
+  background: var(--cal-fill);
+  opacity: 0.45;
+  border: 1px dashed var(--cal-edge);
+  overflow: hidden;
+}
+.cal-free-name {
+  position: absolute;
+  bottom: 2px;
+  left: 4px;
+  font-size: 0.7rem;
+  color: var(--ink);
+}
+
+/* A booked session */
+.cal-session {
+  position: absolute;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+  padding: 3px 6px;
+  overflow: hidden;
+  border: 0;
+  border-left: 4px solid var(--cal-edge);
+  border-radius: var(--radius-sm);
+  background: var(--cal-fill);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.78rem;
+  line-height: 1.25;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(43, 43, 46, 0.12);
+}
+.cal-session:hover, .cal-session:focus-visible { filter: brightness(0.96); outline: 2px solid var(--cal-edge); outline-offset: 1px; }
+.cal-session.cal-inline { position: static; width: 100%; }
+.cal-session-what { font-weight: 600; white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+.cal-session-who { color: var(--ink-muted); white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+.cal-session.cal-is-past { opacity: 0.55; }
+.cal-session.cal-clash { box-shadow: 0 0 0 2px var(--berry); }
+
+/* A session nobody came to (14 Dec 2026): dashed, no fill, the supervisor's colour left out */
+.cal-missed { --cal-fill: transparent; --cal-edge: var(--ink-muted); }
+.cal-session.cal-missed { border: 2px dashed var(--ink-muted); box-shadow: none; }
+.cal-session.cal-missed .cal-session-what { color: var(--ink-muted); }
+.cal-swatch.cal-missed { border: 2px dashed var(--ink-muted); background: transparent; }
+
+/* No supervisor yet: it has to be seen */
+.cal-nobody { --cal-fill: #FFFFFF; --cal-edge: #C0392B; }
+.cal-session.cal-nobody { border: 2px dashed #C0392B; border-left-width: 4px; }
+.cal-session.cal-nobody .cal-session-who { color: #A93226; font-weight: 600; }
+
+.cal-now {
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--berry);
+}
+.cal-now::before {
+  content: "";
+  position: absolute;
+  left: -5px;
+  top: -4px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--berry);
+}
+
+/* The details of a session */
+.cal-detail {
+  position: relative;
+  margin-top: var(--space-4);
+  padding: var(--space-4);
+  background: var(--surface-raised);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  max-width: 520px;
+}
+.cal-detail-close { position: absolute; top: var(--space-2); right: var(--space-2); }
+.cal-detail-list {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 6px var(--space-4);
+  margin: 0;
+}
+.cal-detail-list dt { color: var(--ink-muted); }
+.cal-detail-list dd { margin: 0; }
+
+/* One colour for each supervisor (js/calendar.js colourOf; 12 Dec 2026: the project's palette, clearly apart) */
+.cal-c0 { --cal-fill: #F2D3DB; --cal-edge: #8C2F45; }  /* berry */
+.cal-c1 { --cal-fill: #CFE6E2; --cal-edge: #0F3D3E; }  /* teal */
+.cal-c2 { --cal-fill: #F1E3C4; --cal-edge: #9A7432; }  /* sand / ochre */
+.cal-c3 { --cal-fill: #D2EEEA; --cal-edge: #3A9488; }  /* turquoise */
+.cal-c4 { --cal-fill: #E5D6EC; --cal-edge: #6A3D7C; }  /* plum */
+.cal-c5 { --cal-fill: #DCE3EC; --cal-edge: #3F5F86; }  /* steel blue */
+.cal-c6 { --cal-fill: #F6D9CB; --cal-edge: #B0532A; }  /* terracotta */
+.cal-c7 { --cal-fill: #E1E9D2; --cal-edge: #56702F; }  /* olive */
+
+/* The supervisor's actions in a session's details (12 Dec 2026), as on the Schedule */
+.cal-detail-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; }
+.cal-detail-actions:empty { display: none; }
+.cal-detail-ask { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.cal-detail-note { margin: 0; width: 100%; font-size: 0.9rem; color: var(--ink-muted); }
+
+/* Your sessions in your own calendar (as on My page) */
+.calendar-tools { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: var(--space-2) 0; }
+.calendar-tools a.quiet-button { text-decoration: none; display: inline-flex; align-items: center; }
+.calendar-link-box { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; margin-bottom: var(--space-2); }
+.calendar-link-box[hidden] { display: none; }
+.calendar-link-box .row-detail { flex: 1 1 100%; margin: 0; }
+.calendar-link-url { flex: 1 1 320px; font: inherit; font-size: 0.85rem; padding: 6px 8px; border: 1px solid var(--line); border-radius: var(--radius-sm); }

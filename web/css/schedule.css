@@ -1,0 +1,343 @@
+/* The Schedule tab (schedule.html). The rows and headings of the other team pages (team.css). */
+
+.schedule-main {
+  max-width: 1080px;
+}
+
+.book-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-4);
+}
+
+.book-form[hidden],
+.book-field[hidden],
+.slot-form [hidden] {
+  display: none;
+}
+
+.book-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 14px;
+  color: var(--ink-muted);
+}
+
+.book-note-field {
+  flex: 1 1 220px;
+}
+
+.book-field select,
+.book-field input,
+.slot-form input {
+  padding: 6px var(--space-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface-raised);
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px;
+}
+
+.book-error,
+.slot-error {
+  color: var(--berry);
+}
+
+.book-error {
+  margin: var(--space-2) 0 0;
+}
+
+.slot-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-6);
+  margin-bottom: var(--space-4);
+  color: var(--ink-muted);
+}
+
+.slot-day {
+  margin: var(--space-6) 0 var(--space-2);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.slot-row {
+  flex-wrap: wrap;
+}
+
+.slot-main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2) var(--space-4);
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.slot-time {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.slot-who {
+  font-family: var(--font-mono);
+}
+
+.slot-duty,
+.slot-window,
+.slot-note {
+  color: var(--ink-muted);
+  font-size: 14px;
+}
+
+.slot-clash {
+  padding: 2px var(--space-2);
+  border-radius: 999px;
+  background: var(--berry);
+  color: var(--on-berry);
+  font-size: 13px;
+}
+
+.slot-past {
+  opacity: 0.55;
+}
+
+.slot-actions {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.slot-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+  width: 100%;
+  margin-top: var(--space-2);
+}
+
+.slot-hint {
+  color: var(--ink-muted);
+  font-size: 13px;
+}
+
+.schedule-history summary {
+  cursor: pointer;
+}
+
+.history-rows {
+  margin: var(--space-4) 0 0;
+  padding-left: var(--space-6);
+  color: var(--ink-muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* The Sandbox page and the test participants: a quiet second line, and the "are you sure" line */
+.slot-meta {
+  font-size: 14px;
+  color: var(--ink-muted);
+}
+
+.test-sure {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.test-sure[hidden] {
+  display: none;
+}
+
+/* The Tasks tab (4 Dec 2026): the conversation builder and the test lines as small boxed groups */
+.task-builder,
+.task-probes {
+  flex-basis: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+  margin: 0;
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+}
+
+.task-builder legend,
+.task-probes legend {
+  padding: 0 6px;
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+.task-builder .b-id {
+  flex-basis: 100%;
+}
+
+/* «By voice» (4 Dec): a tick on one line, not a field above its box */
+.book-field.task-voice {
+  flex-basis: 100%;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink);
+}
+
+.book-field.task-voice input {
+  padding: 0;
+}
+
+.probe-choice {
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.task-group {
+  margin-bottom: var(--space-6);
+}
+
+.task-group h3 {
+  margin: 0 0 var(--space-2);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.task-mark {
+  margin-right: 8px;
+  color: var(--ink-muted);
+}
+
+.times-form {
+  flex-basis: 100%;
+  margin-top: 8px;
+}
+
+.slot-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: var(--space-4);
+  font-size: 14px;
+}
+
+.task-answer.task-ok {
+  color: var(--ink);
+}
+
+/* Tasks tab pickers (5 Dec 2026): who (by role) and the played conversations (by stage) */
+.pick-box {
+  flex-basis: 100%;
+  margin: 0;
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+}
+
+.pick-box legend {
+  padding: 0 6px;
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+.pick-box[hidden] {
+  display: none;
+}
+
+.pick-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-bottom: 10px;
+  font-size: 14px;
+  color: var(--ink-muted);
+}
+
+.pick-tools select {
+  margin-left: 4px;
+}
+
+.pick-count {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.who-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 32px;
+}
+
+.who-title {
+  margin: 0 0 4px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.who-group .pick-item {
+  display: block;
+}
+
+.played-list {
+  max-height: 280px;
+  overflow-y: auto;
+  display: grid;
+  gap: 2px;
+}
+
+.is-later .played-list {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.pick-item {
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.pick-id {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  margin-right: 10px;
+}
+
+.pick-meta {
+  color: var(--ink-muted);
+  font-size: 13px;
+}
+
+.later-choice {
+  display: block;
+  margin-top: 10px;
+  font-size: 14px;
+}
+
+/* The note of a task (5 Dec 2026) */
+.note-field {
+  flex-basis: 100%;
+}
+
+.field-hint {
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+
+/* A slot that nobody supervises yet (11 Dec 2026): easy to see, so that someone takes it */
+.slot-duty.slot-no-duty {
+  color: var(--accent-text);
+  font-weight: 600;
+}
+
+/* Study plan, «Add a row» (12 Dec 2026): the three sessions side by side, each a character over a gender */
+.row-form .row-order {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+.row-form .row-order .book-field select + select { margin-top: 4px; }

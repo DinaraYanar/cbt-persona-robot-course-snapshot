@@ -1,0 +1,337 @@
+/* The raters' notes for the team (notes.html), like a mailbox: one row per submitted rating,
+   opened with a click (decision of 2 Dec 2026). */
+
+.notes-main {
+  max-width: 1080px;
+}
+
+.notes-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+  margin-bottom: var(--space-4);
+}
+
+.rater-filter {
+  padding: 6px var(--space-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface-raised);
+  color: var(--ink);
+  font: inherit;
+}
+
+.notes-count {
+  color: var(--ink-muted);
+}
+
+.note-mails {
+  background: var(--surface-raised);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.note-mail + .note-mail {
+  border-top: 1px solid var(--line);
+}
+
+/* The row: who · what (with the start of the comment) · when, in one line */
+.note-mail-head {
+  display: grid;
+  grid-template-columns: minmax(120px, 180px) minmax(0, 1fr) auto;
+  gap: var(--space-4);
+  align-items: baseline;
+  padding: var(--space-2) var(--space-4);
+  cursor: pointer;
+  list-style: none;
+}
+
+.note-mail-head::-webkit-details-marker {
+  display: none;
+}
+
+.note-mail-head:hover,
+.note-mail[open] > .note-mail-head {
+  background: var(--surface-soft);
+}
+
+.note-mail-from {
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.note-mail-subject {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.note-mail-code {
+  font-family: var(--font-mono);
+  font-size: 14px;
+}
+
+.note-mail-facts,
+.note-mail-preview,
+.note-mail-date {
+  color: var(--ink-muted);
+}
+
+.note-mail-date {
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.note-mail-body {
+  display: flow-root; /* the first line's margin stays inside the grey, no white strip */
+  padding: 0 var(--space-6) var(--space-4);
+  background: var(--surface-soft);
+}
+
+.note-item-name {
+  margin: var(--space-4) 0 var(--space-2);
+  font-weight: 500;
+}
+
+.note-none,
+.note-scores {
+  margin: var(--space-4) 0 0;
+  color: var(--ink-muted);
+  font-size: 14px;
+}
+
+.note-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.note-list li {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  gap: 2px var(--space-4);
+  padding: var(--space-2) var(--space-4);
+  background: var(--surface-raised);
+  border-radius: var(--radius-sm);
+}
+
+.note-speaker {
+  grid-row: span 2;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.note-quote {
+  padding-left: var(--space-2);
+  border-left: 3px solid var(--turquoise);
+  color: var(--ink-muted);
+  font-style: italic;
+  white-space: pre-wrap;
+}
+
+.note-text,
+.note-comment {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.note-comment {
+  margin: 0;
+}
+
+@media (max-width: 640px) {
+  .note-mail-head {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .note-mail-subject {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .note-mail-body {
+    padding: 0 var(--space-4) var(--space-4);
+  }
+
+  .note-list li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .note-speaker {
+    grid-row: auto;
+  }
+}
+
+/* The answers of one application (applications.html) */
+.apps-answers {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 4px var(--space-4);
+  margin: var(--space-4) 0;
+}
+
+.apps-answers dt {
+  color: var(--ink-muted);
+}
+
+.apps-answers dd {
+  margin: 0;
+}
+
+.slot-actions {
+  display: flex;
+  gap: var(--space-2);
+}
+
+/* The transcript of a TRAINING / REF rating, for the CTRS trainers (5 Dec 2026) */
+.note-transcript-link {
+  display: inline-block;
+  margin: 8px 0 0 16px;
+  font-size: 14px;
+}
+
+/* The 11 scores of one rating as a table, and the comparison of raters (5 Dec 2026) */
+.score-table,
+.compare-table {
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.score-table {
+  width: 100%;
+  max-width: 720px;
+  margin: var(--space-4) 0 var(--space-2);
+  background: var(--surface-raised);
+  border-radius: var(--radius-sm);
+}
+
+.score-table th,
+.compare-table th {
+  text-align: left;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.score-table th,
+.score-table td,
+.compare-table th,
+.compare-table td {
+  padding: 4px 10px;
+  border-bottom: 1px solid var(--line);
+}
+
+.score-n {
+  width: 2em;
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
+}
+
+.score-cell {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 130px;
+}
+
+.score-value {
+  width: 1.2em;
+  font-weight: 600;
+  font-family: var(--font-mono);
+}
+
+.score-track {
+  flex: 1;
+  height: 8px;
+  background: var(--surface-soft);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.score-bar {
+  display: block;
+  height: 100%;
+  background: var(--teal);
+}
+
+.score-notes,
+.score-ref {
+  text-align: center;
+  font-family: var(--font-mono);
+}
+
+.score-total td {
+  font-weight: 600;
+  border-bottom: none;
+}
+
+.score-far {
+  background: color-mix(in srgb, var(--berry) 18%, transparent);
+  font-weight: 600;
+}
+
+.compare-place {
+  margin-bottom: var(--space-6);
+}
+
+.compare-scroll {
+  overflow-x: auto;
+  background: var(--surface-raised);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+}
+
+.compare-table td {
+  text-align: center;
+  font-family: var(--font-mono);
+}
+
+.compare-table th[title] {
+  text-align: center;
+  cursor: help;
+}
+
+.compare-table tr > th:first-child {
+  white-space: nowrap;
+  color: var(--ink);
+}
+
+.compare-reference {
+  background: var(--surface-soft);
+}
+
+.compare-median td,
+.compare-median th,
+.compare-table tr.compare-median > th:first-child {
+  color: var(--ink-muted);
+}
+
+.compare-total {
+  font-weight: 600;
+}
+
+.compare-note {
+  margin: var(--space-2) 0 0;
+  color: var(--ink-muted);
+  font-size: 13px;
+}
+
+/* «Compare with the trainers» (feedback.html, 5 Dec 2026) */
+.feedback-table th:not(:first-child) {
+  text-align: center;
+}
+
+.feedback-item {
+  margin-top: var(--space-4);
+}
+

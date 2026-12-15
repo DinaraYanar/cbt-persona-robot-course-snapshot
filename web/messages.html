@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- The main fonts at once, before the styles ask for them (no flash of a stand-in font) -->
+  <link rel="preload" href="fonts/nunito-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/nunito-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/playfair-display-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <title>Inbox · Messages · CBT Persona Robot</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="icon" href="img/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/team.css">
+  <link rel="stylesheet" href="css/schedule.css">
+  <script src="js/team-nav.js" defer></script>
+  <script src="js/info.js" defer></script>
+  <script src="js/messages.js" defer></script>
+  <script src="js/alerts.js" defer></script>
+  <link rel="stylesheet" href="css/report.css">
+  <script src="js/report.js" defer></script>
+</head>
+<body class="team-page">
+
+
+  <header class="site-top">
+    <nav class="top-links" aria-label="Team pages">
+      <a class="pill" href="home.html">My page</a>
+      <a class="pill pill-current" href="team.html" aria-current="page">Sessions</a>
+    </nav>
+
+    <a class="site-mark" href="home.html">
+      <img src="img/logo-mark.svg" alt="" width="64" height="64">
+      <span class="site-name">CBT Persona Robot</span>
+    </a>
+
+    <div class="top-right">
+      <button class="pill logout" type="button">Log out</button>
+    </div>
+  </header>
+
+    <main class="team-main">
+    <p class="sound-hint" hidden>Alert sounds start after your first click on this page.</p>
+    <p class="team-problem" role="alert" hidden></p>
+    <h1 data-info="Everything that waits for you, in one place. Inbox: all of it, newest first. Tasks: tasks someone asks you to take, and the answers to your own requests. Supervise: sessions without a supervisor and times participants asked for. Problems: what went wrong in the system. Support: the participants' technical help (the lead)." class="home-hello">Messages</h1>
+    <div class="subtabs" role="tablist" aria-label="Messages">
+      <a class="pill subtab pill-current" href="messages.html" role="tab" aria-selected="true" aria-current="page">Inbox <span class="heading-count inbox-tab-count"></span></a>
+      <a class="pill subtab" href="messages-tasks.html" role="tab" aria-selected="false">Tasks</a>
+      <a class="pill subtab" href="messages-supervise.html" role="tab" data-needs="supervise" aria-selected="false">Supervise</a>
+      <a class="pill subtab" href="problems.html" role="tab" data-needs="supervise" aria-selected="false">Problems</a>
+      <a class="pill subtab" href="support.html" role="tab" data-needs="admin" aria-selected="false">Support</a>
+    </div>
+    <p class="home-sub">Newest first. «Open» takes you to the place where you act on it.</p>
+    <section class="team-section">
+      <h2 data-info="Things that wait for someone to act are marked; answers to your own requests are for your information." class="team-heading">Inbox <span class="heading-count inbox-count"></span></h2>
+      <ul class="rows inbox-rows"></ul>
+      <p class="rows-empty inbox-empty" hidden>Nothing waits for you.</p>
+    </section>
+  </main>
+
+</body>
+</html>

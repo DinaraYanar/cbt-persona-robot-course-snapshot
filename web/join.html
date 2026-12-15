@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- The main fonts at once, before the styles ask for them (no flash of a stand-in font) -->
+  <link rel="preload" href="fonts/nunito-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/nunito-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/playfair-display-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <title data-t="join.page_title">Participate · CBT Persona Robot</title>
+  <link rel="icon" href="img/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/site.css">
+  <!-- The texts in three languages; i18n.js puts them in (data-t, data-t-html) -->
+  <script src="lang/en.js" defer></script>
+  <script src="lang/tr.js" defer></script>
+  <script src="lang/ru.js" defer></script>
+  <script src="js/i18n.js" defer></script>
+  <script src="js/join.js" defer></script>
+  <link rel="stylesheet" href="css/report.css">
+  <script src="js/report.js" defer></script>
+  <script src="js/support.js" defer></script>
+</head>
+<body>
+
+  <!-- "Participate". The notification form (email + language) is OFF until the team turns it on
+       on the server (CBT_SIGNUP_OPEN=1): after the ethics committee has said yes and the
+       information text (aydınlatma metni) is in place of the placeholder. While it is off,
+       the page collects nothing. join.js asks the server and shows the form only when it is on.
+       The English words below are only a fallback: the texts are in web/lang/. -->
+
+  <header class="site-top">
+    <nav class="top-links" aria-label="Sections">
+      <a class="pill" href="index.html#how" data-t="site.how">How it works</a>
+      <a class="pill" href="index.html#who" data-t="site.who">Who we are</a>
+    </nav>
+
+    <a class="site-mark" href="index.html">
+      <img src="img/logo-mark.svg" alt="" width="64" height="64">
+      <span class="site-name">CBT Persona Robot</span>
+    </a>
+
+    <div class="top-right">
+      <nav class="languages" aria-label="Language">
+        <button class="pill language is-current" type="button" lang="en">EN</button>
+        <button class="pill language" type="button" lang="tr">TR</button>
+        <button class="pill language" type="button" lang="ru">RU</button>
+      </nav>
+      <a class="pill pill-strong" href="login.html" data-t="site.login">Log in</a>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="wrap intro">
+      <p class="eyebrow" data-t="join.eyebrow">Participate</p>
+      <h1 class="statement"><span class="statement-lead" data-t-html="join.title">Sign-up is not open <em>yet</em></span>. <span class="statement-rest closed-only" data-t="join.text">The main study is planned for 2027, for adults (18+).</span><span class="statement-rest apply-only" data-t="join.text_apply" hidden>Three online sessions with an AI persona, for adults (18+). Tell us a little about yourself, and the team will write to you.</span><span class="statement-rest open-only" data-t="join.text_open" hidden>The main study is planned for 2027, for adults (18+). Leave your email, and we will write to you when sign-up opens.</span></h1>
+    </section>
+
+    <!-- The notification form: hidden until the server says it is open -->
+    <section class="wrap signup-section open-only" id="notify" hidden>
+      <form class="card signup" novalidate>
+        <p class="card-label"><span class="dot" aria-hidden="true"></span><span data-t="join.form_title">Tell me when sign-up opens</span></p>
+        <label class="field">
+          <span data-t="join.email">Your email</span>
+          <input type="email" name="email" autocomplete="email" maxlength="254" required>
+        </label>
+        <label class="field">
+          <span data-t="join.language">Language of the email</span>
+          <select name="language">
+            <option value="en">English</option>
+            <option value="tr">Türkçe</option>
+            <option value="ru">Русский</option>
+          </select>
+        </label>
+        <!-- PLACEHOLDER: the information text (aydınlatma metni) goes here before the form is turned on -->
+        <div class="info-text" data-t="join.info_placeholder">[Information text: who keeps your email, why, for how long, and your rights. Placeholder.]</div>
+        <label class="agree">
+          <input type="checkbox" name="agree">
+          <span data-t="join.agree">I agree that my email is kept only to write to me when sign-up opens, and is deleted after that.</span>
+        </label>
+        <div class="signup-row">
+          <button class="button button-main" type="submit"><span data-t="join.send">Notify me</span> <span aria-hidden="true">→</span></button>
+          <p class="signup-note" role="status"></p>
+        </div>
+      </form>
+    </section>
+
+
+    <!-- «I want to take part» (decisions of 3 Dec 2026). OFF until the server says apply is open
+         (CBT_APPLY_OPEN=1, after ethics approval). Three screens, one at a time:
+         1. the mascot asks what to call you (the name stays in the browser until the form is sent);
+         2. the form, with the information text and two separate ticks (read; explicit consent);
+         3. thank you: the team writes by email. No code is given here. -->
+    <section class="wrap apply-section apply-only" id="apply" hidden>
+
+      <div class="card apply-hello">
+        <img class="apply-mascot" src="img/logo-mark.svg" alt="" width="120" height="120">
+        <h2 class="apply-hello-title" data-t="apply.hello">I'd like you to meet my family. What should I call you?</h2>
+        <form class="apply-name-form" novalidate>
+          <label class="field">
+            <span data-t="apply.name">A name or a nickname</span>
+            <input type="text" name="name" maxlength="60" autocomplete="nickname">
+          </label>
+          <div class="signup-row">
+            <button class="button button-main" type="submit"><span data-t="apply.continue">Continue</span> <span aria-hidden="true">→</span></button>
+            <button class="button apply-skip" type="button" data-t="apply.skip">Skip</button>
+          </div>
+          <p class="apply-small" data-t="apply.nothing_saved">Nothing is saved until you send the form at the end.</p>
+        </form>
+      </div>
+
+      <form class="card signup apply-form" novalidate hidden>
+        <p class="card-label"><span class="dot" aria-hidden="true"></span><span class="apply-greeting"></span></p>
+
+        <label class="field">
+          <span data-t="apply.study">Which study?</span>
+          <select name="study" required>
+            <option value="" data-t="apply.choose">Choose…</option>
+            <option value="pilot" data-t="apply.study_pilot">The pilot (December 2026)</option>
+            <option value="main" data-t="apply.study_main">The main study (2027)</option>
+            <option value="either" data-t="apply.study_either">Either</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span data-t="apply.email">Your email</span>
+          <input type="email" name="email" autocomplete="email" maxlength="254" required>
+        </label>
+
+        <label class="field">
+          <span data-t="apply.language">Language of the sessions</span>
+          <select name="language" required>
+            <option value="" data-t="apply.choose">Choose…</option>
+            <option value="tr">Türkçe</option>
+            <option value="en">English</option>
+            <option value="ru">Русский</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span data-t="apply.country">The country you live in</span>
+          <input type="text" name="country" maxlength="60" list="apply-countries" autocomplete="country-name" required>
+          <datalist id="apply-countries">
+            <option value="Türkiye"></option><option value="Azerbaijan"></option><option value="Kazakhstan"></option>
+            <option value="Kyrgyzstan"></option><option value="Uzbekistan"></option><option value="Turkmenistan"></option>
+            <option value="Tajikistan"></option><option value="Russia"></option><option value="Ukraine"></option>
+            <option value="Belarus"></option><option value="Germany"></option><option value="Netherlands"></option>
+            <option value="United Kingdom"></option><option value="United States"></option>
+          </datalist>
+        </label>
+
+        <label class="field">
+          <span data-t="apply.age">Your age</span>
+          <input type="number" name="age" min="1" max="120" inputmode="numeric" required>
+        </label>
+
+        <label class="field">
+          <span data-t="apply.gender">Your gender</span>
+          <select name="gender" required>
+            <option value="" data-t="apply.choose">Choose…</option>
+            <option value="woman" data-t="apply.gender_woman">Woman</option>
+            <option value="man" data-t="apply.gender_man">Man</option>
+            <option value="non_binary" data-t="apply.gender_non_binary">Non-binary</option>
+            <option value="self_describe" data-t="apply.gender_self">I'd rather describe it myself</option>
+            <option value="prefer_not" data-t="apply.gender_not">I'd rather not say</option>
+          </select>
+        </label>
+        <label class="field apply-gender-text" hidden>
+          <span data-t="apply.gender_text">In your own words</span>
+          <input type="text" name="gender_text" maxlength="60">
+        </label>
+
+        <label class="field">
+          <span data-t="apply.occupation">What do you do?</span>
+          <select name="occupation" required>
+            <option value="" data-t="apply.choose">Choose…</option>
+            <option value="student" data-t="apply.occupation_student">I am a student</option>
+            <option value="employed" data-t="apply.occupation_employed">I work (employed)</option>
+            <option value="self_employed" data-t="apply.occupation_self">I work for myself</option>
+            <option value="not_working" data-t="apply.occupation_not">I am not working at the moment</option>
+            <option value="other" data-t="apply.occupation_other">Other</option>
+          </select>
+        </label>
+        <label class="field apply-field" hidden>
+          <span data-t="apply.field">Your field of study</span>
+          <select name="field">
+            <option value="" data-t="apply.choose">Choose…</option>
+            <option value="psychology" data-t="apply.field_psychology">Psychology</option>
+            <option value="medicine_health" data-t="apply.field_medicine">Medicine and health</option>
+            <option value="engineering_technology" data-t="apply.field_engineering">Engineering and technology</option>
+            <option value="other" data-t="apply.field_other">Other</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span data-t="apply.ai_use">How often do you use AI chatbots (such as ChatGPT or Claude)?</span>
+          <select name="ai_use" required>
+            <option value="" data-t="apply.choose">Choose…</option>
+            <option value="never" data-t="apply.ai_never">Never</option>
+            <option value="less_than_monthly" data-t="apply.ai_rarely">Less than once a month</option>
+            <option value="monthly" data-t="apply.ai_monthly">A few times a month</option>
+            <option value="weekly" data-t="apply.ai_weekly">A few times a week</option>
+            <option value="daily" data-t="apply.ai_daily">Every day</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span data-t="apply.cbt">How much do you know about cognitive behavioural therapy (CBT)?</span>
+          <select name="cbt_knowledge" required>
+            <option value="" data-t="apply.choose">Choose…</option>
+            <option value="none" data-t="apply.cbt_none">Nothing</option>
+            <option value="a_little" data-t="apply.cbt_little">A little</option>
+            <option value="some" data-t="apply.cbt_some">Some</option>
+            <option value="a_lot" data-t="apply.cbt_lot">A lot</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span data-t="apply.pilot_before">Have you taken part in our pilot?</span>
+          <select name="pilot_before" required>
+            <option value="" data-t="apply.choose">Choose…</option>
+            <option value="no" data-t="apply.no">No</option>
+            <option value="yes" data-t="apply.yes">Yes</option>
+          </select>
+        </label>
+
+        <!-- The information text (aydınlatma metni). DRAFT of 3 Dec 2026, in English only until it is
+             approved; the Turkish and Russian pages show the English text until then. -->
+        <div class="info-text apply-info" data-t-html="apply.info"></div>
+
+        <label class="agree">
+          <input type="checkbox" name="read_information">
+          <span data-t="apply.read">I have read the information above.</span>
+        </label>
+        <label class="agree">
+          <input type="checkbox" name="consent">
+          <span data-t="apply.consent">I give my explicit consent for my answers to be kept and used as described above.</span>
+        </label>
+
+        <div class="signup-row">
+          <button class="button button-main" type="submit"><span data-t="apply.send">Send</span> <span aria-hidden="true">→</span></button>
+          <p class="signup-note apply-note" role="status"></p>
+        </div>
+      </form>
+
+      <div class="card apply-thanks" hidden>
+        <h2 class="apply-hello-title apply-thanks-title"></h2>
+        <p data-t="apply.thanks_text">We will write to you by email. If you change your mind, write to us and we will delete your answers.</p>
+      </div>
+    </section>
+
+    <section class="wrap steps-section">
+      <h2 class="section-title" data-t-html="join.steps_title">When it opens, joining takes four <em>steps</em></h2>
+      <ol class="steps">
+        <li>
+          <h3 data-t="join.step1">Read the information</h3>
+          <p data-t="join.step1_text">What the study is, what you do, and what happens to your data.</p>
+        </li>
+        <li>
+          <h3 data-t="join.step2">Give your consent</h3>
+          <p data-t="join.step2_text">Only if you agree. You can withdraw later, and your data is deleted.</p>
+        </li>
+        <li>
+          <h3 data-t="join.step3">Answer a short questionnaire</h3>
+          <p data-t="join.step3_text">It checks whether the study is right for you.</p>
+        </li>
+        <li>
+          <h3 data-t="join.step4">Choose your times</h3>
+          <p data-t="join.step4_text">Three online sessions of about 20 minutes each.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="wrap note-section">
+      <div class="card closed-only">
+        <p class="card-label"><span class="dot" aria-hidden="true"></span><span data-t="join.hear">Want to hear when it opens?</span></p>
+        <p data-t-html="join.hear_text">Write to Dinara Aliyeva, the project lead: <a href="mailto:contact@cbtpersonarobot.com">contact@cbtpersonarobot.com</a></p>
+      </div>
+      <div class="card">
+        <p class="card-label"><span class="dot" aria-hidden="true"></span><span data-t="join.have_code">Already have a code?</span></p>
+        <p data-t-html="join.have_code_text">Then you are in the pilot. <a href="login.html">Log in</a> at the time of your session.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-bottom">
+    <div class="wrap site-bottom-grid">
+      <div class="bottom-mark">
+        <img src="img/logo-mark-light.svg" alt="" width="56" height="56">
+        <span class="site-name">CBT Persona<br>Robot</span>
+      </div>
+      <div>
+        <p class="bottom-label" data-t="home.eyebrow">A student research project</p>
+        <p data-t="site.where">Hacettepe University · ASBÜ</p>
+      </div>
+      <div>
+        <p class="bottom-label" data-t="site.contact_label">Contact</p>
+        <p data-t-html="site.contact">Dinara Aliyeva, project lead · <a href="mailto:contact@cbtpersonarobot.com">contact@cbtpersonarobot.com</a></p>
+      </div>
+      <div>
+        <p class="bottom-label" data-t="site.login">Log in</p>
+        <p><a href="login.html"><span data-t="site.login_link">Participants and team</span> <span aria-hidden="true">→</span></a></p>
+      </div>
+    </div>
+    <div class="wrap site-bottom-line">
+      <p data-t="site.footer_note">CBT Persona Robot is a research project, not a health service. If you are in danger, call 112.</p>
+      <p>© 2026</p>
+    </div>
+  </footer>
+
+</body>
+</html>

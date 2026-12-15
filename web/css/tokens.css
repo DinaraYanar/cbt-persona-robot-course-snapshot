@@ -1,0 +1,40 @@
+/* Design tokens: the colours, fonts and sizes of the whole site.
+   Source: Dinara's design system (tokens.json), light theme.
+   Every other CSS file takes its values from here: var(--name). */
+
+/* The font files (every page loads this file, so every page gets the fonts) */
+@import url("fonts.css");
+
+:root {
+  /* Colours */
+  --surface: #F6F1EE;         /* page background, warm paper */
+  --surface-raised: #FFFFFF;  /* cards */
+  --surface-soft: #EFE7E2;    /* soft cards and pills on the paper (from the design showcase) */
+  --line: #E2D8D4;            /* thin lines, borders */
+  --ink: #2B2B2E;             /* text */
+  --ink-muted: #6B5F62;       /* secondary text */
+  --berry: #8C2F45;           /* main colour: buttons, the key word */
+  --accent-text: #8C2F45;     /* accent text on surface */
+  --on-berry: #FFFFFF;        /* text on a berry button */
+  --teal: #0F3D3E;            /* dark ground */
+  --sand: #E8DCC2;            /* text on teal */
+  --turquoise: #5FB3A8;       /* lines and edges; never text on surface */
+  --steel: #B9BEC4;           /* neutral; never text on surface */
+
+  /* Fonts */
+  --font-display: "Playfair Display", "Times New Roman", Georgia, serif;
+  --font-sans: "Nunito Sans", "Segoe UI", Arial, sans-serif;  /* chosen 27 Nov instead of IBM Plex Sans */
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+
+  /* Spacing */
+  --space-2: 8px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-10: 40px;
+  --space-20: 80px;
+
+  /* Corner radius */
+  --radius-sm: 4px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+}

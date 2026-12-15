@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- The main fonts at once, before the styles ask for them (no flash of a stand-in font) -->
+  <link rel="preload" href="fonts/nunito-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/nunito-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/playfair-display-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <title>New password · CBT Persona Robot</title>
+  <link rel="icon" href="img/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/session.css">
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/login.css">
+  <link rel="stylesheet" href="css/password-eye.css">
+  <!-- The texts in three languages; i18n.js puts them in (data-t) -->
+  <script src="lang/en.js" defer></script>
+  <script src="lang/tr.js" defer></script>
+  <script src="lang/ru.js" defer></script>
+  <script src="js/i18n.js" defer></script>
+    <script src="js/reset.js" defer></script>
+  <script src="js/password-eye.js" defer></script>
+  <link rel="stylesheet" href="css/report.css">
+  <script src="js/report.js" defer></script>
+</head>
+<body class="login-page">
+  <!-- «Forgot your password?» (Dinara, 13 Dec 2026; server/password_reset.py). Without ?token: the address. With a
+       token from the letter: the new password, twice. English only, like the team's pages. -->
+  <header class="site-top">
+    <nav class="top-links" aria-label="Sections">
+      <a class="pill" href="index.html#how" data-t="site.how">How it works</a>
+      <a class="pill" href="index.html#who" data-t="site.who">Who we are</a>
+    </nav>
+
+    <a class="site-mark" href="index.html">
+      <img src="img/logo-mark.svg" alt="" width="64" height="64">
+      <span class="site-name">CBT Persona Robot</span>
+    </a>
+
+    <div class="top-right">
+      <a class="pill pill-strong" href="login.html" data-t="site.login">Log in</a>
+    </div>
+  </header>
+  <main class="login-main">
+      <section class="login-step step-ask">
+        <h1 class="login-title">Forgot your password?</h1>
+        <p class="login-text">Write the e-mail address you added on My page → Settings. We send you a link to choose a new password.</p>
+        <form class="login-form ask-form" novalidate>
+          <label class="login-label" for="reset-email">E-mail address</label>
+          <input class="input" id="reset-email" type="email" autocomplete="email" maxlength="200">
+          <p class="login-error ask-error" role="alert" hidden></p>
+          <button class="quiet-button" type="submit">Send the link</button>
+        </form>
+        <p class="login-text ask-sent" hidden>If this address belongs to an account, a letter with a link is on its way. The link works once, for 30 minutes. Nothing in the next few minutes? Look in your spam folder. No address on file? Ask the project lead.</p>
+        <p class="login-text"><a href="login.html">Back to log in</a></p>
+      </section>
+      <section class="login-step step-new" hidden>
+        <h1 class="login-title">Choose a new password</h1>
+        <form class="login-form new-form" novalidate>
+          <label class="login-label" for="new-password">New password (at least 8 characters)</label>
+          <input class="input password-input" id="new-password" type="password" autocomplete="new-password">
+          <label class="login-label" for="new-password2">The same password again</label>
+          <input class="input password-input" id="new-password2" type="password" autocomplete="new-password">
+          <p class="login-error new-error" role="alert" hidden></p>
+          <button class="quiet-button" type="submit">Save the password</button>
+        </form>
+      </section>
+      <section class="login-step step-done" hidden>
+        <h1 class="login-title">Done</h1>
+        <p class="login-text">Your new password is saved. Log in with your personal code and the new password.</p>
+        <p class="login-text"><a class="quiet-button" href="login.html">Log in</a></p>
+      </section>
+      <section class="login-step step-expired" hidden>
+        <h1 class="login-title">This link does not work any more</h1>
+        <p class="login-text">It was used already, or more than 30 minutes have passed. Ask for a new one.</p>
+        <p class="login-text"><a href="reset.html">Ask for a new link</a></p>
+      </section>
+  </main>
+</body>
+</html>

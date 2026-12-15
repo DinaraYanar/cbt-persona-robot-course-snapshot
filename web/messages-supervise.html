@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- The main fonts at once, before the styles ask for them (no flash of a stand-in font) -->
+  <link rel="preload" href="fonts/nunito-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/nunito-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/playfair-display-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <title>Supervise · Messages · CBT Persona Robot</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="icon" href="img/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/team.css">
+  <link rel="stylesheet" href="css/schedule.css">
+  <script src="js/team-nav.js" defer></script>
+  <script src="js/ask.js" defer></script>
+  <script src="js/info.js" defer></script>
+  <script src="js/inbox-parts.js" defer></script>
+  <script src="js/messages-supervise.js" defer></script>
+  <script src="js/alerts.js" defer></script>
+  <link rel="stylesheet" href="css/report.css">
+  <script src="js/report.js" defer></script>
+</head>
+<body class="team-page">
+
+
+  <header class="site-top">
+    <nav class="top-links" aria-label="Team pages">
+      <a class="pill" href="home.html">My page</a>
+      <a class="pill pill-current" href="team.html" aria-current="page">Sessions</a>
+    </nav>
+
+    <a class="site-mark" href="home.html">
+      <img src="img/logo-mark.svg" alt="" width="64" height="64">
+      <span class="site-name">CBT Persona Robot</span>
+    </a>
+
+    <div class="top-right">
+      <button class="pill logout" type="button">Log out</button>
+    </div>
+  </header>
+
+    <main class="team-main">
+    <p class="sound-hint" hidden>Alert sounds start after your first click on this page.</p>
+    <p class="team-problem" role="alert" hidden></p>
+    <h1 data-info="Everything that waits for you, in one place. Inbox: all of it, newest first. Tasks: tasks someone asks you to take, and the answers to your own requests. Supervise: sessions without a supervisor and times participants asked for. Problems: what went wrong in the system. Support: the participants' technical help (the lead)." class="home-hello">Messages</h1>
+    <div class="subtabs" role="tablist" aria-label="Messages">
+      <a class="pill subtab" href="messages.html" role="tab" aria-selected="false">Inbox <span class="heading-count inbox-tab-count"></span></a>
+      <a class="pill subtab" href="messages-tasks.html" role="tab" aria-selected="false">Tasks</a>
+      <a class="pill subtab pill-current" href="messages-supervise.html" role="tab" data-needs="supervise" aria-selected="true" aria-current="page">Supervise</a>
+      <a class="pill subtab" href="problems.html" role="tab" data-needs="supervise" aria-selected="false">Problems</a>
+      <a class="pill subtab" href="support.html" role="tab" data-needs="admin" aria-selected="false">Support</a>
+    </div>
+    <p class="home-sub">Booked sessions that nobody supervises yet, and times participants asked for. Only in your languages (the lead sees all requests). Turkey time.</p>
+    <section class="team-section volunteer-block">
+      <h2 data-info="Booked sessions that nobody supervises yet, in your languages, next days. «Volunteer to supervise» makes you the supervisor." class="team-heading">Sessions that need a supervisor <span class="heading-count volunteer-count"></span></h2>
+      <ul class="rows volunteer-rows"></ul>
+    </section>
+    <p class="team-notice volunteer-note" role="status" hidden></p>
+    <section class="team-section requests-block">
+      <h2 data-info="A participant found no free time that suits them and asked for a day and an hour of their own. The first one to press «I can supervise» books the session and supervises it; the participant hears that it is confirmed." class="team-heading">Participants ask for a time <span class="heading-count requests-count"></span></h2>
+      <ul class="rows requests-rows"></ul>
+    </section>
+    <p class="team-notice requests-note" role="status" hidden></p>
+    <p class="rows-empty supervise-empty" hidden>Nothing waits: every booked session has a supervisor, and no participant asks for a time.</p>
+  </main>
+
+</body>
+</html>

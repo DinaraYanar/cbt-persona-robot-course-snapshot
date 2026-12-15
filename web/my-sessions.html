@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- The main fonts at once, before the styles ask for them (no flash of a stand-in font) -->
+  <link rel="preload" href="fonts/nunito-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/nunito-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/playfair-display-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <title>CBT Persona Robot</title>
+  <link rel="icon" href="img/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/session.css">
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/login.css">
+  <link rel="stylesheet" href="css/my-sessions.css">
+  <!-- The texts in three languages; i18n.js puts them in (data-t) -->
+  <script src="lang/en.js" defer></script>
+  <script src="lang/tr.js" defer></script>
+  <script src="lang/ru.js" defer></script>
+  <script src="js/i18n.js" defer></script>
+  <script src="js/waiting.js" defer></script>
+  <script src="js/my-sessions.js" defer></script>
+  <link rel="stylesheet" href="css/report.css">
+  <script src="js/report.js" defer></script>
+  <script src="js/support.js" defer></script>
+</head>
+<body class="login-page">
+  <!-- «My sessions» (11 Dec 2026): a participant's own page. It opens after the code when the session is
+       not open now: the three sessions, a time for each from the team's free times (one a day, in order;
+       moved until 2 hours before), and «Start session» when its time has come. The supervisor's first
+       name is shown: the participant may need to ask that person for help. Nothing about the persona,
+       the condition or the internal ID. The English words below are only a fallback: texts in web/lang/. -->
+  <header class="site-top">
+    <nav class="top-links" aria-label="Sections">
+      <a class="pill" href="index.html#how" data-t="site.how">How it works</a>
+      <a class="pill" href="index.html#who" data-t="site.who">Who we are</a>
+    </nav>
+
+    <a class="site-mark" href="index.html">
+      <img src="img/logo-mark.svg" alt="" width="64" height="64">
+      <span class="site-name">CBT Persona Robot</span>
+    </a>
+
+    <div class="top-right">
+      <nav class="languages" aria-label="Language">
+        <button class="pill language is-current" type="button" lang="en">EN</button>
+        <button class="pill language" type="button" lang="tr">TR</button>
+        <button class="pill language" type="button" lang="ru">RU</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="login-main plan-main">
+
+    <section class="plan">
+      <h1 class="login-title" data-t="plan.title">Your sessions</h1>
+      <p class="login-text plan-intro" data-t="plan.intro">Here are your three sessions.</p>
+
+      <!-- A session whose time has come (or a test participant) -->
+      <div class="plan-start" hidden>
+        <p class="plan-start-text"></p>
+        <button class="admit plan-start-button" type="button"></button>
+      </div>
+
+      <p class="plan-message" role="status" hidden></p>
+      <p class="login-error plan-error" role="alert" hidden></p>
+
+      <ol class="plan-sessions"></ol>
+      <!-- The calendar (12 Dec 2026): all booked sessions as one file -->
+      <a class="quiet-button plan-calendar" href="/api/participant/sessions.ics" download data-t="plan.calendar" hidden>Add my sessions to my calendar</a>
+      <!-- Letters in spam (13 Dec 2026: a Hotmail participant): where they come from, what to do -->
+      <p class="plan-mail" data-t="plan.mail_spam" hidden>Our e-mails come from contact@cbtpersonarobot.com.</p>
+
+      <!-- Choosing a time for one session: the free times, by day -->
+      <section class="plan-choose" hidden aria-live="polite">
+        <h2 class="plan-choose-title"></h2>
+        <div class="plan-days"></div>
+        <p class="plan-none" data-t="plan.no_free" hidden>There is no free time for this session right now.</p>
+        <div class="plan-confirm" hidden>
+          <p class="plan-confirm-text"></p>
+          <button class="admit plan-yes" type="button" data-t="plan.yes">Yes, book it</button>
+          <button class="quiet-button plan-no" type="button" data-t="plan.back">Back</button>
+        </div>
+        <button class="quiet-button plan-close" type="button" data-t="plan.close">Close</button>
+      </section>
+
+      <!-- «None of these times suits me» (12 Dec 2026): a day and an hour of their own; the team confirms -->
+      <div class="plan-ask-state" role="status" hidden>
+        <ul class="plan-ask-list"></ul>
+      </div>
+      <button class="quiet-button plan-ask-open" type="button" data-t="plan.ask_button" hidden>None of these times suits me</button>
+      <form class="plan-ask" hidden>
+        <h2 class="plan-ask-title"></h2>
+        <label class="plan-ask-field"><span data-t="plan.ask_which">Which session</span>
+          <select class="plan-ask-session"></select></label>
+        <label class="plan-ask-field"><span data-t="plan.ask_day">Day</span>
+          <input class="plan-ask-day" type="date" required></label>
+        <label class="plan-ask-field"><span data-t="plan.ask_hour">Time (Turkey time)</span>
+          <input class="plan-ask-hour" type="time" step="300" value="18:00" required></label>
+        <label class="plan-ask-field"><span data-t="plan.ask_email">Your e-mail (optional)</span>
+          <input class="plan-ask-email" type="email" autocomplete="email" maxlength="200"></label>
+        <p class="plan-ask-note" data-t="plan.ask_email_note">Only to tell you whether the time is confirmed.</p>
+        <button class="admit" type="submit" data-t="plan.ask_send">Send the request</button>
+        <button class="quiet-button plan-ask-back" type="button" data-t="plan.ask_cancel">Back</button>
+      </form>
+
+      <p class="login-text plan-help" data-t-html="plan.help">If no time suits you, write to contact@cbtpersonarobot.com.</p>
+    </section>
+
+    <!-- After «Start session»: waiting for the team member, as after the code on the front page -->
+    <section class="login-step step-waiting" aria-live="polite" hidden>
+      <h1 class="login-title" data-t="login.thank_you">Thank you</h1>
+      <p class="login-text" data-t="login.wait">Please wait a moment. A team member will let you in.</p>
+    </section>
+
+  </main>
+
+  <footer class="site-bottom">
+    <div class="wrap site-bottom-line">
+      <p data-t="site.footer_note">CBT Persona Robot is a research project, not a health service. If you are in danger, call 112.</p>
+      <p data-t-html="site.back_home"><a href="index.html">Back to the front page</a></p>
+    </div>
+  </footer>
+
+</body>
+</html>

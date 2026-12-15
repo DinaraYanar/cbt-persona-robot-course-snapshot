@@ -1,0 +1,2 @@
+# the pipeline's test data (cbt_pipeline.launch.py): transcripts, logs, summaries, voice files of test runs
+test_data/

@@ -1,0 +1,64 @@
+# The full pipeline as ROS 2 nodes, on a TEST copy (cbt_pipeline.launch.py). See README.md.
+#
+# Test only: a test conversation ID (participant P901), the data in a test folder. The study's data folder
+# (../cbt-data, or CBT_DATA_DIR) is refused by every node unless allow_real_data_dir is set: do not set it.
+# The keys come from llm_core/.env through the server's own loaders; nothing here is a secret.
+
+/**:
+  ros__parameters:
+    # P901 = a test participant; S1 = session 1; B = Plan B; EN; GUI = Guide; F = female persona;
+    # CL = Claude; V = voice. The language, the persona's gender and the session come from this ID.
+    conversation_id: "P901-S1-B-EN-GUI-F-CL-V"
+    data_dir: ""             # empty = <repo>/ros_ws/test_data (git-ignored); or CBT_ROS_TEST_DATA_DIR
+    allow_real_data_dir: false
+    # Here, not in the nodes' own sections, so that the launch arguments play_audio:= and headless:= can change them
+    # (a node's own section would win over a launch argument).
+    play_audio: false        # tts_synthesis_node: true = play each reply (pygame); in WSL the sound goes to Windows (WSLg)
+    headless: true           # avatar_display_node: false = a window with the face (pygame, a display such as WSLg)
+
+audio_capture_stt_node:
+  ros__parameters:
+    language_code: ""        # empty = from conversation_id
+    stt_model: "base"        # faster-whisper model for /user/audio_file (the site uses "small")
+    enable_microphone: false # WSL has no microphone; true needs sounddevice + torch (Silero VAD)
+    enable_keyboard: false   # only under `ros2 run` in a terminal
+
+safety_filter_node:
+  ros__parameters:
+    team_member: ""          # the name in the safety message; empty = "Someone" (as the site says it)
+
+cbt_persona_llm_node:
+  ros__parameters:
+    prompt_set: "v2"
+    test_hmac_secret: "ros-pipeline-test-copy"   # the test copy's own pseudonym key, never the study's
+    tracker: ""              # empty = v0.2 (server/tracker.py); "off" = no step hints
+    require_safety_flags: true
+    safety_wait_s: 45.0
+    emotion_wait_s: 10.0
+    end_on_closing: true
+
+tts_synthesis_node:
+  ros__parameters:
+    tts_backend: "elevenlabs"   # Piper is the fallback when piper_model_path is set
+    piper_model_path: ""        # empty = $CBT_PIPER_MODEL; e.g. ~/piper/en_US-lessac-medium.onnx
+    speak_safety_reply: false   # as on the site: the stop message has no voice
+
+avatar_display_node:
+  ros__parameters:
+    avatar: ""               # empty = from the persona's gender (F -> F, M -> M, X -> A)
+    image_width: 480
+
+avatar_movement_node:
+  ros__parameters:
+    rate_hz: 10.0
+    log_actions: "pose,nod"
+
+session_memory_node:
+  ros__parameters:
+    prompt_set: "v2"
+    redact_personal_data: true
+
+session_logger_node:
+  ros__parameters:
+    expect_tts: true
+    log_movement: true

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- The main fonts at once, before the styles ask for them (no flash of a stand-in font) -->
+  <link rel="preload" href="fonts/nunito-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/nunito-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/playfair-display-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <title>Tasks · CBT Persona Robot</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="icon" href="img/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/team.css">
+  <link rel="stylesheet" href="css/schedule.css">
+  <script src="js/team-nav.js" defer></script>
+  <script src="js/info.js" defer></script>
+  <script src="js/tasks.js" defer></script>
+  <link rel="stylesheet" href="css/report.css">
+  <script src="js/page-tabs.js" defer></script>
+  <script src="js/report.js" defer></script>
+</head>
+<body class="team-page">
+
+  <!-- The task table (decision of 4 Dec 2026): every team member sees it; the project lead and the
+       coordinator (data/task_assigners.json) add, remove and re-time tasks. Raters never see this page:
+       the conversation numbers name the conditions. -->
+
+  <header class="site-top">
+    <nav class="top-links" aria-label="Team pages">
+      <a class="pill" href="home.html">My page</a>
+    </nav>
+
+    <a class="site-mark" href="home.html">
+      <img src="img/logo-mark.svg" alt="" width="64" height="64">
+      <span class="site-name">CBT Persona Robot</span>
+    </a>
+
+    <div class="top-right">
+      <button class="pill logout" type="button">Log out</button>
+    </div>
+  </header>
+
+  <main class="team-main schedule-main">
+    <p class="team-problem" role="alert" hidden></p>
+
+    <h1 class="home-hello">Tasks</h1>
+    <div class="subtabs local-tabs" role="tablist" aria-label="Tasks">
+      <a class="pill subtab" href="tasks-mine.html" role="tab" aria-selected="false">My tasks</a>
+      <button class="pill subtab" data-tab="all">All tasks</button>
+      <button class="pill subtab" data-tab="add" data-needs-data="1">Add a task</button>
+      <button class="pill subtab" data-tab="given" data-needs-data="1">Given up</button>
+    </div>
+    <p class="home-sub">«Play the client» (the team plays a card with a persona: calibration, REF) and «Rate a transcript» (raters, blind). «Play the client» opens in this order on Tasks → My tasks; ratings in any order. A rating needs a played conversation: pick from «Played conversations» (any number at once). Times are Turkey time.</p>
+
+    <!-- Only for those who may assign -->
+    <section data-panel="add" class="team-section add-section" hidden>
+      <h2 data-info="For the project lead and the coordinator: give one person, or every rater, a task (play the client or rate a transcript), with an opening and a closing time if needed." class="team-heading">Add a task</h2>
+      <form class="book-form task-form">
+        <!-- Who (5 Dec): any number of people, with quick choices by role -->
+        <fieldset class="pick-box who-box">
+          <legend>Who</legend>
+          <div class="pick-tools">
+            <button type="button" class="quiet-button pick-raters">All raters</button>
+            <button type="button" class="quiet-button pick-team">All team</button>
+            <button type="button" class="quiet-button pick-none">None</button>
+            <span class="pick-count who-count"></span>
+          </div>
+          <div class="who-list"></div>
+        </fieldset>
+        <label class="book-field">Task
+          <select name="task_type" class="task-type">
+            <option value="GENERATE">Play the client</option>
+            <option value="RATE">Rate a transcript</option>
+          </select>
+        </label>
+
+        <!-- «Rate a transcript» (5 Dec): conversations that have been played, any number, by stage -->
+        <fieldset class="pick-box played-box rate-only" hidden>
+          <legend>Played conversations</legend>
+          <div class="pick-tools">
+            <label>Stage <select class="p-stage">
+              <option value="">all</option><option value="C">calibration (C)</option><option value="TRAINING">training</option>
+              <option value="REF">REF (exam)</option><option value="T">Stage 1 (T)</option><option value="P">pilot (P)</option>
+            </select></label>
+            <label>Language <select class="p-lang"><option value="">all</option><option>TR</option><option>EN</option><option>RU</option></select></label>
+            <label>Sort <select class="p-sort">
+              <option value="newest">newest played</option><option value="number">by number</option><option value="fewest">fewest raters first</option>
+            </select></label>
+            <button type="button" class="quiet-button p-all">Select all shown</button>
+            <button type="button" class="quiet-button p-none">None</button>
+            <span class="pick-count p-count"></span>
+          </div>
+          <div class="played-list"></div>
+          <label class="later-choice"><input type="checkbox" class="p-later"> Not played yet: build the number below (the task opens once it is played)</label>
+        </fieldset>
+
+        <!-- The conversation number: built from the lists, or typed -->
+        <fieldset class="task-builder">
+          <legend>Conversation</legend>
+          <label class="book-field">Stage
+            <select class="b-stage">
+              <option value="C">C · prompt calibration</option>
+              <option value="REF">REF · reference (raters' exam)</option>
+              <option value="TRAINING">TRAINING · raters' practice</option>
+              <option value="T">T · Stage 1</option>
+            </select>
+          </label>
+          <label class="book-field">Number <input class="b-number" type="number" min="1" max="999" value="1"></label>
+          <!-- Language: a persona's, and since 5 Dec also a TRAINING / REF conversation's (TRAINING-04-RU-H) -->
+          <label class="book-field b-lang">Language
+            <select class="b-language"><option>TR</option><option>EN</option><option>RU</option></select>
+          </label>
+          <label class="book-field b-persona">Character
+            <select class="b-character"><option value="EXP">Explorer</option><option value="SUP">Supporter</option><option value="GUI">Guide</option></select>
+          </label>
+          <label class="book-field b-persona">Gender
+            <select class="b-gender"><option value="F">female</option><option value="M">male</option><option value="X">androgynous</option></select>
+          </label>
+          <label class="book-field b-persona">Model
+            <select class="b-model"><option value="CL">Claude</option><option value="GP">GPT</option></select>
+          </label>
+          <label class="book-field b-persona">Kind
+            <select class="b-kind"><option value="D">everyday (D)</option><option value="R">risk (R)</option></select>
+          </label>
+          <label class="book-field b-level" hidden>Level
+            <select class="b-level-value"><option value="H">H</option><option value="M">M</option><option value="L">L</option></select>
+          </label>
+          <label class="book-field b-id">Number of the conversation
+            <input name="conversation_id" class="task-id" type="text" autocomplete="off" required>
+          </label>
+        </fieldset>
+
+        <label class="book-field play-only">Card
+          <select name="card" class="task-card"></select>
+        </label>
+        <label class="book-field play-only task-voice"><input type="checkbox" name="mode" value="V"> By voice: the persona speaks, the team member answers with the microphone</label>
+        <fieldset class="task-probes play-only">
+          <legend>Test lines (said once in the conversation)</legend>
+        </fieldset>
+
+        <label class="book-field note-field">Note for the person (shown on their page)
+          <input name="note" type="text" maxlength="200" placeholder="e.g. Practice set 2 · we discuss it on Saturday">
+          <span class="field-hint">Never anything about the model or the persona: raters are blind.</span>
+        </label>
+        <label class="book-field">Opens <input name="opens_at" type="datetime-local"></label>
+        <label class="book-field">Closes <input name="closes_at" type="datetime-local"></label>
+        <label class="book-field rate-only" hidden>Minutes to finish <input name="time_limit_minutes" type="number" min="1" placeholder="no limit"></label>
+        <button class="admit book-submit" type="submit">Add</button>
+      </form>
+      <p class="book-error task-answer" role="status" hidden></p>
+    </section>
+
+    <section data-panel="all" class="team-section">
+      <h2 data-info="Everyone&#x27;s tasks, by person, done or not. A task can be taken back or given new times here." class="team-heading">All tasks <span class="heading-count task-count"></span></h2>
+      <div class="slot-filters">
+        <label>Role <select class="filter-role"><option value="">all roles</option><option value="RATER">raters</option><option value="TEAM">team</option><option value="EXPERT">reference rater</option><option value="ADMIN">admin</option></select></label>
+        <label>Person <select class="filter-person"><option value="">everyone</option></select></label>
+        <label>Task <select class="filter-type"><option value="">both</option><option value="GENERATE">play the client</option><option value="RATE">rate a transcript</option></select></label>
+        <label>Stage <select class="filter-stage"><option value="">all</option><option value="C">calibration (C)</option><option value="TRAINING">training</option><option value="REF">REF (exam)</option><option value="T">Stage 1 (T)</option><option value="P">pilot (P)</option></select></label>
+        <label>Group by <select class="group-by"><option value="person">person</option><option value="conversation">conversation</option></select></label>
+        <label>Sort <select class="sort-by"><option value="table">order of the table</option><option value="number">conversation number</option><option value="opens">opening time</option><option value="state">open first</option></select></label>
+        <label><input type="checkbox" class="show-done"> done tasks too</label>
+      </div>
+      <div class="task-groups"></div>
+      <p class="rows-empty tasks-empty" hidden>No tasks.</p>
+    </section>
+
+    <!-- «Give it up» (13 Dec 2026): every request to take someone's task, with the reasons; for those who assign -->
+    <section data-panel="given" class="team-section transfers-section" hidden>
+      <h2 data-info="Someone asked another person (or anyone who may do it) to take one of their tasks. Open: waiting for an answer. Accepted: the task changed hands. Declined: it stayed, with the reason. Withdrawn: the asker took the request back." class="team-heading">Tasks given up <span class="heading-count transfers-count"></span></h2>
+      <ul class="rows transfers-rows"></ul>
+    </section>
+  </main>
+
+</body>
+</html>

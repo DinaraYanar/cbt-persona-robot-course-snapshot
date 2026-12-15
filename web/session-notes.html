@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- The main fonts at once, before the styles ask for them (no flash of a stand-in font) -->
+  <link rel="preload" href="fonts/nunito-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/nunito-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/playfair-display-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <title>Sessions · Transcript notes · CBT Persona Robot</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="icon" href="img/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/team.css">
+  <link rel="stylesheet" href="css/schedule.css">
+  <script src="js/team-nav.js" defer></script>
+  <script src="js/info.js" defer></script>
+  <script src="js/session-notes.js" defer></script>
+  <link rel="stylesheet" href="css/report.css">
+  <script src="js/report.js" defer></script>
+</head>
+<body class="team-page">
+
+  <!-- The marks the core team put on the persona's replies in pilot sessions (Dinara, 12 Dec 2026): during a
+       session on Supervision, or after it on Participants → Open transcript. Kept in <data>/session_marks/.
+       Raters never see this page. -->
+
+  <header class="site-top">
+    <nav class="top-links" aria-label="Team pages">
+      <a class="pill" href="home.html">My page</a>
+    </nav>
+
+    <a class="site-mark" href="home.html">
+      <img src="img/logo-mark.svg" alt="" width="64" height="64">
+      <span class="site-name">CBT Persona Robot</span>
+    </a>
+
+    <div class="top-right">
+      <button class="pill logout" type="button">Log out</button>
+    </div>
+  </header>
+
+  <main class="team-main">
+    <p class="team-problem" role="alert" hidden></p>
+
+    <h1 data-info="Notes on transcripts, in three sub-tabs. Ratings (CTRS): the raters&#x27; scores and notes on blind transcripts. Play the client: what the team marked while playing the client (calibration, exam, training, Stage 1). Sessions: what the team marked in the pilot&#x27;s sessions." class="home-hello">Transcript notes</h1>
+    <div class="subtabs" role="tablist" aria-label="Transcript notes">
+      <a class="pill subtab" aria-selected="false" href="notes.html" role="tab" data-needs="rating_notes">Ratings (CTRS)</a>
+      <a class="pill subtab" aria-selected="false" href="calibration.html" role="tab" data-needs="supervise">Play the client</a>
+      <a class="pill subtab pill-current" aria-selected="true" aria-current="page" href="session-notes.html" role="tab" data-needs="supervise">Sessions</a>
+    </div>
+    <p class="home-sub">What the team marked under the persona's replies in the pilot's sessions (on Supervision, or on Participants → Open transcript), with the reply itself. Newest first.</p>
+
+    <section class="team-section">
+      <div class="slot-filters">
+        <label>Language <select class="f-language"><option value="">all</option><option>TR</option><option>EN</option><option>RU</option></select></label>
+        <label>Mark <select class="f-kind"><option value="">all</option></select></label>
+        <label>Sort <select class="f-sort"><option value="newest">newest first</option><option value="oldest">oldest first</option><option value="conversation">conversation</option><option value="most">most marks first</option><option value="person">marked by</option></select></label>
+      </div>
+      <h2 data-info="Each marked session: its internal ID (the persona, its gender and the model), then every mark with the message number and the reply." class="team-heading">Sessions <span class="heading-count marks-count"></span></h2>
+      <div class="marks-list"></div>
+      <p class="rows-empty marks-empty" hidden>No marks yet.</p>
+    </section>
+  </main>
+
+</body>
+</html>

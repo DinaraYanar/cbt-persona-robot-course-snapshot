@@ -1,0 +1,35 @@
+# Parameters for the server-authoritative ROS 2 robot flow (cbt_server_robot.launch.py).
+#
+# SECURITY & PRIVACY:
+# - Never put participant codes, session cookies, or personal messages in this file.
+# - Supply participant codes ephemerally via CBT_PARTICIPANT_CODE or interactive TTY prompt.
+# - Server (server/main.py) remains the single source of truth for auth, consent,
+#   LLM replies, safety monitoring, voice/mic permissions, and research logs.
+#
+# MULTI-SESSION NOTE:
+# - server_session_node uses /api/participant/* with an in-memory cbt_visit cookie,
+#   which is strictly isolated to one participant visit.
+# - The server's /api/robot/events and /api/robot/face endpoints (used by legacy
+#   cbt_robot.launch.py / CBT_FACE=robot) are global across active sessions and
+#   cannot be correlated to a participant cookie without a server change; therefore
+#   CBT_FACE=robot requires a single active session on the server.
+
+server_session_node:
+  ros__parameters:
+    server_url: "http://127.0.0.1:8000"
+    poll_interval_sec: 1.0
+    request_timeout_sec: 5.0
+    enable_microphone: true
+    enable_keyboard: false
+    interactive_login: true
+    sample_rate: 16000
+    vad_threshold: 0.5
+    silence_ms: 800
+    max_record_seconds: 60
+    allow_local_tts_fallback: false  # use server /api/participant/voice/{index} only
+
+avatar_display_node:
+  ros__parameters:
+    assets_dir: ""  # empty = <repo>/assets/avatars
+    default_emotion: "neutral"
+    headless: false

@@ -1,0 +1,17 @@
+# The site's server (server/ and llm_core/cbt_chat/). The versions that run on the project lead's
+# computer on 2 Dec 2026; the server in deploy/ installs exactly these.
+# (llm_core/requirements.txt is for Mert's old Gradio app; the site does not need Gradio.)
+anthropic==2.14.0
+# av: faster-whisper 1.2.1 needs av < 15 (av 19 has no metadata_errors; found on the server on 3 Dec)
+av==13.1.0
+fastapi==0.165.0
+faster-whisper==1.2.1
+lameenc==1.9.0
+numpy==1.26.4
+openai==3.60.0
+praat-parselmouth==0.4.7
+pydantic==2.14.4
+python-dotenv==1.2.4
+requests==2.31.0
+starlette==1.10.0
+uvicorn==0.54.0

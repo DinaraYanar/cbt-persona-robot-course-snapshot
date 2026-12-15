@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- The main fonts at once, before the styles ask for them (no flash of a stand-in font) -->
+  <link rel="preload" href="fonts/nunito-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/nunito-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/playfair-display-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <title>Compare with the trainers · CBT Persona Robot</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="icon" href="img/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/team.css">
+  <link rel="stylesheet" href="css/notes.css">
+  <script src="js/team-nav.js" defer></script>
+  <script src="js/info.js" defer></script>
+  <script src="js/feedback.js" defer></script>
+  <link rel="stylesheet" href="css/report.css">
+  <script src="js/report.js" defer></script>
+</head>
+<body class="team-page">
+
+  <!-- A practice rating next to the CTRS trainers' (decision of 5 Dec 2026): only after the rater's own rating
+       is submitted, and only for practice transcripts (TRAINING), never for an exam. -->
+
+  <header class="site-top">
+    <nav class="top-links" aria-label="Team pages">
+      <a class="pill" href="home.html">My page</a>
+    </nav>
+
+    <a class="site-mark" href="home.html">
+      <img src="img/logo-mark.svg" alt="" width="64" height="64">
+      <span class="site-name">CBT Persona Robot</span>
+    </a>
+
+    <div class="top-right">
+      <button class="pill logout" type="button">Log out</button>
+    </div>
+  </header>
+
+  <main class="team-main notes-main">
+    <p class="team-problem" role="alert" hidden></p>
+
+    <h1 data-info="After you submit a practice rating: your scores next to the CTRS trainers&#x27;, item by item, with the trainers&#x27; notes under each item." class="home-hello">Compare with the trainers</h1>
+    <p class="home-sub feedback-sub">Your scores next to the CTRS trainers', item by item. A score 2 or more points away from the trainers is marked. Under the table: what the trainers highlighted and why.</p>
+
+    <section class="team-section">
+      <div class="compare-scroll"><table class="compare-table feedback-table"></table></div>
+      <div class="feedback-items"></div>
+    </section>
+    <p><a class="pill" href="home.html">Back to My page</a></p>
+  </main>
+
+</body>
+</html>

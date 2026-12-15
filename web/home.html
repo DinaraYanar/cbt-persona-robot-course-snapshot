@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- The main fonts at once, before the styles ask for them (no flash of a stand-in font) -->
+  <link rel="preload" href="fonts/nunito-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/nunito-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/playfair-display-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <title>My page · CBT Persona Robot</title>
+  <link rel="icon" href="img/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/team.css">
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/password-eye.css">
+  <script src="js/team-nav.js" defer></script>
+  <script src="js/ask.js" defer></script>
+  <script src="js/info.js" defer></script>
+  <script src="js/home.js" defer></script>
+  <script src="js/alerts.js" defer></script>
+  <script src="js/password-eye.js" defer></script>
+  <link rel="stylesheet" href="css/report.css">
+  <script src="js/report.js" defer></script>
+</head>
+<body class="team-page">
+
+  <!-- "My page": the first page after a team member logs in.
+       It shows the person's own tasks, in the order they must be done,
+       and (for those who supervise) whether a session needs them.
+       The lists are empty here; home.js fills them from the server.
+       A task row never shows a conversation ID. -->
+
+  <!-- The top row: the same as on the public pages (site.css), with the team's links -->
+  <header class="site-top">
+    <nav class="top-links" aria-label="Team pages">
+      <a class="pill pill-current" href="home.html" aria-current="page">My page</a>
+      <a class="pill sessions-link" href="team.html" hidden>Sessions</a>
+      <a class="pill schedule-link" href="schedule.html" hidden>Schedule</a>
+      <a class="pill sandbox-link" href="sandbox.html" hidden>Sandbox</a>
+      <a class="pill notes-link" href="notes.html" hidden>Transcript notes</a>
+      <a class="pill apps-link" href="applications.html" hidden>Applications</a>
+    </nav>
+
+    <a class="site-mark" href="home.html">
+      <img src="img/logo-mark.svg" alt="" width="64" height="64">
+      <span class="site-name">CBT Persona Robot</span>
+    </a>
+
+    <div class="top-right">
+      <span class="team-who"></span>
+      <button class="pill logout" type="button">Log out</button>
+    </div>
+  </header>
+
+  <main class="team-main home-main">
+
+    <!-- The browser plays sound only after a click on the page (alerts.js shows this when it matters).
+         Here, not in the top row: it would push the buttons there. -->
+    <p class="sound-hint" hidden>Alert sounds start after your first click on this page.</p>
+
+    <p class="team-problem" role="alert" hidden></p>
+
+    <h1 class="home-hello">Hello<span class="hello-name"></span>.</h1>
+    <p class="home-sub">What is going on, in short. Each card takes you to its tab.</p>
+
+    <!-- My page as a summary of the other tabs (Dinara, 13 Dec 2026): one card per tab, with what needs you first.
+         home.js fills them from the server every few seconds; a card that does not concern you stays hidden. -->
+    <section class="summary-cards" aria-label="Summary">
+      <a class="summary-card card-messages" href="messages.html">
+        <span class="card-title">Messages</span>
+        <span class="card-number messages-number"></span>
+        <span class="card-text messages-summary">…</span>
+        <span class="card-go">Go to Messages →</span>
+      </a>
+      <a class="summary-card card-tasks" href="tasks-mine.html">
+        <span class="card-title">My tasks</span>
+        <span class="card-number tasks-number"></span>
+        <span class="card-text tasks-summary">…</span>
+        <span class="card-go">Go to Tasks →</span>
+      </a>
+      <a class="summary-card card-sessions" href="team.html" hidden>
+        <span class="card-title">Sessions now</span>
+        <span class="card-number sessions-number"></span>
+        <span class="card-text sessions-summary">…</span>
+        <span class="card-go">Go to Sessions →</span>
+      </a>
+      <a class="summary-card card-next" href="schedule.html" hidden>
+        <span class="card-title">My next sessions</span>
+        <span class="card-number next-number"></span>
+        <span class="card-text next-summary">…</span>
+        <span class="card-go">Go to Schedule →</span>
+      </a>
+      <a class="summary-card card-flags" href="flags.html" hidden>
+        <span class="card-title">Flags</span>
+        <span class="card-number flags-number"></span>
+        <span class="card-text flags-summary">…</span>
+        <span class="card-go">Go to Flags →</span>
+      </a>
+      <a class="summary-card card-participants" href="participants.html" hidden>
+        <span class="card-title">Participants</span>
+        <span class="card-number participants-number"></span>
+        <span class="card-text participants-summary">…</span>
+        <span class="card-go">Go to Participants →</span>
+      </a>
+      <a class="summary-card card-pilot" href="progress.html" hidden>
+        <span class="card-title">Pilot</span>
+        <span class="card-number pilot-number"></span>
+        <span class="card-text pilot-summary">…</span>
+        <span class="card-go">Go to Progress →</span>
+      </a>
+    </section>
+
+    <!-- My sessions in a calendar (12 Dec 2026): a file, or a personal link that a calendar follows -->
+    <section class="team-section calendar-block" hidden>
+      <h2 data-info="All the booked sessions you supervise, in your own calendar: as a file once, or as a link that Google Calendar follows." class="team-heading">My sessions in my calendar</h2>
+      <div class="calendar-tools">
+        <a class="quiet-button" href="/api/team/calendar.ics" download>Add my sessions to my calendar (file)</a>
+        <button class="quiet-button calendar-link-show" type="button">Calendar link (subscribe)</button>
+      </div>
+      <div class="calendar-link-box" hidden>
+        <p class="row-detail">In Google Calendar: «Other calendars» → «+» → «From URL», paste this link. Google refreshes it every few hours; a moved session also comes to you by letter. The link is personal, like a password: do not share it.</p>
+        <input class="calendar-link-url" type="text" readonly>
+        <button class="quiet-button calendar-link-copy" type="button">Copy</button>
+        <button class="quiet-button calendar-link-new" type="button">New link (the old one stops working)</button>
+      </div>
+    </section>
+
+    <!-- The lead (13 Dec 2026): who has an address for «Forgot your password?»; she may add one for anyone -->
+    <section class="team-section team-emails-block" hidden>
+      <h2 data-info="Each person adds their own address on My page → Settings; you can add one for anyone here. With an address, «Forgot your password?» on the log-in page sends them a link; without one, reset it for them as before." class="team-heading">Addresses for password reset <span class="heading-count team-emails-count"></span></h2>
+      <ul class="rows team-emails-rows"></ul>
+    </section>
+
+    <!-- Settings: alerts (only for those who supervise; alerts.js shows the row) and the password -->
+    <section class="team-section settings">
+      <h2 data-info="Alerts: a sound and a notification when someone waits, asks for a human, or the safety check stops a session (in this browser). Password: change your own." class="team-heading">Settings</h2>
+      <ul class="rows">
+        <li class="row alerts-row" hidden>
+          <span class="task-label">Alerts</span>
+          <span class="row-detail alerts-state">Off</span>
+          <span class="row-right">
+            <button class="quiet-button alerts-toggle" type="button">Turn on</button>
+          </span>
+        </li>
+        <!-- My address for «Forgot your password?» (13 Dec 2026): only I and the lead see it -->
+        <li class="row email-row">
+          <span class="task-label">E-mail for password reset</span>
+          <span class="row-detail my-email-state">…</span>
+          <form class="my-email-form">
+            <input class="my-email-input" type="email" maxlength="200" autocomplete="email" placeholder="your e-mail address" aria-label="Your e-mail address for password reset">
+            <button class="quiet-button" type="submit">Save</button>
+          </form>
+        </li>
+        <li class="row password-row">
+          <span class="task-label">Password</span>
+          <span class="row-right">
+            <button class="quiet-button password-open" type="button">Change password</button>
+          </span>
+        </li>
+      </ul>
+
+      <!-- Change password: opened by the button above -->
+      <form class="change-password" hidden>
+        <label class="field">Current password
+          <input type="password" name="current" autocomplete="current-password" required>
+        </label>
+        <label class="field">New password (at least 8 characters)
+          <input type="password" name="password" autocomplete="new-password" minlength="8" required>
+        </label>
+        <label class="field">New password again
+          <input type="password" name="confirm" autocomplete="new-password" minlength="8" required>
+        </label>
+        <p class="password-message" role="status"></p>
+        <div class="form-buttons">
+          <button class="admit" type="submit">Save the new password</button>
+          <button class="quiet-button password-cancel" type="button">Cancel</button>
+        </div>
+      </form>
+    </section>
+
+  </main>
+
+</body>
+</html>

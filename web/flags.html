@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- The main fonts at once, before the styles ask for them (no flash of a stand-in font) -->
+  <link rel="preload" href="fonts/nunito-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/nunito-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/playfair-display-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <title>Flags · Sessions · CBT Persona Robot</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="icon" href="img/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/team.css">
+  <link rel="stylesheet" href="css/schedule.css">
+  <script src="js/team-nav.js" defer></script>
+  <script src="js/info.js" defer></script>
+  <script src="js/flag-review.js" defer></script>
+  <script src="js/flags.js" defer></script>
+  <script src="js/alerts.js" defer></script>
+  <script src="js/supervising.js" defer></script>
+  <link rel="stylesheet" href="css/report.css">
+  <script src="js/report.js" defer></script>
+</head>
+<body class="team-page">
+
+  <!-- Flags (Dinara, 13 Dec 2026): every flag the helpers raised in a study session, and the team's decision on
+       each: real, false alarm or unsure, with a short note. The same decision can be made during the session,
+       under the flagged message on Supervision. -->
+
+  <header class="site-top">
+    <nav class="top-links" aria-label="Team pages">
+      <a class="pill" href="home.html">My page</a>
+      <a class="pill pill-current" href="team.html" aria-current="page">Sessions</a>
+    </nav>
+
+    <a class="site-mark" href="home.html">
+      <img src="img/logo-mark.svg" alt="" width="64" height="64">
+      <span class="site-name">CBT Persona Robot</span>
+    </a>
+
+    <div class="top-right">
+      <button class="pill logout" type="button">Log out</button>
+    </div>
+  </header>
+
+  <main class="team-main schedule-main">
+    <!-- alerts.js: the browser plays sound only after a click on the page -->
+    <p class="sound-hint" hidden>Alert sounds start after your first click on this page.</p>
+    <p class="team-problem" role="alert" hidden></p>
+
+    <!-- A sub-tab of Sessions: while it is open, your sessions stay supervised (js/supervising.js) -->
+    <h1 data-info="Six sub-tabs. Supervision: who waits and who is in a session now. Schedule: the booked times, as a list or as a calendar week. Availability: when the team can supervise; participants book from it. Requests: times participants asked for. Flags: every flag of the helpers and the team's decision on it. Ended: finished sessions. While any of them is open, your sessions count as supervised." class="home-hello">Sessions</h1>
+    <div class="subtabs" role="tablist" aria-label="Sessions">
+      <a class="pill subtab" href="team.html" role="tab" aria-selected="false">Supervision</a>
+      <a class="pill subtab schedule-subtab" href="schedule.html" role="tab" aria-selected="false">Schedule</a>
+      <a class="pill subtab" href="availability.html" role="tab" aria-selected="false">Availability</a>
+      <a class="pill subtab" href="requests.html" role="tab" aria-selected="false">Requests</a>
+      <a class="pill subtab pill-current" href="flags.html" role="tab" aria-selected="true" aria-current="page">Flags</a>
+      <a class="pill subtab" href="team.html#ended" role="tab" aria-selected="false">Ended</a>
+    </div>
+    <p class="home-sub">Every flag the helpers raised in a study session: the Warden, the Moderator, the persona's own safety flag, «off task», «abusing the persona», and a participant who ended early feeling uncomfortable. Decide on each: real, false alarm or unsure. You can also decide during the session, under the flagged message on Supervision.</p>
+
+    <section class="team-section">
+      <h2 data-info="Flags nobody has decided on yet, newest first. The note is for the team: describe, do not quote the participant." class="team-heading">Needs a decision <span class="heading-count open-count"></span></h2>
+      <ul class="rows open-rows"></ul>
+      <p class="rows-empty open-empty" hidden>Every flag has a decision.</p>
+    </section>
+
+    <section class="team-section">
+      <h2 data-info="Flags with a decision: who decided, when, and the note. A decision can be changed." class="team-heading">Decided <span class="heading-count decided-count"></span></h2>
+      <ul class="rows decided-rows"></ul>
+      <p class="rows-empty decided-empty" hidden>Nothing yet.</p>
+    </section>
+  </main>
+
+</body>
+</html>

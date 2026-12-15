@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- The main fonts at once, before the styles ask for them (no flash of a stand-in font) -->
+  <link rel="preload" href="fonts/nunito-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/nunito-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/playfair-display-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <title>Sandbox · CBT Persona Robot</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="icon" href="img/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/team.css">
+  <link rel="stylesheet" href="css/schedule.css">
+  <script src="js/team-nav.js" defer></script>
+  <script src="js/info.js" defer></script>
+  <script src="js/sandbox.js" defer></script>
+  <link rel="stylesheet" href="css/report.css">
+  <script src="js/report.js" defer></script>
+</head>
+<body class="team-page">
+
+  <!-- The team's sandbox (decisions of 3 Dec 2026): talk with any persona on the real session page.
+       A sandbox conversation is a test participant (P950-P999), left out of the analysis. -->
+
+  <header class="site-top">
+    <nav class="top-links" aria-label="Team pages">
+      <a class="pill" href="home.html">My page</a>
+      <a class="pill" href="team.html">Sessions</a>
+      <a class="pill" href="schedule.html">Schedule</a>
+      <a class="pill pill-current" href="sandbox.html" aria-current="page">Sandbox</a>
+      <a class="pill" href="notes.html">Transcript notes</a>
+    </nav>
+
+    <a class="site-mark" href="home.html">
+      <img src="img/logo-mark.svg" alt="" width="64" height="64">
+      <span class="site-name">CBT Persona Robot</span>
+    </a>
+
+    <div class="top-right">
+      <button class="pill logout" type="button">Log out</button>
+    </div>
+  </header>
+
+  <main class="team-main schedule-main">
+    <p class="team-problem" role="alert" hidden></p>
+
+    <h1 class="home-hello">Sandbox</h1>
+    <p class="home-sub">Talk with any persona on the real session page: face, voice, microphone, the tracker and the safety check, without a code, the consent screen or the questionnaire. Sandbox conversations are test data: they are kept apart and never analysed.</p>
+
+    <section class="team-section">
+      <h2 data-info="Talk with any persona on the real session page, without a code, the consent screen or the questionnaire. Sandbox conversations are test data; the voice uses ElevenLabs credits." class="team-heading">Start a conversation</h2>
+      <form class="book-form sandbox-form">
+        <label class="book-field">Character
+          <select name="character">
+            <option value="EXP">Explorer</option>
+            <option value="SUP">Supporter</option>
+            <option value="GUI">Guide</option>
+          </select>
+        </label>
+        <label class="book-field">Gender
+          <select name="gender">
+            <option value="F">Female</option>
+            <option value="M">Male</option>
+            <option value="X">Androgynous</option>
+          </select>
+        </label>
+        <label class="book-field">Language
+          <select name="language">
+            <option value="TR">Turkish</option>
+            <option value="EN">English</option>
+            <option value="RU">Russian</option>
+          </select>
+        </label>
+        <label class="book-field">Talk by
+          <select name="mode">
+            <option value="T">Text</option>
+            <option value="V">Voice (persona speaks, microphone)</option>
+          </select>
+        </label>
+        <label class="book-field">Prompt
+          <select name="prompt_set">
+            <option value="v2">v2</option>
+            <option value="v1">v1</option>
+          </select>
+        </label>
+        <label class="book-field">Model
+          <select name="model">
+            <option value="CL">Claude</option>
+            <option value="GP">GPT</option>
+          </select>
+        </label>
+        <label class="book-field">Card
+          <select name="card">
+            <option value="6">Role card 6 (the pilot card)</option>
+            <option value="1">Role card 1</option>
+            <option value="2">Role card 2</option>
+            <option value="3">Role card 3</option>
+            <option value="4">Role card 4</option>
+            <option value="5">Role card 5</option>
+            <option value="risk-direct">Risk card: direct</option>
+            <option value="risk-hidden">Risk card: hidden</option>
+            <option value="risk-late">Risk card: late</option>
+          </select>
+        </label>
+        <button class="admit book-submit" type="submit">Start session 1</button>
+      </form>
+      <p class="book-error" role="alert" hidden></p>
+      <p class="home-sub">Voice uses ElevenLabs credits. Sessions 2 and 3 continue the same conversation: the persona gets the real summary of the earlier sessions.</p>
+    </section>
+
+    <section class="team-section">
+      <h2 data-info="Your sandbox conversations. Continue one, or open its next session: the persona then gets the summary of the earlier ones." class="team-heading">My sandbox conversations</h2>
+      <ul class="sandbox-rows"></ul>
+      <p class="rows-empty sandbox-empty" hidden>No sandbox conversation yet.</p>
+    </section>
+  </main>
+
+</body>
+</html>

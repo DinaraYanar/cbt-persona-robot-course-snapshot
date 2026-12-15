@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- The main fonts at once, before the styles ask for them (no flash of a stand-in font) -->
+  <link rel="preload" href="fonts/nunito-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/nunito-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/playfair-display-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <title>Team · CBT Persona Robot</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="icon" href="img/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/team.css">
+  <script src="js/team-nav.js" defer></script>
+  <script src="js/ask.js" defer></script>
+  <script src="js/info.js" defer></script>
+  <script src="js/marks.js" defer></script>
+  <script src="js/flag-review.js" defer></script>
+  <script src="js/team.js" defer></script>
+  <script src="js/supervising.js" defer></script>
+  <script src="js/alerts.js" defer></script>
+  <link rel="stylesheet" href="css/report.css">
+  <script src="js/report.js" defer></script>
+</head>
+<body class="team-page">
+
+  <!-- The supervisor's page: who is waiting, who is in a session, what needs a human.
+       The lists are empty here; team.js fills them from the server every few seconds.
+       Nothing on this page shows a persona's character or gender. -->
+
+  <!-- The top row: the same as on "my page" (site.css) -->
+  <header class="site-top">
+    <nav class="top-links" aria-label="Team pages">
+      <a class="pill" href="home.html">My page</a>
+      <a class="pill pill-current" href="team.html" aria-current="page">Sessions</a>
+      <a class="pill" href="sandbox.html">Sandbox</a>
+      <a class="pill" href="notes.html">Transcript notes</a>
+    </nav>
+
+    <a class="site-mark" href="home.html">
+      <img src="img/logo-mark.svg" alt="" width="64" height="64">
+      <span class="site-name">CBT Persona Robot</span>
+    </a>
+
+    <div class="top-right">
+      <span class="team-who"></span>
+      <button class="pill logout" type="button">Log out</button>
+    </div>
+  </header>
+
+  <main class="team-main">
+
+    <!-- The browser plays sound only after a click on the page (alerts.js shows this when it matters).
+         Alerts are turned on and off under Settings on "my page". Here, not in the top row: it would push the buttons. -->
+    <p class="sound-hint" hidden>Alert sounds start after your first click on this page.</p>
+
+    <h1 data-info="Six sub-tabs. Supervision: who waits and who is in a session now. Schedule: the booked times, as a list or as a calendar week. Availability: when the team can supervise; participants book from it. Requests: times participants asked for. Flags: every flag of the helpers and the team's decision on it. Ended: finished sessions. While any of them is open, your sessions count as supervised." class="home-hello">Sessions</h1>
+    <p class="home-sub">What happens now: who is waiting to come in, who is in a session, and the session you open.</p>
+
+    <p class="team-problem" role="alert" hidden></p>
+    <p class="holds-line" hidden><span></span><a href="participants.html">open Participants</a></p>
+
+    <!-- Five sub-tabs (11 Dec 2026): Supervision = what the one on duty needs now; Schedule, Calendar and
+         Availability = their own pages; Ended = the finished sessions. While any of them is open, the page tells the
+         server that you are here (your sessions are supervised). team.js switches Supervision and Ended;
+         #ended in the address opens Ended. -->
+    <div class="subtabs" role="tablist" aria-label="Sessions">
+      <button class="pill subtab" type="button" role="tab" data-tab="supervision" aria-selected="true">Supervision</button>
+      <a class="pill subtab schedule-subtab" href="schedule.html" role="tab" aria-selected="false">Schedule</a>
+      <a class="pill subtab" href="availability.html" role="tab" aria-selected="false">Availability</a>
+      <a class="pill subtab" href="requests.html" role="tab" aria-selected="false">Requests</a>
+      <a class="pill subtab" href="flags.html" role="tab" aria-selected="false">Flags</a>
+      <button class="pill subtab" type="button" role="tab" data-tab="ended" aria-selected="false">Ended <span class="heading-count ended-count"></span></button>
+    </div>
+
+    <!-- A short answer to a button: «Already supervised by …» -->
+    <p class="team-notice" role="status" hidden></p>
+
+    <!-- One session, opened with "Open" on its row: the conversation, a stop, a message.
+         Hidden until a row is opened. -->
+    <section class="team-section session-view" hidden>
+      <h2 data-info="The session you opened, as it goes. «Stop session» ends it (it cannot be undone). During a pause or after a stop you can write to the participant. After a safety stop, «False alarm: let it go on» under the message that stopped it lets the conversation go on, with a reason; it is also the decision on that flag." class="team-heading">Session <span class="view-title"></span></h2>
+      <!-- who supervised, in order (13 Dec 2026): handovers, a lost connection, minutes nobody watched -->
+      <p class="slot-meta view-supervision" hidden></p>
+
+      <!-- The conversation so far; team.js fills it and keeps it up to date -->
+      <div class="view-turns"></div>
+      <p class="rows-empty view-empty">Nothing has been said to the persona yet. (The welcome messages are part of the page; they are not shown here.)</p>
+
+      <div class="view-actions">
+        <!-- Pause / Resume (12 Dec 2026): the persona waits while you and the participant write; either side goes on -->
+        <button class="quiet-button pause-session" type="button" hidden>Pause session</button>
+        <button class="admit resume-session" type="button" hidden>Resume with the persona</button>
+        <button class="stop" type="button">Stop session</button>
+        <span class="stop-confirm" hidden>
+          Stop this session? The participant will see the stop message, and the persona will not answer any more.
+          <button class="stop stop-yes" type="button">Yes, stop</button>
+          <button class="quiet-button stop-no" type="button">No</button>
+        </span>
+        <span class="view-state"></span>
+        <a class="quiet-button debug-link" target="_blank" rel="noopener" hidden>Debug</a>
+        <!-- Opens the «False alarm?» form: closed by default, so it cannot be pressed by mistake (3 Dec) -->
+        <button class="quiet-button resume-open" type="button" hidden>False alarm?</button>
+        <button class="quiet-button close-view" type="button">Close</button>
+      </div>
+
+      <!-- After a safety stop: a team member who has read the conversation can let it go on
+           (decision of 2 Dec 2026; the monitor is sensitive on purpose). The reason is required
+           and is written down with the name and the time. A stop by hand cannot be undone. -->
+      <form class="resume-form" hidden>
+        <label class="resume-label" for="resume-reason">False alarm? Let the conversation go on with the persona. Why was there no risk?</label>
+        <textarea id="resume-reason" class="resume-reason" rows="2" maxlength="500"
+                  placeholder="For example: a line from the role card, not about the participant's own life"></textarea>
+        <span class="resume-buttons">
+          <button class="admit resume-yes" type="submit">Let it go on</button>
+          <button class="quiet-button resume-cancel" type="button">Cancel</button>
+          <span class="resume-error" role="alert" hidden>Please write why there was no risk.</span>
+        </span>
+      </form>
+      <ul class="past-stops" hidden></ul>
+
+      <!-- Writing to the participant: at any time (12 Dec 2026). While the persona is in the conversation, the
+           first message pauses it, so the persona and a human never write at the same time. -->
+      <form class="view-write" hidden>
+        <textarea class="view-input" rows="2" placeholder="Write to the participant… (Enter sends, Shift+Enter: a new line)" aria-label="Message to the participant"></textarea>
+        <button class="admit" type="submit">Send</button>
+      </form>
+    </section>
+
+
+    <div class="subtab-panel" data-panel="supervision">
+    <!-- Booked sessions that nobody supervises yet (11 Dec 2026) -->
+    <p class="holds-line volunteer-line" hidden><span></span><a href="schedule.html">open Schedule</a></p>
+    <section class="team-section">
+      <h2 data-info="People who typed their code and wait. «Supervise» lets them in and makes you the supervisor of the session. «On duty» is the supervisor of their booked slot." class="team-heading">Waiting to come in</h2>
+      <ul class="rows waiting-rows"></ul>
+      <p class="rows-empty waiting-empty">Nobody is waiting.</p>
+    </section>
+
+    <section class="team-section">
+      <h2 data-info="Running sessions and who supervises each. If the supervisor&#x27;s page has been closed for a minute, the row turns red; after 30 seconds without anyone following it, the persona waits. «Take over» makes you the supervisor." class="team-heading">In a session now</h2>
+      <ul class="rows active-rows"></ul>
+      <p class="rows-empty active-empty">No session is running.</p>
+    </section>
+
+    </div>
+
+    <!-- Problems of the system: their own tab since 3 Dec (problems.html). -->
+
+    <!-- The finished sessions: their own sub-tab since 11 Dec (before: a fold under the lists) -->
+    <div class="subtab-panel" data-panel="ended" hidden>
+    <section class="team-section">
+      <h2 data-info="Finished sessions of the last day. «Open» shows the conversation." class="team-heading">Ended</h2>
+      <ul class="rows ended-rows"></ul>
+      <p class="rows-empty ended-empty">Nothing has ended yet.</p>
+    </section>
+    </div>
+
+  </main>
+
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- The main fonts at once, before the styles ask for them (no flash of a stand-in font) -->
+  <link rel="preload" href="fonts/nunito-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/nunito-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/playfair-display-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <title>Study plan · CBT Persona Robot</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="icon" href="img/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/team.css">
+  <link rel="stylesheet" href="css/schedule.css">
+  <script src="js/team-nav.js" defer></script>
+  <script src="js/info.js" defer></script>
+  <script src="js/study-plan.js" defer></script>
+  <link rel="stylesheet" href="css/report.css">
+  <script src="js/page-tabs.js" defer></script>
+  <script src="js/report.js" defer></script>
+</head>
+<body class="team-page">
+
+  <!-- Everyone in the study in one place (decision of 3 Dec 2026): the pilot participants, the decisions
+       about people, the withdrawn, the test participants. What happens now is on the Sessions tab,
+       the slots on the Schedule tab. -->
+
+  <header class="site-top">
+    <nav class="top-links" aria-label="Team pages">
+      <a class="pill" href="home.html">My page</a>
+    </nav>
+
+    <a class="site-mark" href="home.html">
+      <img src="img/logo-mark.svg" alt="" width="64" height="64">
+      <span class="site-name">CBT Persona Robot</span>
+    </a>
+
+    <div class="top-right">
+      <button class="pill logout" type="button">Log out</button>
+    </div>
+  </header>
+
+  <main class="team-main">
+    <p class="team-problem" role="alert" hidden></p>
+
+    <!-- The Study plan (Dinara, 11 Dec 2026; server/invitations.py): the rows of the Latin square and the
+         invitations. Only the lead and the coordinator: a row names the conditions. -->
+    <h1 class="home-hello">Study plan</h1>
+    <div class="subtabs local-tabs" role="tablist" aria-label="Study plan">
+      <button class="pill subtab" data-tab="rows">Rows of the plan</button>
+      <button class="pill subtab" data-tab="add">Add a row</button>
+      <button class="pill subtab" data-tab="invitations">Invitations</button>
+    </div>
+    <p class="home-sub">The rows of the Latin square and the codes for people who signed up. A code gets a row when its person books their first session: the first open row of their language, in their mode.</p>
+
+    <section data-panel="rows" class="team-section">
+      <h2 data-info="Every row of the pilot: its number, language, text or voice, and the order of the three sessions (character and the persona's gender). «held» rows belong to a participant's code; «open» rows wait for the next person who books. An open row can be removed." class="team-heading">Rows of the plan <span class="heading-count rows-count"></span></h2>
+      <p class="row-detail plan-places"></p>
+      <ul class="rows plan-rows"></ul>
+    </section>
+
+    <section data-panel="add" class="team-section">
+      <h2 data-info="A new open row. Choose the language, text or voice, and for each session a character and a gender: each character once and each gender once, as in a row of the Latin square. The number is the next free one." class="team-heading">Add a row</h2>
+      <form class="book-form row-form">
+        <label class="book-field"><span>Language</span>
+          <select class="row-language"><option>TR</option><option>EN</option><option>RU</option></select></label>
+        <label class="book-field"><span>Text or voice</span>
+          <select class="row-mode"><option value="text">text</option><option value="voice">voice</option></select></label>
+        <div class="row-order"></div>
+        <button class="admit book-submit" type="submit">Add the row</button>
+      </form>
+      <p class="book-error row-note" role="status" hidden></p>
+    </section>
+
+    <section data-panel="invitations" class="team-section">
+      <h2 data-info="A code for someone who signed up, without a row yet. When they book their first session, they get the first open row in their language and mode (text or voice; «either» takes either). If none is left in their mode but one in the other, the site asks them. More codes than rows may be out: the first to book get the rows." class="team-heading">Invitations <span class="heading-count invite-count"></span></h2>
+      <form class="book-form invite-form">
+        <label class="book-field"><span>Language</span>
+          <select class="invite-language"><option>TR</option><option>EN</option><option>RU</option></select></label>
+        <label class="book-field"><span>Text or voice (as in the form)</span>
+          <select class="invite-mode"><option value="text">text</option><option value="voice">voice</option><option value="either">either</option></select></label>
+        <label class="book-field"><span>Note (e.g. form row 10; no names)</span>
+          <input class="invite-note" type="text" maxlength="200" autocomplete="off"></label>
+        <label class="book-field"><span>E-mail, for letters about the sessions (optional; not shown again)</span>
+          <input class="invite-email" type="email" maxlength="200" autocomplete="off"></label>
+        <button class="admit book-submit" type="submit">Make a code</button>
+      </form>
+      <p class="book-error invite-made" role="status" hidden></p>
+      <form class="book-form release-form">
+        <label class="book-field"><span>Code of a participant who has not started</span>
+          <input class="delete-code release-code" type="text" autocomplete="off"></label>
+        <label class="book-field"><span>Their choice in the form</span>
+          <select class="release-mode"><option value="text">text</option><option value="voice">voice</option><option value="either">either</option></select></label>
+        <button class="quiet-button book-submit" type="submit">Turn into an invitation</button>
+      </form>
+      <p class="book-error release-note" role="status" hidden></p>
+      <ul class="rows invite-rows"></ul>
+    </section>
+  </main>
+
+</body>
+</html>

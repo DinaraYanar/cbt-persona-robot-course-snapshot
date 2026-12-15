@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- The main fonts at once, before the styles ask for them (no flash of a stand-in font) -->
+  <link rel="preload" href="fonts/nunito-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/nunito-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/playfair-display-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <title>CBT Persona Robot</title>
+  <link rel="icon" href="img/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/session.css">
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/login.css">
+  <link rel="stylesheet" href="css/password-eye.css">
+  <!-- The texts in three languages; i18n.js puts them in (data-t) -->
+  <script src="lang/en.js" defer></script>
+  <script src="lang/tr.js" defer></script>
+  <script src="lang/ru.js" defer></script>
+  <script src="js/i18n.js" defer></script>
+  <script src="js/waiting.js" defer></script>
+  <script src="js/login.js" defer></script>
+  <script src="js/password-eye.js" defer></script>
+  <link rel="stylesheet" href="css/report.css">
+  <script src="js/report.js" defer></script>
+  <script src="js/support.js" defer></script>
+</head>
+<body class="login-page">
+
+  <!-- The first screen: the participant enters their code.
+       Nothing about the persona is shown here: before the code is checked,
+       the page does not know which persona this participant talks to.
+       The top row and the bottom are the same as on the front page (site.css).
+       The English words below are only a fallback: the texts are in web/lang/. -->
+
+  <header class="site-top">
+    <nav class="top-links" aria-label="Sections">
+      <a class="pill" href="index.html#how" data-t="site.how">How it works</a>
+      <a class="pill" href="index.html#who" data-t="site.who">Who we are</a>
+    </nav>
+
+    <a class="site-mark" href="index.html">
+      <img src="img/logo-mark.svg" alt="" width="64" height="64">
+      <span class="site-name">CBT Persona Robot</span>
+    </a>
+
+    <div class="top-right">
+      <nav class="languages" aria-label="Language">
+        <button class="pill language is-current" type="button" lang="en">EN</button>
+        <button class="pill language" type="button" lang="tr">TR</button>
+        <button class="pill language" type="button" lang="ru">RU</button>
+      </nav>
+      <a class="pill pill-strong" href="login.html" data-t="site.login">Log in</a>
+    </div>
+  </header>
+
+    <main class="login-main">
+
+      <!-- Step 1: the code -->
+      <section class="login-step step-code">
+        <h1 class="login-title" data-t="login.welcome">Welcome</h1>
+        <p class="login-text" data-t="login.enter_code">Enter the code you received from the team.</p>
+
+        <!-- novalidate: the browser's own error bubbles are off; login.js shows our message -->
+        <form class="login-form" novalidate>
+          <label class="login-label" for="code" data-t="login.your_code">Your code</label>
+
+          <!-- The field has two layers:
+               code-slots: six shaded cells, one under each place of the code (decoration only)
+               code-input: the real field, see-through, lying exactly on top -->
+          <div class="code-field">
+            <div class="code-slots" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+            <!-- autocomplete="username": the browser can offer a team member's saved code (it saves a code
+                 only together with a password, so participants' codes are never saved) -->
+            <input class="code-input" id="code" name="code" type="text" maxlength="6"
+                   autocomplete="username" autocapitalize="characters" spellcheck="false">
+          </div>
+
+          <p class="login-error" role="alert" hidden></p>
+          <button class="quiet-button" type="submit" data-t="login.continue">Continue</button>
+        </form>
+      </section>
+
+      <!-- Only for team members: after their code, the password.
+           At the first login the password is chosen here, so it is typed twice. -->
+      <section class="login-step step-password" hidden>
+        <h1 class="login-title" data-t="login.team">Team</h1>
+        <p class="login-text password-help" data-t="login.enter_password">Enter your password.</p>
+
+        <form class="login-form password-form" novalidate>
+          <!-- The code again, invisible: so the browser's password manager saves the code and the password
+               as one pair and fills both in next time (the two steps are separate forms). -->
+          <input class="username-for-browser" type="text" name="username" autocomplete="username"
+                 tabindex="-1" aria-hidden="true" readonly>
+          <label class="login-label" for="password" data-t="login.password">Password</label>
+          <input class="input password-input" id="password" name="password" type="password" autocomplete="current-password">
+
+          <div class="login-step repeat-password" hidden>
+            <label class="login-label" for="password2" data-t="login.password_again">The same password again</label>
+            <input class="input password-input" id="password2" name="password2" type="password" autocomplete="new-password">
+          </div>
+
+          <p class="login-error password-error" role="alert" hidden></p>
+          <button class="quiet-button" type="submit" data-t="login.log_in">Log in</button>
+        </form>
+        <!-- «Forgot your password?» (13 Dec 2026): a link by e-mail, if the person wrote their address in Settings -->
+        <p class="login-text forgot-line"><a class="forgot-link" href="reset.html" data-t="login.forgot">Forgot your password?</a></p>
+      </section>
+
+      <!-- Step 2: waiting. A code alone opens nothing:
+           the session starts only when the team member who follows it lets the person in. -->
+      <section class="login-step step-waiting" aria-live="polite" hidden>
+        <h1 class="login-title" data-t="login.thank_you">Thank you</h1>
+        <p class="login-text" data-t="login.wait">Please wait a moment. A team member will let you in.</p>
+      </section>
+
+    </main>
+
+  <footer class="site-bottom">
+    <div class="wrap site-bottom-line">
+      <p data-t="site.footer_note">CBT Persona Robot is a research project, not a health service. If you are in danger, call 112.</p>
+      <p data-t-html="site.back_home"><a href="index.html">Back to the front page</a></p>
+    </div>
+  </footer>
+
+</body>
+</html>

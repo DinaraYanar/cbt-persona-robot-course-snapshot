@@ -1,0 +1,16 @@
+# The pilot on the server (cbt_pilot.launch.py). The site runs with CBT_FACE=robot:
+# the face of every reply is set by avatar_node through bridge_node (POST /api/robot/face).
+# If ROS does not answer within 2 s, the site sets the same face itself.
+bridge_node:
+  ros__parameters:
+    server_url: "http://127.0.0.1:8000"
+    poll_interval_sec: 0.25
+    face_mode: "robot"
+    reply_format: "json"
+    target_session: ""
+    single_session_lock: false  # several pilot sessions can run at once: each event carries its session
+
+avatar_node:
+  ros__parameters:
+    default_emotion: "neutral"
+    set_faces: true

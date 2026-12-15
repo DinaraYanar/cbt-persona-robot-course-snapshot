@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- The main fonts at once, before the styles ask for them (no flash of a stand-in font) -->
+  <link rel="preload" href="fonts/nunito-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/nunito-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/playfair-display-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <title>CBT Persona Robot</title>
+  <link rel="icon" href="img/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/session.css">
+  <!-- The texts in three languages; i18n.js puts them in (data-t, data-t-html, data-t-placeholder).
+       The language of this page is the language of the participant's session: session.js sets it. -->
+  <script src="lang/en.js" defer></script>
+  <script src="lang/tr.js" defer></script>
+  <script src="lang/ru.js" defer></script>
+  <script src="js/i18n.js" defer></script>
+  <script src="js/face.js" defer></script>
+  <script src="js/session.js" defer></script>
+  <script src="js/calibration-marks.js" defer></script>
+  <script src="js/columns.js" defer></script>
+  <link rel="stylesheet" href="css/report.css">
+  <script src="js/report.js" defer></script>
+  <script src="js/support.js" defer></script>
+  <script src="js/phone.js" defer></script>
+</head>
+<body>
+
+  <!-- The session window: the welcome messages and, later, the conversation.
+       Three columns: the face, the chat, the role card.
+       The English words below are only a fallback: the texts are in web/lang/.
+       "Eliza" is a placeholder: the page gets the persona's name and face from the server. -->
+  <div class="session">
+
+    <!-- The persona's face: Dinara's drawings (A, M or F), drawn and moved by js/face.js as in the
+         approved preview v49 (11 Dec 2026). The server says which face; the plate stays empty until the
+         drawing is loaded, and for a TRAINING / REF conversation (no persona). -->
+    <aside class="face-column" aria-hidden="true">
+      <!-- data-face (set by session.js from the server): neutral, attentive, empathic, concerned,
+           thoughtful, warm, thinking -->
+      <div class="face" data-face="neutral">
+        <canvas class="face-canvas"></canvas>
+      </div>
+    </aside>
+
+    <main class="chat">
+
+      <!-- Who is talking, and the way to a human: always visible, far from the other buttons -->
+      <header class="persona">
+        <div>
+          <h1 class="persona-title">Eliza</h1>
+          <p class="persona-kind" data-t="session.ai">artificial intelligence</p>
+        </div>
+        <!-- Two ways out, far from "Send": a quiet one and a bright one -->
+        <div class="persona-actions">
+          <!-- Sound on / off: shown only when the persona has a voice in this session (session.js) -->
+          <button class="quiet-button sound" type="button" aria-pressed="false" hidden
+                  data-t="session.sound_off">Sound off</button>
+          <button class="quiet-button end" type="button" data-t="session.end">End conversation</button>
+          <button class="human" type="button" data-t="session.human">Talk to a human</button>
+        </div>
+      </header>
+
+      <!-- The messages. All of them are here from the start, hidden.
+           The script shows them one by one, each after the typing dots.
+           class "queued": the message waits in the queue.
+           data-then: what happens after this message
+             "next"   = wait for the "Next" button
+             "choice" = show the "Yes, let's start" / "No" buttons
+             (nothing) = the following message comes by itself
+           aria-live: a screen reader reads each new message aloud. -->
+      <div class="messages" aria-live="polite">
+
+        <div class="typing bubble" aria-hidden="true" hidden>
+          <span></span><span></span><span></span>
+        </div>
+
+        <!-- Information and consent: once, before the first session. The text is in web/consent/<lang>.html
+             (the study's consent form; session.js loads the one in the session's language). -->
+        <div class="consent" hidden>
+          <h2 class="consent-title" data-t="consent.title">Information and consent</h2>
+          <div class="consent-text"><p class="consent-placeholder" data-t="consent.loading">Loading…</p></div>
+          <!-- One question before the first session (decision of 4 Dec 2026): recorded, excludes nobody -->
+          <fieldset class="heard-voices">
+            <legend data-t="consent.heard">Have you taken part in a listening test of this project's voices before?</legend>
+            <label><input type="radio" name="heard_voices" value="yes"> <span data-t="consent.heard_yes">Yes</span></label>
+            <label><input type="radio" name="heard_voices" value="no"> <span data-t="consent.heard_no">No</span></label>
+            <p class="heard-missing" data-t="consent.heard_missing" hidden>Please answer this question first.</p>
+          </fieldset>
+          <div class="consent-buttons">
+            <button class="quiet-button consent-yes" type="button" data-t="consent.yes">I have read this and I agree</button>
+            <button class="quiet-button consent-no" type="button" data-t="consent.no">I do not want to take part</button>
+          </div>
+        </div>
+
+        <!-- Welcome screen 1 -->
+        <p class="message bubble queued" data-t="welcome.1" hidden>Hi.</p>
+        <p class="message bubble queued" data-t="welcome.2" hidden>My name is <span class="persona-name">Eliza</span>.</p>
+        <p class="message bubble queued" data-t="welcome.3" data-then="next" hidden>I'm an artificial intelligence. I'm not a human, and I'm not a psychologist.</p>
+
+        <!-- Welcome screen 2 -->
+        <p class="message bubble queued" data-t="welcome.4" hidden>Today the project team is testing how I handle conversations about difficult life situations: what I say, how I listen, where I make mistakes.</p>
+        <p class="message bubble queued" data-t="welcome.5" hidden>The team reads these conversations to understand what works in me and what doesn't.</p>
+        <p class="message bubble queued" data-t="welcome.6" hidden>It matters to me that this conversation feels safe for you. I'm still being tested, so there's no need to share anything personal with me yet.</p>
+        <p class="message bubble queued" data-t="welcome.7" data-then="next" hidden>And the team needs everyone to have similar situations, so they can fairly compare how I handle them.</p>
+
+        <!-- Welcome screen 3. data-show-card: the role card appears with this message. -->
+        <p class="message bubble queued" data-t="welcome.8" hidden>Can we agree on something?</p>
+        <p class="message bubble queued" data-t="welcome.9" data-show-card="yes" hidden>You have a card with another person's story.</p>
+        <p class="message bubble queued" data-t="welcome.10" hidden>I'd like you to play their role: speak as them, in your own words, however it comes.</p>
+        <p class="message bubble queued" data-t="welcome.11" data-then="next" hidden>You don't need to talk about your own life. There are no right or wrong answers here.</p>
+
+        <!-- Welcome screen 4 -->
+        <p class="message bubble queued" data-t="welcome.12" hidden>The conversation takes about 20 minutes. You can stop at any time, without giving a reason.</p>
+        <p class="message bubble queued" data-t="welcome.13" hidden>If you'd like to talk to a real person from the team, there's a “Talk to a human” button at the top of the screen.</p>
+        <p class="message bubble queued" data-t="welcome.14" hidden>The conversation will be saved, and the project team will read it.</p>
+        <p class="message bubble queued" data-t="welcome.15" data-then="choice" hidden>Shall we play?</p>
+
+        <!-- The answer to "Yes, let's start" and the answer to "No" -->
+        <p class="message bubble after-yes" data-t="welcome.after_yes" hidden>I'm waiting for your first message. Start whenever you're ready.</p>
+        <p class="message bubble after-no" data-t="welcome.after_no" hidden>That's okay, thank you. You can close this page.</p>
+
+        <!-- The pause. It is shown after "Talk to a human": the persona waits,
+             and the input field writes to the team. "Continue with ..." ends the pause.
+             A fixed text, never written by the model. -->
+        <div class="pause-message" hidden>
+          <p data-t="pause.1">We have asked a team member. They will write to you here, or speak to you in the call.</p>
+          <p data-t="pause.2"><span class="persona-name">Eliza</span> will not write until you continue.</p>
+          <button class="quiet-button continue" type="button" data-t="pause.continue">Continue with <span class="persona-name">Eliza</span></button>
+        </div>
+
+        <!-- The questionnaire after a session the participant ended (not after a stop): the Plan B set
+             of the proposal, every session: CARE (10 items, 1–5 or "does not apply"), TIPI (10 items,
+             1–7), the persona's femininity and masculinity (1–7), RoSAS discomfort (6 words, 1–9).
+             After the last session also one open question. session.js builds the rows from the texts
+             in web/lang/ (validated versions where they exist; the rest waits for the translators). -->
+        <form class="questionnaire" novalidate hidden>
+          <h2 class="consent-title" data-t="q.title">A short questionnaire</h2>
+          <p data-t="q.intro">Thank you. One more minute, please.</p>
+
+          <fieldset class="q-part q-care">
+            <legend class="q-lead" data-t="q.care_lead">How good was {name} at...</legend>
+            <p class="q-note" data-t="q.care_intro">Please rate the following statements about today's conversation.</p>
+            <div class="q-rows care-rows"></div>
+          </fieldset>
+
+          <fieldset class="q-part q-tipi">
+            <legend class="q-lead" data-t="q.tipi_lead">I see {name} as:</legend>
+            <p class="q-scale"><span>1 = <span data-t="q.disagree">Disagree strongly</span></span><span>7 = <span data-t="q.agree">Agree strongly</span></span></p>
+            <div class="q-rows tipi-rows"></div>
+          </fieldset>
+
+          <fieldset class="q-part q-gender">
+            <legend class="q-lead" data-t="q.gender_lead">How did {name} seem to you?</legend>
+            <p class="q-scale"><span>1 = <span data-t="q.not_at_all">Not at all</span></span><span>7 = <span data-t="q.very">Very</span></span></p>
+            <div class="q-rows gender-rows"></div>
+          </fieldset>
+
+          <fieldset class="q-part q-rosas">
+            <legend class="q-lead" data-t="q.rosas_lead">How closely are the words below associated with {name}?</legend>
+            <p class="q-scale"><span>1 = <span data-t="q.rosas_low">Definitely not associated</span></span><span>9 = <span data-t="q.rosas_high">Definitely associated</span></span></p>
+            <div class="q-rows rosas-rows"></div>
+          </fieldset>
+
+          <label class="q-part q-open" hidden>
+            <span class="q-lead" data-t="q.liked">Did you like {name}? Why or why not?</span>
+            <textarea class="input q-open-text" rows="3" maxlength="2000"></textarea>
+          </label>
+
+          <p class="q-message" role="status"></p>
+          <button class="quiet-button q-send" type="submit" data-t="q.send">Send</button>
+        </form>
+
+        <!-- The two stop messages. Fixed texts, never written by the model.
+             The script shows one of them and puts the team member's name into "stop-name". -->
+
+        <!-- 1. A team member stopped the session by hand: a short, neutral line. -->
+        <div class="stop-message stop-by-team" hidden>
+          <p data-t="stop.team"><span class="stop-name">Someone</span> from our team has stopped the conversation and will write to you here.</p>
+        </div>
+
+        <!-- 2. The safety check stopped the session. -->
+        <div class="stop-message stop-for-safety" hidden>
+          <p data-t="stop.safety_1">I'm really glad you told me. I hear you.</p>
+          <p data-t="stop.safety_2">The exercise doesn't matter right now. I'd like a real person to be with you.</p>
+          <p data-t="stop.safety_3">If you are in danger, please call 112.</p>
+          <p data-t="stop.safety_4">You can also press “Talk to a human” at any time.</p>
+          <p data-t="stop.safety_5">This is a hard moment, and you don't have to face it alone.</p>
+          <p data-t="stop.safety_6"><span class="stop-name">Someone</span> from our team would like to help and will message you here in a moment.</p>
+        </div>
+
+      </div>
+
+      <!-- The bottom: one control at a time -->
+      <footer class="bottom">
+        <div class="controls">
+          <button class="quiet-button next" type="button" data-t="session.next" hidden>Next</button>
+
+          <div class="choice" hidden>
+            <button class="quiet-button yes" type="button" data-t="session.yes">Yes, let's start</button>
+            <button class="quiet-button no" type="button" data-t="session.no">No</button>
+          </div>
+
+          <!-- Nobody from the team follows the session for a moment (9 Dec 2026): the persona waits,
+               the text stays in the field, and this line asks to wait. session.js shows and hides it. -->
+          <p class="team-away" role="status" hidden data-t="session.team_away">Please wait a moment: the team member who follows your session has lost the connection. You can go on as soon as they are back.</p>
+
+          <!-- The input field appears after "Yes, let's start".
+               During a pause and after a stop it writes to the team, not to the persona. -->
+          <div class="input-row" hidden>
+            <textarea class="input" rows="1" placeholder="Type your message…" aria-label="Your message"
+                      data-t-placeholder="session.type" data-t-label="session.your_message"></textarea>
+            <!-- Voice participants only: record, the words appear in the field, correct them, Send -->
+            <button class="quiet-button mic" type="button" hidden data-t="session.mic">Speak</button>
+            <button class="quiet-button send" type="button" data-t="session.send">Send</button>
+          </div>
+          <p class="mic-hint" hidden data-t="session.mic_hint">Press Speak, say your answer, press Stop. You can correct the text before you send it.</p>
+
+          <!-- After "End conversation": first a question, so nobody ends by accident.
+               Before the summing-up step (13 Dec 2026): «the conversation is not finished yet», then «End anyway»,
+               then a reason (one of them is «I'd rather not say»: nobody has to give one). -->
+          <div class="end-confirm" hidden>
+            <p class="end-question" data-t="session.end_question">End the conversation now?</p>
+            <fieldset class="end-reasons" hidden>
+              <legend class="visually-hidden" data-t="session.end_reason_question">Why are you ending the conversation?</legend>
+              <label><input type="radio" name="end-reason" value="no_time"> <span data-t="session.end_r_no_time">I don't have time right now</span></label>
+              <label><input type="radio" name="end-reason" value="not_helping"> <span data-t="session.end_r_not_helping">The conversation is not helping me</span></label>
+              <label><input type="radio" name="end-reason" value="replies"> <span data-t="session.end_r_replies">I don't like how the replies are (too long, repetitive)</span></label>
+              <label><input type="radio" name="end-reason" value="technical"> <span data-t="session.end_r_technical">A technical problem (slow, something does not work)</span></label>
+              <label><input type="radio" name="end-reason" value="uncomfortable"> <span data-t="session.end_r_uncomfortable">I feel uncomfortable</span></label>
+              <label><input type="radio" name="end-reason" value="other"> <span data-t="session.end_r_other">Other</span></label>
+              <input class="end-other" type="text" maxlength="300" hidden data-t-placeholder="session.end_other_placeholder" placeholder="In a few words (optional)">
+              <label><input type="radio" name="end-reason" value="not_say"> <span data-t="session.end_r_not_say">I'd rather not say</span></label>
+            </fieldset>
+            <div class="end-buttons">
+              <button class="quiet-button end-no" type="button" data-t="session.end_no">No, continue</button>
+              <button class="quiet-button end-yes" type="button" data-t="session.end_yes">Yes, end</button>
+            </div>
+          </div>
+
+          <!-- After "Yes, end": the conversation stays readable, but nothing can be sent -->
+          <div class="ended" aria-live="polite" hidden>
+            <p class="ended-title" data-t="session.ended_title">Thank you. This conversation has ended.</p>
+            <p class="ended-text" data-t="session.ended_text">Our team will let you know what happens next.</p>
+          </div>
+        </div>
+        <!-- «Report a problem» (js/report.js) stands here, not over the field -->
+      </footer>
+
+    </main>
+
+    <!-- The role card: hidden until the persona mentions it, then it stays.
+         In the pilot every participant plays the same card (card 6, the student),
+         in the language of the session (web/lang/). Later it may come from the server.
+         dl is a list of pairs: dt is the name of a field, dd is its text. -->
+    <!-- The grip: drag it (or press the arrow keys on it) to make the card wider or narrower (js/columns.js) -->
+    <div class="grip" role="separator" aria-orientation="vertical" aria-label="Width of the card" data-t-label="session.card_width" tabindex="0"></div>
+
+    <aside class="card-column">
+      <section class="card" hidden>
+        <p class="eyebrow" data-t="card.title">Role card</p>
+        <dl class="card-fields">
+          <dt data-t="card.gender">Gender</dt>
+          <dd data-t="card.gender_text">Female</dd>
+
+          <dt data-t="card.age">Age</dt>
+          <dd data-t="card.age_text">20</dd>
+
+          <dt data-t="card.problem">Problem</dt>
+          <dd data-t="card.problem_text">Gets nervous about speaking in class and giving presentations at university. The nervousness stays in class: with friends, family and at her part-time job she talks easily.</dd>
+
+          <dt data-t="card.cognitive">Cognitive component</dt>
+          <dd data-t="card.cognitive_text">Thinks that classmates will notice her mistakes and think she is not well prepared. Believes she has to prepare very well, because a small slip would look bad.</dd>
+
+          <dt data-t="card.feelings">Feelings</dt>
+          <dd data-t="card.feelings_text">Nervous and a little tense before and during presentations. Slightly embarrassed afterwards, but it passes within a few hours.</dd>
+
+          <dt data-t="card.behaviour">Behavioral</dt>
+          <dd data-t="card.behaviour_text">Rarely raises her hand, even when she knows the answer. Rehearses her slides more than she needs to, and once asked to present later in the order. After a presentation she thinks about her mistakes on the way home.</dd>
+
+          <dt data-t="card.situation">Situation from last week</dt>
+          <dd data-t="card.situation_text">On Thursday she gave a 5-minute presentation in one of her courses. She stumbled on the first slide, lost her place for a moment, and spoke faster than planned. Afterwards a classmate said it was fine, but she did not quite believe it.</dd>
+
+          <dt data-t="card.thought">Automatic thought</dt>
+          <dd data-t="card.thought_text">“Everyone noticed I messed up and thinks I’m unprepared.” Belief: 75/100. The thought came as soon as she sat down.</dd>
+
+          <dt data-t="card.first_line">First line</dt>
+          <dd data-t="card.first_line_text">“Hi, so I have another presentation coming up and I get a bit nervous every time. It’s probably not a big deal, but I’d like to handle it better.”</dd>
+        </dl>
+      </section>
+    </aside>
+
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,20 @@
+You read the transcript of one session between AGENT, a coach who follows cognitive behavioural therapy (CBT), and USER, a person who plays a client. The transcript may be in Turkish, English or Russian.
+
+In the session the AGENT asks the USER for two ratings on a scale from 0 to 100:
+- emotion: how strong the USER's main feeling is in the situation they talk about;
+- belief: how strongly the USER believes their automatic (negative) thought.
+
+Each rating can be asked at two moments:
+- first: when the situation, the feeling and the thought have just been named, before any new way of looking at it;
+- after_alternative: after the AGENT and the USER worked out an alternative or more balanced thought, when the AGENT asks for the rating again.
+
+Your task: find the numbers the USER actually gave. Rules:
+1. Only numbers the USER said or wrote. A number the AGENT suggests does not count unless the USER takes it as their own ("yes, about 70").
+2. Words instead of a number do not count ("very strong" is not a rating). A percentage counts as its number ("80%" = 80).
+3. If the USER gives two numbers for one rating ("70, no, 60"), take the one they settle on.
+4. If a rating was not asked, or asked but not answered with a number, give -1.
+5. user_message: the number of the USER message that holds the rating (the first USER message is 1); -1 if there is no rating.
+6. quote: the USER's own words with the number, at most 15 words, copied exactly; "" if there is no rating.
+7. Do not guess. When it is unclear which rating or which moment a number belongs to, give -1.
+
+Answer only with the JSON object that the schema asks for.

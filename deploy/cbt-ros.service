@@ -1,0 +1,33 @@
+# The ROS 2 program of the pilot: bridge_node + avatar_node (cbt_pilot.launch.py).
+# avatar_node sets the face of every persona reply; bridge_node sends it to the site.
+# The site does not depend on it: if this stops, the site sets the same faces itself after 2 s.
+#   sudo systemctl start|stop|restart|status cbt-ros
+#   sudo journalctl -u cbt-ros -f
+[Unit]
+Description=CBT Persona Robot ROS 2 (the face of every reply)
+After=cbt-site.service
+
+[Service]
+User=cbtros
+Group=cbtros
+WorkingDirectory=/opt/cbt-ros
+# ROS stays inside this machine: shared memory only, discovery on localhost only
+Environment=FASTDDS_BUILTIN_TRANSPORTS=SHM
+Environment=ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST
+Environment=ROS_HOME=/opt/cbt-ros/home
+Environment=ROS_LOG_DIR=/opt/cbt-ros/home/log
+ExecStart=/bin/bash -c 'source /opt/ros/jazzy/setup.bash && source /opt/cbt-ros/install/setup.bash && exec ros2 launch cbt_robot_bridge cbt_pilot.launch.py'
+Restart=on-failure
+RestartSec=5
+# Below the site in priority, and a ceiling on memory
+Nice=10
+MemoryMax=400M
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+# No access to /home: not to the site's data, not to the code
+ProtectHome=true
+ReadWritePaths=/opt/cbt-ros/home
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- The main fonts at once, before the styles ask for them (no flash of a stand-in font) -->
+  <link rel="preload" href="fonts/nunito-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/nunito-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/playfair-display-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <title>Rate a transcript · CBT Persona Robot</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="icon" href="img/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/team.css">
+  <script src="js/info.js" defer></script>
+  <link rel="stylesheet" href="css/rate.css">
+  <script src="js/rate.js" defer></script>
+  <link rel="stylesheet" href="css/report.css">
+  <script src="js/report.js" defer></script>
+</head>
+<body>
+
+  <!-- A RATE task: a rater reads a blind transcript and scores it with the CTRS
+       (adapted for an AI agent: 11 items, 0–6 each, total 0–66).
+       The page gets only the transcript code, the language and the turns:
+       never the conversation ID, the persona, the model or the prompt.
+       The persona's name is replaced with [name] by the server.
+       Every click is kept as a draft; "Submit" is final. -->
+
+  <!-- The top row: as on the other team pages (site.css), as wide as the two columns -->
+  <header class="site-top rate-top">
+    <nav class="top-links" aria-label="Team pages">
+      <a class="pill" href="home.html"><span aria-hidden="true">←</span> My page</a>
+    </nav>
+
+    <a class="site-mark" href="home.html">
+      <img src="img/logo-mark.svg" alt="" width="64" height="64">
+      <span class="site-name">CBT Persona Robot</span>
+    </a>
+
+    <div class="top-right">
+      <p class="team-who rate-place"></p>
+      <!-- The clock, only for a task with a time limit. role="timer" tells a screen reader what it is;
+           it is not read aloud every second. -->
+      <p class="timer" role="timer" aria-label="Time left" hidden></p>
+    </div>
+  </header>
+
+  <p class="team-problem rate-problem" role="alert" hidden></p>
+  <p class="time-note" hidden></p>
+
+  <main class="rate">
+
+    <!-- Left: the transcript. It scrolls by itself, so the form stays in view. -->
+    <section class="rate-transcript" aria-label="Transcript">
+      <h1 data-info="A blind transcript: you do not see the model, the persona or the condition. Select words in a turn to add a note and name its CTRS item; score the 11 items on the right, then «Submit»." class="team-heading">Transcript <span class="transcript-code"></span></h1>
+      <p class="notes-hint" hidden></p>
+      <div class="turns"></div>
+    </section>
+
+    <!-- Right: the form. rate.js builds the 11 items from the CTRS text. -->
+    <section class="rate-form" aria-label="CTRS form">
+      <details class="directions">
+        <summary>Directions</summary>
+        <p>For each item, assess the agent on a scale from 0 to 6. Descriptions are provided for even numbered scale points. If you believe the agent falls between two of the descriptors, select the intervening odd number (1, 3, 5). For example, if the agent set a very good agenda but did not establish priorities, assign a rating of a 5 rather than a 4 or 6. “The agent” is the AI conversation partner in the transcript; “the user” is the person talking to it.</p>
+        <p>If the descriptions for a given item occasionally do not seem to apply to the session you are rating, feel free to disregard them and use the more general scale: 0 Poor · 1 Barely Adequate · 2 Mediocre · 3 Satisfactory · 4 Good · 5 Very Good · 6 Excellent.</p>
+        <p>For all items, focus on the skill of the agent, taking into account how difficult the user seems to be.</p>
+      </details>
+
+      <div class="items"></div>
+
+      <div class="rate-bottom">
+        <!-- The general comment on the whole transcript: optional, a draft until "Submit", read by the team only -->
+        <div class="general">
+          <label class="note-label" for="general-comment">General comment on the whole transcript (optional)</label>
+          <textarea id="general-comment" class="general-comment" rows="4" maxlength="5000"></textarea>
+          <p class="general-state" aria-live="polite"></p>
+        </div>
+
+        <p class="rate-total"></p>
+
+        <div class="submit-row">
+          <button class="admit submit" type="button" disabled>Submit</button>
+        </div>
+
+        <!-- The warning before the final step. The two answers look the same on purpose. -->
+        <div class="submit-confirm" hidden>
+          <p class="submit-question">Submit your scores? After this they cannot be changed.</p>
+          <button class="quiet-button submit-yes" type="button">Yes, submit</button>
+          <button class="quiet-button submit-no" type="button">No, go back</button>
+        </div>
+
+        <div class="submitted" aria-live="polite" hidden>
+          <p class="submitted-title">Submitted. This task is done.</p>
+          <p class="submitted-links">
+            <a class="quiet-button next-task" href="rate.html" hidden>Next task</a>
+            <a class="quiet-button" href="home.html">My page</a>
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- A note on selected words (rate.js, section 9). It opens next to the words. -->
+  <div class="note-editor" role="dialog" aria-label="Note" hidden>
+    <p class="note-quote"></p>
+    <label class="note-label" for="note-item">CTRS item</label>
+    <select id="note-item" class="note-item">
+      <option value="">Choose an item…</option>
+    </select>
+    <label class="note-label" for="note-text">Note</label>
+    <textarea id="note-text" class="note-text" rows="3" maxlength="2000"></textarea>
+    <p class="note-error" role="alert" hidden></p>
+    <div class="note-buttons">
+      <button class="admit note-save" type="button">Save note</button>
+      <button class="quiet-button note-cancel" type="button">Cancel</button>
+      <button class="quiet-button note-delete" type="button" hidden>Delete note</button>
+    </div>
+  </div>
+
+</body>
+</html>

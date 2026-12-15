@@ -1,0 +1,35 @@
+# Caddy in front of the site: HTTPS with a free Let's Encrypt certificate, renewed by itself.
+# setup.sh puts the domain in place of {DOMAIN} and copies this file to /etc/caddy/Caddyfile.
+
+www.{DOMAIN} {
+	redir https://{DOMAIN}{uri} permanent
+}
+
+{DOMAIN} {
+	encode gzip
+
+	# The robot's door (/api/robot/*) is only for the ROS program on this same server,
+	# which talks to the site directly on 127.0.0.1:8000. From outside it does not exist.
+	@robot path /api/robot/*
+	respond @robot 404
+
+	reverse_proxy 127.0.0.1:8000 {
+		# the alerts for the team are a stream: pass every piece on at once
+		flush_interval -1
+	}
+
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "no-referrer"
+		-Server
+	}
+
+	log {
+		output file /var/log/caddy/access.log {
+			roll_size 10MiB
+			roll_keep 5
+		}
+	}
+}

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- The main fonts at once, before the styles ask for them (no flash of a stand-in font) -->
+  <link rel="preload" href="fonts/nunito-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/nunito-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/playfair-display-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <title>Team · CBT Persona Robot</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="icon" href="img/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/team.css">
+  <link rel="stylesheet" href="css/schedule.css">
+  <link rel="stylesheet" href="css/people.css">
+  <script src="js/team-nav.js" defer></script>
+  <script src="js/info.js" defer></script>
+  <script src="js/ask.js" defer></script>
+  <script src="js/people.js" defer></script>
+  <script src="js/alerts.js" defer></script>
+  <link rel="stylesheet" href="css/report.css">
+  <script src="js/report.js" defer></script>
+</head>
+<body class="team-page">
+
+
+  <header class="site-top">
+    <nav class="top-links" aria-label="Team pages">
+      <a class="pill" href="home.html">My page</a>
+    </nav>
+
+    <a class="site-mark" href="home.html">
+      <img src="img/logo-mark.svg" alt="" width="64" height="64">
+      <span class="site-name">CBT Persona Robot</span>
+    </a>
+
+    <div class="top-right">
+      <button class="pill logout" type="button">Log out</button>
+    </div>
+  </header>
+
+  <main class="team-main">
+    <p class="sound-hint" hidden>Alert sounds start after your first click on this page.</p>
+    <p class="team-problem" role="alert" hidden></p>
+    <h1 data-info="Everyone in the team. Press a name for what you can do for that person: give a task, make them a session's supervisor, their languages, their e-mail, a new password, and for raters their progress and exam results. The e-mail addresses and the password reset are for the project lead only." class="home-hello">Team</h1>
+
+    <section class="team-section announce-section" hidden>
+      <h2 data-info="It shows in everyone's Messages until they press «Got it», and stays there for 14 days." class="team-heading">Message to all</h2>
+      <form class="announce-form">
+        <textarea class="announce-text" rows="3" maxlength="2000" placeholder="To everyone in the team…"></textarea>
+        <div class="announce-row">
+          <button class="admit" type="submit">Send to all</button>
+          <span class="announce-said row-detail" role="status"></span>
+        </div>
+      </form>
+      <ul class="rows announce-rows"></ul>
+    </section>
+
+    <section class="team-section">
+      <h2 class="team-heading">People <span class="heading-count people-count"></span></h2>
+      <div class="people-scroll">
+        <table class="people-table">
+          <thead><tr class="people-head"></tr></thead>
+          <tbody class="people-rows"></tbody>
+        </table>
+      </div>
+      <p class="rows-empty people-empty" hidden>Nobody yet.</p>
+    </section>
+  </main>
+</body>
+</html>

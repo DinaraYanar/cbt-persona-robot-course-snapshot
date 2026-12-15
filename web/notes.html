@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- The main fonts at once, before the styles ask for them (no flash of a stand-in font) -->
+  <link rel="preload" href="fonts/nunito-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/nunito-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/playfair-display-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <title>Ratings (CTRS) · Transcript notes · CBT Persona Robot</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="icon" href="img/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/team.css">
+  <link rel="stylesheet" href="css/notes.css">
+  <script src="js/team-nav.js" defer></script>
+  <script src="js/info.js" defer></script>
+  <script src="js/notes.js" defer></script>
+  <link rel="stylesheet" href="css/report.css">
+  <script src="js/report.js" defer></script>
+</head>
+<body class="team-page">
+
+  <!-- The raters' notes, for the team only (TEAM and ADMIN; a rater never sees this page).
+       Decisions of 2 Dec 2026: a note is attached to words a rater selected in one turn and names
+       one CTRS item; a general comment on the transcript is optional. Only submitted ratings are here.
+       Transcripts are shown by their code (TS-…), never by the conversation ID. -->
+
+  <header class="site-top">
+    <nav class="top-links" aria-label="Team pages">
+      <a class="pill" href="home.html">My page</a>
+      <a class="pill" href="team.html">Sessions</a>
+      <a class="pill" href="schedule.html">Schedule</a>
+      <a class="pill" href="sandbox.html">Sandbox</a>
+      <a class="pill pill-current" href="notes.html" aria-current="page">Transcript notes</a>
+    </nav>
+
+    <a class="site-mark" href="home.html">
+      <img src="img/logo-mark.svg" alt="" width="64" height="64">
+      <span class="site-name">CBT Persona Robot</span>
+    </a>
+
+    <div class="top-right">
+      <button class="pill logout" type="button">Log out</button>
+    </div>
+  </header>
+
+  <main class="team-main notes-main">
+    <p class="team-problem" role="alert" hidden></p>
+
+    <h1 data-info="Notes on transcripts, in three sub-tabs. Ratings (CTRS): the raters&#x27; scores and notes on blind transcripts; only the project lead, the coordinator and the CTRS trainers see it, never the model or the condition. Play the client: what the team marked while playing the client (calibration, exam, training, Stage 1)." class="home-hello">Transcript notes</h1>
+    <!-- Two sub-tabs (11 Dec 2026): one menu item «Transcript notes»; each sub-tab keeps its own readers
+         (team-nav.js hides the one a person may not open: data-needs) -->
+    <div class="subtabs" role="tablist" aria-label="Transcript notes">
+      <a class="pill subtab pill-current" aria-selected="true" aria-current="page" href="notes.html" role="tab" data-needs="rating_notes">Ratings (CTRS)</a>
+      <a class="pill subtab" aria-selected="false" href="calibration.html" role="tab" data-needs="supervise">Play the client</a>
+      <a class="pill subtab" aria-selected="false" href="session-notes.html" role="tab" data-needs="supervise">Sessions</a>
+    </div>
+    <p class="home-sub">Every submitted rating, newest first. Click a row to see that rater's notes by CTRS item, with their scores. Raters never see this page.</p>
+
+    <div class="notes-tools">
+      <label for="rater-filter">Rater</label>
+      <select id="rater-filter" class="rater-filter">
+        <option value="">All raters</option>
+      </select>
+      <!-- 5 Dec: one transcript at a time (then a table compares the raters), and the order -->
+      <label for="code-filter">Transcript</label>
+      <select id="code-filter" class="rater-filter code-filter">
+        <option value="">All transcripts</option>
+      </select>
+      <label for="sort-by">Sort</label>
+      <select id="sort-by" class="rater-filter sort-by">
+        <option value="newest">Newest first</option><option value="oldest">oldest first</option>
+        <option value="rater">Rater A–Z</option>
+        <option value="code">Transcript</option>
+        <option value="total_high">Total, highest first</option>
+        <option value="total_low">Total, lowest first</option>
+      </select>
+      <span class="notes-count"></span>
+    </div>
+
+    <div class="compare-place" hidden>
+      <h2 data-info="Every rater&#x27;s 11 CTRS scores for this transcript, the reference rating on top." class="team-heading">Compare: <span class="compare-code"></span></h2>
+      <div class="compare-scroll"><table class="compare-table"></table></div>
+      <p class="compare-note">Scores 0–6 per CTRS item. A cell far from the others (2 points or more from the reference, or from the raters' median when there is no reference) is marked.</p>
+    </div>
+
+    <div class="note-mails"></div>
+    <p class="rows-empty notes-empty" hidden>No rating has been submitted yet.</p>
+  </main>
+
+</body>
+</html>

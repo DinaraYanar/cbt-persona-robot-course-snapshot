@@ -1,0 +1,999 @@
+/* The supervisor's page. Plan:
+   1. top row: where you are, who you are, "Log out"
+   2. three lists, one under another: waiting, in a session, ended
+   3. one row = one participant: code, session, language, time; a button or a badge on the right
+   4. a row that needs a human is marked so it cannot be missed */
+
+body {
+  margin: 0;
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* 1. The top row */
+.team-top {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: var(--space-6);
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.team-name {
+  margin: 0 auto 0 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 22px;
+}
+
+.team-area {
+  font-style: italic;
+  color: var(--accent-text);
+}
+
+.team-who {
+  margin: 0;
+  color: var(--ink-muted);
+}
+
+.quiet-button {
+  padding: var(--space-2) var(--space-6);
+  border: 1px solid var(--ink-muted);
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--ink-muted);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.quiet-button:hover,
+.quiet-button:focus-visible {
+  color: var(--ink);
+  border-color: var(--ink);
+}
+
+/* "Alert sounds start after your first click on this page." A thin line at the top of the page
+   (not in the top row, where it would push the buttons); it goes away after the first click. */
+.sound-hint {
+  margin: var(--space-4) 0 0;
+  font-size: 14px;
+  color: var(--berry);
+}
+
+/* The first-time window about alerts (alerts.js) */
+.alerts-dialog {
+  max-width: 34em;
+  padding: var(--space-6) var(--space-10);
+  border: 1px solid var(--line);
+  border-top: 8px solid var(--turquoise);
+  border-radius: var(--radius-lg);
+  background: var(--surface-raised);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.alerts-dialog::backdrop {
+  background: rgba(43, 43, 46, 0.45);
+}
+
+.alerts-dialog h2 {
+  margin: 0 0 var(--space-4);
+  font-family: var(--font-display);
+  font-size: 24px;
+}
+
+/* the note on a flag (js/flag-review.js, 13 Dec 2026) */
+.flag-note { width: 100%; box-sizing: border-box; margin-top: 8px; padding: 8px 12px;
+  border: 1px solid var(--line); border-radius: var(--radius-md); font: inherit; font-size: 16px; resize: vertical; }
+.flag-dialog .admit:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.dialog-note {
+  font-size: 15px;
+  color: var(--ink-muted);
+}
+
+.form-buttons {
+  margin-top: var(--space-4);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+
+/* A form field: the label above its input */
+.field {
+  display: block;
+  margin-bottom: var(--space-4);
+  font-size: 15px;
+  color: var(--ink-muted);
+}
+
+.field input {
+  display: block;
+  width: 100%;
+  max-width: 24em;
+  box-sizing: border-box;
+  margin-top: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--ink-muted);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 17px;
+}
+
+.field input:focus-visible {
+  outline: 3px solid var(--teal);
+  outline-offset: 3px;
+}
+
+.change-password {
+  margin-top: var(--space-4);
+  padding: var(--space-6);
+  background: var(--surface-raised);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+}
+
+.password-message {
+  margin: 0;
+  min-height: 1.5em;
+}
+
+.password-message.problem {
+  color: var(--berry);
+}
+
+.password-message.done {
+  color: var(--teal);
+  font-weight: 500;
+}
+
+/* A link that looks like a quiet button (for example "My page") */
+a.quiet-button {
+  display: inline-block;
+  text-decoration: none;
+}
+
+button:focus-visible {
+  outline: 3px solid var(--teal);
+  outline-offset: 3px;
+}
+
+/* 2. The lists */
+.team-main {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 0 var(--space-6) var(--space-20);
+  box-sizing: border-box;
+}
+
+.team-section {
+  margin-top: var(--space-10);
+}
+
+.team-heading {
+  margin: 0 0 var(--space-4);
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+}
+
+.rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.rows-empty {
+  margin: 0;
+  color: var(--ink-muted);
+}
+
+.team-problem {
+  margin: var(--space-6) 0 0;
+  color: var(--berry);
+}
+
+/* 3. One row */
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-6);
+  background: var(--surface-raised);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+}
+
+.row-code {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 18px;
+  letter-spacing: 0.08em;
+}
+
+.row-detail {
+  color: var(--ink-muted);
+}
+
+/* Everything after the details goes to the right end of the row */
+.row-right {
+  margin-left: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* "Let in": the one bright button of this page */
+.admit {
+  padding: var(--space-2) var(--space-6);
+  border: 1px solid var(--teal);
+  border-radius: var(--radius-md);
+  background: var(--teal);
+  color: var(--sand);
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+/* 4. A row that needs a human: a berry edge and a badge with words (not colour alone) */
+.row.needs-human {
+  border-color: var(--berry);
+  border-left-width: 6px;
+}
+
+/* 5. One opened session */
+.session-view {
+  padding: var(--space-6);
+  background: var(--surface-raised);
+  border: 1px solid var(--line);
+  border-top: 8px solid var(--turquoise);
+  border-radius: var(--radius-lg);
+}
+
+/* The conversation: a box that scrolls, so the buttons under it stay in view */
+.view-turns {
+  max-height: 46vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.turn {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* Who said it: a small label above the text */
+.turn-who {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.turn-team .turn-who {
+  color: var(--teal);
+}
+
+.view-actions {
+  margin-top: var(--space-6);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.close-view {
+  margin-left: auto;
+}
+
+.view-state {
+  color: var(--ink-muted);
+}
+
+/* "Stop session": berry, because it cannot be undone */
+.stop {
+  padding: var(--space-2) var(--space-6);
+  border: 1px solid var(--berry);
+  border-radius: var(--radius-md);
+  background: var(--berry);
+  color: var(--on-berry);
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.view-write {
+  margin-top: var(--space-4);
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-4);
+}
+
+.view-input {
+  flex: 1;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--ink-muted);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 17px;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+/* "Withdraw a participant by their code" under the Withdrawn list (admins only) */
+.withdraw-form:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+  margin-top: var(--space-4);
+}
+
+.withdraw-confirm:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* The box where an admin types a participant's code before deleting their data */
+.delete-code {
+  width: 8em;
+  box-sizing: border-box;
+  padding: var(--space-2);
+  border: 1px solid var(--ink-muted);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.delete-code:focus-visible,
+.view-input:focus-visible {
+  outline: 3px solid var(--teal);
+  outline-offset: 3px;
+}
+
+.badge {
+  padding: 2px var(--space-2);
+  border-radius: var(--radius-sm);
+  background: var(--berry);
+  color: var(--on-berry);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* --- 6. In the mood of the public pages (27 Nov), for every team page: the top row of site.css,
+   soft rows like the front page's cards, section labels between thin lines, round buttons. --- */
+
+.team-main {
+  max-width: 1200px;
+}
+
+/* The top row (site.css): who is logged in, quietly, next to "Log out" */
+.site-top .team-who {
+  margin: 0 var(--space-2) 0 0;
+  font-size: 14px;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.pill-current {
+  border-color: var(--ink-muted);
+  background: var(--surface-soft);
+}
+
+/* A section's label between two thin lines, as on the front page */
+.team-heading {
+  margin: 0 0 var(--space-6);
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  color: var(--ink-muted);
+}
+
+.heading-count {
+  font-weight: 400;
+}
+
+.team-main .team-section {
+  margin-top: var(--space-20);
+}
+
+.team-main .team-section:first-of-type {
+  margin-top: var(--space-10);
+}
+
+/* Soft rows */
+.team-main .row {
+  padding: 18px var(--space-6);
+  border: none;
+  border-radius: var(--radius-lg);
+  background: var(--surface-soft);
+}
+
+/* A row that needs a human: white, with a berry edge (and its badge with words) */
+.team-main .row.needs-human {
+  background: var(--surface-raised);
+  box-shadow: inset 6px 0 0 var(--berry);
+}
+
+/* Round buttons */
+.quiet-button,
+.admit,
+.stop {
+  border-radius: 999px;
+  padding: 7px 20px;
+  font-size: 15px;
+}
+
+.quiet-button {
+  border-color: var(--line);
+  background: var(--surface-raised);
+  color: var(--ink);
+}
+
+.quiet-button:hover,
+.quiet-button:focus-visible {
+  border-color: var(--ink-muted);
+}
+
+.badge {
+  padding: 2px 10px;
+  border-radius: 999px;
+}
+
+/* One opened session: a white panel, without the coloured top edge */
+.session-view {
+  border-top: 1px solid var(--line);
+}
+
+.turn-who {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+}
+
+.view-input,
+.delete-code {
+  border-color: var(--line);
+  border-radius: var(--radius-md);
+}
+
+/* Undoing a safety stop (decision of 2 Dec 2026): a reason, then «Let it go on» */
+.resume-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+  padding: var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface-soft);
+}
+
+.resume-form[hidden],
+.past-stops[hidden] {
+  display: none;
+}
+
+.resume-label {
+  font-weight: 500;
+}
+
+.resume-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.resume-error {
+  color: var(--berry);
+}
+
+.past-stops {
+  margin: var(--space-4) 0 0;
+  padding-left: var(--space-6);
+  color: var(--ink-muted);
+  font-size: 14px;
+}
+
+.resume-reason {
+  width: 100%;
+  box-sizing: border-box;
+  padding: var(--space-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface-raised);
+  color: var(--ink);
+  font: inherit;
+  resize: vertical;
+}
+
+/* «Report a problem»: the person's own words on the problems list */
+.problem-said {
+  flex-basis: 100%;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* A tracker hint in the session view: hidden from the participant, shown to the team in grey */
+.turn-tracker {
+  padding-left: var(--space-4);
+  border-left: 3px dashed var(--steel);
+  color: var(--ink-muted);
+  font-size: 14px;
+  font-style: italic;
+}
+
+/* The Debug link (ADMIN): looks like the other quiet buttons */
+.debug-link {
+  text-decoration: none;
+  display: inline-block;
+}
+
+/* --- 7. The team pages' menu on the left (decision of 3 Dec 2026, like a console's sidebar) ----------------
+   Only on the team pages (<body class="team-page">); the public pages keep the top row. The HTML stays
+   the same (site.css's header): on a wide screen it becomes a column fixed on the left; on a narrow one
+   the links are one row under the mark. */
+
+@media (min-width: 861px) {
+  body.team-page {
+    padding-left: 236px;
+  }
+
+  body.team-page .site-top {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 20;
+    width: 236px;
+    max-width: none;
+    margin: 0;
+    /* room at the bottom for «Report a problem» (report.css), which stays in the corner */
+    padding: var(--space-6) var(--space-4) 56px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-6);
+    overflow-y: auto;
+    background: var(--surface-raised);
+    border-right: 1px solid var(--line);
+  }
+
+  body.team-page .site-mark {
+    order: 0;
+    padding: 0 var(--space-2);
+  }
+
+  body.team-page .site-mark img {
+    width: 40px;
+    height: 40px;
+  }
+
+  body.team-page .site-name {
+    font-size: 18px;
+    white-space: normal;
+  }
+
+  body.team-page .top-links {
+    order: 1;
+    flex: 1;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    gap: 2px;
+  }
+
+  body.team-page .top-right {
+    order: 2;
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-2);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--line);
+  }
+
+  body.team-page .site-top .team-who {
+    margin: 0;
+    padding: 0 var(--space-2);
+    white-space: normal;
+  }
+
+  body.team-page .top-right .logout {
+    text-align: left;
+  }
+}
+
+/* One link of the menu: an icon and a word; the open page is marked */
+body.team-page .top-links .pill {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 12px;
+  border: 0;
+  border-radius: var(--radius-md);
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+body.team-page .top-links .pill[hidden] {
+  display: none; /* "display: flex" above would show the links a page hides (raters) */
+}
+
+body.team-page .top-links .pill::before {
+  content: "";
+  flex: none;
+  width: 18px;
+  height: 18px;
+  background: currentColor;
+  -webkit-mask: var(--icon) center / contain no-repeat;
+  mask: var(--icon) center / contain no-repeat;
+}
+
+body.team-page .top-links .pill-current {
+  background: var(--surface-soft);
+  box-shadow: inset 3px 0 0 var(--berry);
+  font-weight: 600;
+}
+
+/* A narrow screen: the links in one row under the mark (before, they were hidden there) */
+@media (max-width: 860px) {
+  body.team-page .site-top {
+    grid-template-columns: minmax(0, 1fr) auto; /* the long row of links must not widen the page */
+  }
+  body.team-page .site-mark img {
+    width: 44px;
+    height: 44px;
+  }
+  body.team-page .site-name {
+    font-size: 20px;
+    white-space: normal;
+  }
+  body.team-page .site-top .team-who {
+    display: none; /* no room next to «Log out» on a phone */
+  }
+  body.team-page .top-links {
+    display: flex;
+    grid-column: 1 / -1;
+    order: 3;
+    min-width: 0;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+  }
+}
+
+body.team-page .top-links a[href="home.html"] { --icon: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.8%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M3 11l9-7 9 7%22/%3E%3Cpath d=%22M5 10v10h14V10%22/%3E%3C/svg%3E"); }
+body.team-page .top-links a[href="team.html"] { --icon: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.8%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx=%229%22 cy=%228%22 r=%223.5%22/%3E%3Cpath d=%22M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6%22/%3E%3Ccircle cx=%2217.5%22 cy=%229%22 r=%222.5%22/%3E%3Cpath d=%22M17 14.2c2.6.3 4.5 2.3 4.5 5.8%22/%3E%3C/svg%3E"); }
+body.team-page .top-links a[href="schedule.html"] { --icon: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.8%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Crect x=%223.5%22 y=%225%22 width=%2217%22 height=%2215%22 rx=%222%22/%3E%3Cpath d=%22M3.5 10h17M8 3v4M16 3v4%22/%3E%3C/svg%3E"); }
+body.team-page .top-links a[href="sandbox.html"] { --icon: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.8%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M12 3l8 4.5v9L12 21l-8-4.5v-9z%22/%3E%3Cpath d=%22M4 7.5l8 4.5 8-4.5M12 12v9%22/%3E%3C/svg%3E"); }
+body.team-page .top-links a[href="notes.html"] { --icon: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.8%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M6 3h9l4 4v14H6z%22/%3E%3Cpath d=%22M15 3v4h4M9 12h7M9 16h7%22/%3E%3C/svg%3E"); }
+body.team-page .top-links a[href="calibration.html"] { --icon: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.8%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M4 20h16%22/%3E%3Cpath d=%22M14.5 4.5l3 3L9 16H6v-3z%22/%3E%3C/svg%3E"); }
+body.team-page .top-links a[href="export.html"] { --icon: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.8%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M12 4v11M7 10l5 5 5-5M5 20h14%22/%3E%3C/svg%3E"); }
+body.team-page .top-links a[href="progress.html"] { --icon: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.8%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M4 20V10M10 20V4M16 20v-7M22 20H2%22/%3E%3C/svg%3E"); }
+body.team-page .top-links a[href="applications.html"] { --icon: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.8%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M3 13l3-8h12l3 8v6H3z%22/%3E%3Cpath d=%22M3 13h5l1.5 2.5h5L16 13h5%22/%3E%3C/svg%3E"); }
+body.team-page .top-links a[href="people.html"] { --icon: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.8%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx=%229%22 cy=%228%22 r=%223%22/%3E%3Cpath d=%22M3 19c0-3.3 2.7-5 6-5s6 1.7 6 5%22/%3E%3Ccircle cx=%2217%22 cy=%229%22 r=%222.4%22/%3E%3Cpath d=%22M16.5 14c2.6.2 4.5 1.7 4.5 4.5%22/%3E%3C/svg%3E"); }
+body.team-page .top-links a[href="messages.html"] { --icon: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.8%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Crect x=%223.5%22 y=%225.5%22 width=%2217%22 height=%2213%22 rx=%222%22/%3E%3Cpath d=%22M4 7l8 6 8-6%22/%3E%3C/svg%3E"); }
+body.team-page .top-links a[href="problems.html"] { --icon: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.8%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M12 3.5l9.5 16.5h-19z%22/%3E%3Cpath d=%22M12 10v4.5M12 17.5v.01%22/%3E%3C/svg%3E"); }
+
+/* The number of open problems, at the end of the «Problems» link */
+body.team-page .nav-count {
+  margin-left: auto;
+  min-width: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--berry);
+  color: var(--on-berry);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 20px;
+  text-align: center;
+}
+
+body.team-page .nav-count[hidden] {
+  display: none;
+}
+
+body.team-page .top-links a[href="participants.html"] { --icon: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.8%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Crect x=%223.5%22 y=%224.5%22 width=%2217%22 height=%2215%22 rx=%222%22/%3E%3Ccircle cx=%229%22 cy=%2210.5%22 r=%222.2%22/%3E%3Cpath d=%22M5.8 16c.6-1.8 1.8-2.8 3.2-2.8s2.6 1 3.2 2.8M14.5 9.5h3.5M14.5 13h3.5%22/%3E%3C/svg%3E"); }
+
+/* Sessions: «N participants are waiting for a team decision: open Participants» */
+.holds-line {
+  margin: var(--space-6) 0 0;
+  padding: 12px var(--space-6);
+  border: 1px solid var(--berry);
+  border-radius: var(--radius-md);
+  color: var(--accent-text);
+}
+
+.holds-line[hidden] {
+  display: none;
+}
+
+/* Sessions: the folded «Ended» list */
+.ended-fold > summary {
+  cursor: pointer;
+}
+
+/* Support: a speech bubble (12 Dec 2026) */
+body.team-page .top-links a[href="support.html"] { --icon: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.8%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M4 5h16v11H9l-5 4z%22/%3E%3Cpath d=%22M8 9.5h8M8 12.5h5%22/%3E%3C/svg%3E"); }
+/* Study plan: a 3 × 3 grid, a Latin square (12 Dec 2026) */
+body.team-page .top-links a[href="study-plan.html"] { --icon: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.8%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Crect x=%223.5%22 y=%223.5%22 width=%2217%22 height=%2217%22 rx=%222%22/%3E%3Cpath d=%22M9.2 3.5v17M14.8 3.5v17M3.5 9.2h17M3.5 14.8h17%22/%3E%3C/svg%3E"); }
+body.team-page .top-links a[href="tasks.html"], body.team-page .top-links a[href="tasks-mine.html"] { --icon: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.8%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M4 6.5l1.8 1.8L9 5M4 12.5l1.8 1.8L9 11M4 18.5l1.8 1.8L9 17M12 7h8M12 13h8M12 19h8%22/%3E%3C/svg%3E"); }
+
+/* The «Calibration notes» tab (4 Dec 2026) */
+.cal-conv {
+  margin-bottom: var(--space-4);
+  padding: var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface-raised);
+}
+
+.cal-conv h3 {
+  margin: 0 0 4px;
+  font-size: 16px;
+}
+
+.cal-meta {
+  color: var(--ink-muted);
+  font-size: 13px;
+}
+
+.cal-mark-row {
+  margin: var(--space-2) 0 0;
+  padding-left: 12px;
+  border-left: 4px solid var(--steel);
+}
+
+.cal-mark-row.cal-good {
+  border-left-color: var(--teal);
+}
+
+.cal-mark-row.cal-safety {
+  border-left-color: var(--berry);
+}
+
+.cal-said {
+  margin: 4px 0 0;
+  color: var(--ink-muted);
+  font-size: 14px;
+  white-space: pre-wrap;
+}
+
+.cal-form-box {
+  margin-top: var(--space-2);
+  padding: var(--space-2) 12px;
+  background: var(--surface-soft);
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+}
+
+/* My page (5 Dec 2026): tasks under what they are for, and the assigner's note */
+.task-purpose {
+  list-style: none;
+  margin: var(--space-4) 0 4px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.task-purpose:first-child {
+  margin-top: 0;
+}
+
+.task-note {
+  font-style: normal;
+  color: var(--ink);
+}
+
+.task-note::before {
+  content: "✎ ";
+  color: var(--ink-muted);
+}
+
+
+/* --- 7. Sessions: two sub-tabs, Supervision and Ended (11 Dec 2026) ---
+   The pills of the top row, a little larger; the open one as the current tab in the top row. */
+.subtabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-6);
+}
+
+.subtab {
+  font-size: 15px;
+  padding: 7px 20px;
+}
+button.subtab { font: inherit; font-size: 15px; cursor: pointer; }
+/* Schedule's two views (13 Dec 2026): List / Calendar, smaller than the sub-tabs */
+.view-switch { display: flex; gap: var(--space-2); margin-top: var(--space-4); }
+.view-pill { font-size: 14px; padding: 4px 14px; }
+/* in-page sub-tabs (js/page-tabs.js): a panel of another tab */
+.tab-off { display: none !important; }
+
+/* «Already supervised by …», «You supervise it now» */
+.team-notice {
+  margin: var(--space-4) 0 0;
+  color: var(--ink-muted);
+}
+
+/* --- 8. The «i» next to a heading (11 Dec 2026, js/info.js): what this part of the page is for ---
+   A small round button; the explanation opens under it on hover, focus or a tap. */
+.info {
+  position: relative;
+  display: inline-block;
+  margin-left: 8px;
+  vertical-align: middle;
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+.info-button {
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: 1px solid var(--ink-muted);
+  border-radius: 50%;
+  background: var(--surface-raised);
+  color: var(--ink-muted);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 12px;
+  font-style: italic;
+  font-weight: 700;
+  line-height: 16px;
+  text-align: center;
+  cursor: help;
+}
+
+.info-button:hover,
+.info-button:focus-visible,
+.info-button[aria-expanded="true"] {
+  border-color: var(--teal);
+  color: var(--teal);
+}
+
+.info-tip {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: -8px;
+  z-index: 20;
+  width: max-content;
+  max-width: min(340px, 80vw);
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md, 10px);
+  background: var(--surface-raised);
+  box-shadow: 0 6px 20px rgba(43, 43, 46, 0.12);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.45;
+  white-space: normal;
+}
+
+.info-tip[hidden] {
+  display: none;
+}
+
+/* The Support tab (support.html, 12 Dec 2026) */
+.support-thread { margin: 0 0 var(--space-4); padding: var(--space-4); border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--surface-raised); }
+.support-thread-open { border-left: 4px solid var(--berry); }
+.support-thread-closed { opacity: 0.7; }
+.support-thread-head { margin: 0 0 var(--space-2); font-size: 1rem; }
+.support-thread-messages { list-style: none; margin: 0 0 var(--space-2); padding: 0; display: grid; gap: 6px; }
+.support-thread-message { display: grid; gap: 2px; padding: 6px 10px; border-radius: var(--radius-md); max-width: 80%; }
+.support-thread-person { background: var(--surface-soft); }
+.support-thread-team { background: #E3EFEC; justify-self: end; }
+.support-thread-who { font-size: 0.75rem; color: var(--ink-muted); }
+.support-thread-text { white-space: pre-wrap; }
+.support-thread-form { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: flex-end; }
+.support-thread-answer { flex: 1 1 100%; font: inherit; padding: 8px 10px; border: 1px solid var(--line); border-radius: var(--radius-sm); }
+
+/* A message the safety check asked a human to look at (12 Dec 2026): who raised it and why */
+.turn-alert { display: block; margin-top: 6px; padding: 4px 8px; border-radius: var(--radius-sm); background: #FBEFD9; color: #7A4B0B; font-size: 0.8rem; }
+.turn-alerted { outline: 2px solid #E7B866; outline-offset: 2px; border-radius: var(--radius-sm); }
+.badge-alert { border: 0; cursor: pointer; font: inherit; }
+.badge-alert:hover, .badge-alert:focus-visible { text-decoration: underline; }
+
+/* A participant's sessions on the Participants tab (12 Dec 2026) */
+.person-detail { list-style: none; margin: 0 0 var(--space-4) var(--space-6); padding: var(--space-4); border-left: 3px solid var(--turquoise); background: rgba(255, 255, 255, 0.6); border-radius: var(--radius-sm); display: flex; flex-direction: column; gap: var(--space-4); }
+.person-session-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2) var(--space-4); }
+.person-session-head .quiet-button { margin-left: auto; }
+.person-alerts { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-2); }
+.person-transcript { margin-top: var(--space-4); }
+.person-transcript .view-turns { max-height: 60vh; }
+.person-email, .person-name-line { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); }
+/* the lead only (13 Dec 2026): the name and address next to the code */
+.person-contact { font-weight: 600; }
+.person-email-form { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-left: auto; }
+.person-email-input { min-width: 16rem; padding: 6px 10px; border: 1px solid var(--line, #d8d2c8); border-radius: var(--radius-sm); font: inherit; }
+
+/* «Mark» under a persona's reply in a pilot session (12 Dec 2026, js/marks.js) */
+.marks { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 6px; white-space: normal; }
+.mark-item { display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 999px; background: #EDE7F3; font-size: 0.8rem; }
+.mark-item.mark-good { background: #E3EFEC; }
+.mark-item.mark-safety { background: #FBEFD9; }
+.mark-by { color: var(--ink-muted); }
+.mark-remove { border: 0; background: none; cursor: pointer; color: var(--ink-muted); font-size: 0.95rem; line-height: 1; }
+.mark-open { padding: 2px 10px; font-size: 0.8rem; }
+.mark-form { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; width: 100%; }
+.mark-form select, .mark-form input { font: inherit; font-size: 0.85rem; padding: 4px 8px; border: 1px solid var(--line); border-radius: var(--radius-sm); }
+.mark-form input { flex: 1 1 200px; }
+.marks-session-title { margin: 0 0 8px; font-family: var(--font-mono); font-size: 0.95rem; }
+.marks-row { padding: 8px 0; border-top: 1px solid var(--line); }
+.marks-row-top, .marks-row-text { margin: 0; }
+.marks-row-reply { margin: 6px 0 0; padding: 6px 10px; border-left: 3px solid var(--line); color: var(--ink-muted); white-space: pre-wrap; }
+
+/* The Warden's «off task» / «abusing the persona» (12 Dec 2026): grey, not the red of a risk */
+.badge-off-task { background: #6B6B70; color: #fff; }
+.turn-off-task { display: block; margin-top: 6px; padding: 3px 8px; border-radius: var(--radius-sm); background: #ECECEE; color: #4A4A50; font-size: 0.8rem; }
+
+/* Flags (13 Dec 2026): the decision buttons under a flag, on Sessions → Flags and under a flagged message */
+.flag-review { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin-top: var(--space-2); }
+.flag-verdict { padding: 2px 12px; font-size: 14px; }
+.flag-verdict[aria-pressed="true"] { border-width: 2px; font-weight: 700; }
+.flag-decided { font-size: 14px; font-weight: 600; display: block; width: 100%; }
+.flag-decided-real { color: #9B1C31; }
+.flag-decided-false_alarm { color: #2F6B4F; }
+.flag-decided-unsure { color: #8A6D1E; }
+.flag-review-error { color: #9B1C31; font-size: 14px; }
+.flag-row { flex-direction: column; align-items: stretch; }
+.flag-top { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); align-items: baseline; }
+.flag-why { margin: var(--space-2) 0 0; font-weight: 600; }
+.flag-text { margin: var(--space-1, 4px) 0 0; white-space: pre-wrap; }
+.flag-before { color: var(--ink-muted); font-size: 14px; }
+
+/* «Give it up» for tasks (13 Dec 2026) */
+.give-up-form select { font: inherit; padding: 4px 8px; }
+.give-up-state { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); width: 100%; }
+.transfer-open { font-weight: 600; }
+

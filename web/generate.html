@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- The main fonts at once, before the styles ask for them (no flash of a stand-in font) -->
+  <link rel="preload" href="fonts/nunito-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/nunito-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/playfair-display-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <title>Play the client · CBT Persona Robot</title>
+  <link rel="icon" href="img/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/session.css">
+  <link rel="stylesheet" href="css/generate.css">
+  <script src="js/face.js" defer></script>
+  <script src="js/generate.js" defer></script>
+  <script src="js/columns.js" defer></script>
+  <link rel="stylesheet" href="css/report.css">
+  <script src="js/report.js" defer></script>
+</head>
+<body>
+
+  <!-- A GENERATE task: a team member plays the client from a card,
+       and the conversation with the model becomes a transcript.
+       The page looks like the session window, without the welcome.
+       A conversation with a persona (Stage 1, calibration) shows the persona's face and name,
+       as the participant would see them; REF and TRAINING have no persona and no face.
+       The page never shows the conversation ID, the model, the character or the name of the prompt. -->
+
+  <div class="session no-face">
+
+    <!-- The persona's face (the same drawing as on the session page, js/face.js; neutral here).
+         generate.js shows it only for a conversation with a persona. -->
+    <aside class="face-column" aria-hidden="true" hidden>
+      <div class="face">
+        <canvas class="face-canvas"></canvas>
+      </div>
+    </aside>
+
+    <main class="chat">
+
+      <header class="persona">
+        <div>
+          <h1 class="persona-title task-title">Play the client</h1>
+          <p class="persona-kind task-place"></p>
+        </div>
+        <div class="persona-actions">
+          <a class="quiet-button" href="home.html">Back to my page</a>
+          <!-- "End conversation" appears after the first reply: an empty conversation cannot be saved -->
+          <button class="quiet-button end" type="button" hidden>End conversation</button>
+        </div>
+      </header>
+
+      <div class="messages" aria-live="polite">
+        <p class="notice notice-team start-note" hidden>You play the client from the card. Write the first message when you are ready.</p>
+        <div class="typing bubble" aria-hidden="true" hidden>
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+
+      <!-- The bottom: one thing at a time -->
+      <footer class="bottom">
+        <div class="controls">
+          <div class="input-row" hidden>
+            <textarea class="input" rows="1" placeholder="Type your message…" aria-label="Your message"></textarea>
+            <button class="quiet-button send" type="button">Send</button>
+          </div>
+
+          <div class="end-confirm" hidden>
+            <p class="end-question">End this conversation? It will be saved, and the task will be marked as done.</p>
+            <button class="quiet-button end-yes" type="button">Yes, end</button>
+            <button class="quiet-button end-no" type="button">No, continue</button>
+          </div>
+
+          <div class="ended" aria-live="polite" hidden>
+            <p class="ended-title">Saved. This task is done.</p>
+            <p class="ended-text">
+              <a class="quiet-button next-task" href="generate.html" hidden>Next task</a>
+              <a class="quiet-button" href="home.html">My page</a>
+            </p>
+          </div>
+        </div>
+      </footer>
+
+    </main>
+
+    <!-- The client card of this task; generate.js puts its text here -->
+    <!-- The grip: drag it (or press the arrow keys on it) to make the card wider or narrower (js/columns.js) -->
+    <div class="grip" role="separator" aria-orientation="vertical" aria-label="Width of the card" tabindex="0"></div>
+
+    <aside class="card-column">
+      <!-- With a persona the top of the chat shows the persona; the task is named here instead -->
+      <p class="task-line" hidden></p>
+      <div class="card">
+        <p class="eyebrow">Client card</p>
+        <div class="card-text"></div>
+      </div>
+    </aside>
+
+  </div>
+
+</body>
+</html>

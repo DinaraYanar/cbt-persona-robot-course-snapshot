@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- The main fonts at once, before the styles ask for them (no flash of a stand-in font) -->
+  <link rel="preload" href="fonts/nunito-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/nunito-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/playfair-display-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <title>Data export · CBT Persona Robot</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="icon" href="img/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/team.css">
+  <script src="js/team-nav.js" defer></script>
+  <script src="js/info.js" defer></script>
+  <script src="js/export.js" defer></script>
+  <link rel="stylesheet" href="css/report.css">
+  <script src="js/report.js" defer></script>
+</head>
+<body class="team-page">
+
+  <!-- The study's data as files for the analysis (decision of 5 Dec 2026; server/export.py). The project
+       lead and the coordinator only: the files name the conditions. -->
+
+  <header class="site-top">
+    <nav class="top-links" aria-label="Team pages">
+      <a class="pill" href="home.html">My page</a>
+    </nav>
+
+    <a class="site-mark" href="home.html">
+      <img src="img/logo-mark.svg" alt="" width="64" height="64">
+      <span class="site-name">CBT Persona Robot</span>
+    </a>
+
+    <div class="top-right">
+      <button class="pill logout" type="button">Log out</button>
+    </div>
+  </header>
+
+  <main class="team-main">
+    <p class="team-problem" role="alert" hidden></p>
+
+    <h1 data-info="Download the study data. The server makes each file when you click. For the project lead and the coordinator only." class="home-hello">Data export</h1>
+    <p class="home-sub">The study's data as files, made fresh at each click. UTF-8, one header row, an empty cell for a missing answer, one key: <code>internal_id</code>. Only the study's participants (P…, M…; not P9xx tests, not the team's tasks); CTRS has every rated transcript.</p>
+
+    <section class="team-section">
+      <ul class="rows export-rows">
+        <li class="row"><a class="admit" href="/api/team/export/questionnaires.csv">questionnaires.csv</a>
+          <span class="row-detail">internal_id, questionnaire, item, value — CARE 1–10 (na = does not apply), TIPI 1–10, GENDER 1 feminine / 2 masculine, RoSAS 1–6, LIKED (open answer), LISTENING_TEST (yes / no). Raw, not reverse-scored.</span></li>
+        <li class="row"><a class="admit" href="/api/team/export/sessions.csv">sessions.csv</a>
+          <span class="row-detail">One row per session: times, how it ended, stopped_by_monitor, stopped_by_team, human_requested, monitor alerts, safety flag, refusals, messages, consent.</span></li>
+        <li class="row"><a class="admit" href="/api/team/export/in_session_ratings.csv">in_session_ratings.csv</a>
+          <span class="row-detail">internal_id, rating (emotion / belief), timepoint (first / after_alternative), value 0–100: from the slider in the session (since 5 Dec). A number typed without the slider is only in the transcript.</span></li>
+        <li class="row"><a class="admit" href="/api/team/export/monitor.jsonl">monitor.jsonl</a>
+          <span class="row-detail">One line per safety check: internal_id, turn, timestamp, speaker, decision, risk, category, evidence, moderation flags.</span></li>
+        <li class="row"><a class="admit" href="/api/team/export/flags.csv">flags.csv</a>
+          <span class="row-detail">One row per flag of a study session: internal_id, session, message, kind, stop, time, and the team's verdict (real, false alarm, unsure). Never the note or the message.</span></li>
+        <li class="row"><a class="admit" href="/api/team/export/ctrs.csv">ctrs.csv</a>
+          <span class="row-detail">One row per submitted rating: internal_id, stage, transcript code, rater (a pseudonym), role, items 1–11, total, timed out.</span></li>
+      </ul>
+      <p class="home-sub">WAI-S is plan A only (session 3); the pilot is plan B.</p>
+    </section>
+  </main>
+
+</body>
+</html>

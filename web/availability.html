@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- The main fonts at once, before the styles ask for them (no flash of a stand-in font) -->
+  <link rel="preload" href="fonts/nunito-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/nunito-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/playfair-display-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <title>Availability · Sessions · CBT Persona Robot</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="icon" href="img/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/team.css">
+  <link rel="stylesheet" href="css/schedule.css">
+  <script src="js/team-nav.js" defer></script>
+  <script src="js/info.js" defer></script>
+  <script src="js/availability.js" defer></script>
+  <script src="js/alerts.js" defer></script>
+  <script src="js/supervising.js" defer></script>
+  <link rel="stylesheet" href="css/report.css">
+  <script src="js/report.js" defer></script>
+</head>
+<body class="team-page">
+
+  <!-- The team's availability (Dinara's decisions of 11 Dec 2026, server/availability.py): each team member
+       marks the windows when they can supervise (a day, a stretch of time). Participants book their sessions
+       from these times on «My sessions»; the owner of the window supervises the session and gets a letter.
+       No participant codes here: the sessions in a window show their number (P001) and session only. -->
+
+  <header class="site-top">
+    <nav class="top-links" aria-label="Team pages">
+      <a class="pill" href="home.html">My page</a>
+      <a class="pill pill-current" href="team.html" aria-current="page">Sessions</a>
+    </nav>
+
+    <a class="site-mark" href="home.html">
+      <img src="img/logo-mark.svg" alt="" width="64" height="64">
+      <span class="site-name">CBT Persona Robot</span>
+    </a>
+
+    <div class="top-right">
+      <button class="pill logout" type="button">Log out</button>
+    </div>
+  </header>
+
+  <main class="team-main schedule-main">
+    <!-- alerts.js: the browser plays sound only after a click on the page -->
+    <p class="sound-hint" hidden>Alert sounds start after your first click on this page.</p>
+    <p class="team-problem" role="alert" hidden></p>
+
+    <!-- A sub-tab of Sessions: while it is open, your sessions stay supervised (js/supervising.js) -->
+    <h1 data-info="Six sub-tabs. Supervision: who waits and who is in a session now. Schedule: the booked times, as a list or as a calendar week. Availability: when the team can supervise; participants book from it. Requests: times participants asked for. Flags: every flag of the helpers and the team's decision on it. Ended: finished sessions. While any of them is open, your sessions count as supervised." class="home-hello">Sessions</h1>
+    <div class="subtabs" role="tablist" aria-label="Sessions">
+      <a class="pill subtab" href="team.html" role="tab" aria-selected="false">Supervision</a>
+      <a class="pill subtab schedule-subtab" href="schedule.html" role="tab" aria-selected="false">Schedule</a>
+      <a class="pill subtab pill-current" href="availability.html" role="tab" aria-selected="true" aria-current="page">Availability</a>
+      <a class="pill subtab" href="requests.html" role="tab" aria-selected="false">Requests</a>
+      <a class="pill subtab" href="flags.html" role="tab" aria-selected="false">Flags</a>
+      <a class="pill subtab" href="team.html#ended" role="tab" aria-selected="false">Ended</a>
+    </div>
+    <p class="home-sub">When you can supervise. Participants book their sessions from these times on their own page; a session can start every full hour of a window that leaves an hour, and the owner of the window supervises it and gets a letter.</p>
+
+    <section class="team-section">
+      <h2 data-info="Add a day and a stretch of time when you can supervise, e.g. 09:00–16:00 (Turkey time). Participants then see a start every full hour (09:00, 10:00 ... 15:00); you supervise at most one session an hour." class="team-heading">Add my free time</h2>
+      <form class="book-form window-form">
+        <label class="book-field">
+          <span>Date</span>
+          <input class="window-day" type="date" required>
+        </label>
+        <label class="book-field">
+          <span>From (Turkey)</span>
+          <input class="window-from" type="time" step="1800" required>
+        </label>
+        <label class="book-field">
+          <span>To (Turkey)</span>
+          <input class="window-to" type="time" step="1800" required>
+        </label>
+        <button class="admit book-submit" type="submit">Add</button>
+      </form>
+      <p class="book-error window-error" role="alert" hidden></p>
+    </section>
+
+    <section class="team-section">
+      <h2 data-info="Everyone&#x27;s free windows, by day, with the sessions participants have booked in them. Removing a window keeps the sessions already booked in it: you still supervise them, unless someone takes them on the Schedule." class="team-heading">Free times <span class="heading-count windows-count"></span></h2>
+      <div class="slot-filters">
+        <label><input class="only-mine" type="checkbox"> Only mine</label>
+        <label><input class="show-past" type="checkbox"> Show past windows</label>
+      </div>
+      <div class="window-days"></div>
+      <p class="rows-empty windows-empty" hidden>Nobody has marked a free time yet.</p>
+    </section>
+
+    <section class="team-section">
+      <details class="schedule-history">
+        <summary data-info="Who added or removed a free window, and when." class="team-heading">Latest changes</summary>
+        <ul class="history-rows"></ul>
+      </details>
+    </section>
+  </main>
+
+</body>
+</html>

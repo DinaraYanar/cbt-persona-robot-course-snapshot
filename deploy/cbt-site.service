@@ -1,0 +1,32 @@
+# The site as a service: started at boot, started again after a crash.
+# Only Caddy (on this server) reaches it: it listens on 127.0.0.1, never on the public address.
+#   sudo systemctl start|stop|restart|status cbt-site
+#   sudo journalctl -u cbt-site -f      (its log)
+[Unit]
+Description=CBT Persona Robot site
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=cbt
+Group=cbt
+WorkingDirectory=/home/cbt/cbt-persona-robot
+Environment=CBT_DATA_DIR=/home/cbt/cbt-data
+# The site is reached through HTTPS: the login cookies are sent only over HTTPS
+Environment=CBT_COOKIE_SECURE=1
+# The face of every reply comes from ROS 2 (cbt-ros.service); without ROS the site sets it after 2 s
+Environment=CBT_FACE=robot
+# --proxy-headers: the site sees the visitor's real address (from Caddy), not 127.0.0.1.
+# Needed for the wrong-password lock, and so the robot's door stays closed to visitors.
+ExecStart=/home/cbt/venvs/cbt/bin/python -m uvicorn server.main:app --host 127.0.0.1 --port 8000 --proxy-headers --forwarded-allow-ips 127.0.0.1
+Restart=on-failure
+RestartSec=3
+# Only what the site needs to write
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/home/cbt/cbt-data /home/cbt/cbt-persona-robot
+ProtectHome=read-only
+
+[Install]
+WantedBy=multi-user.target

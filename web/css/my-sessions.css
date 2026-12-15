@@ -1,0 +1,230 @@
+/* «My sessions» (my-sessions.html, 11 Dec 2026): the participant's own page.
+   On top of login.css (the same quiet page as the code): a column of the three sessions, the free
+   times as round buttons by day, one bright button for «Start session». */
+
+.plan-main {
+  align-items: stretch;
+}
+
+.plan {
+  width: 100%;
+  max-width: 40rem;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.plan[hidden] {
+  display: none;
+}
+
+.plan .login-text {
+  max-width: 32em;
+  text-align: center;
+}
+
+/* The bright button: book, start */
+.plan .admit {
+  padding: var(--space-2) var(--space-6);
+  border: 1px solid var(--teal);
+  border-radius: 999px;
+  background: var(--teal);
+  color: var(--sand);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.plan .admit:disabled {
+  opacity: 0.6;
+}
+
+.plan .quiet-button {
+  border-radius: 999px;
+  font-size: 16px;
+}
+
+.plan-start {
+  width: 100%;
+  padding: var(--space-4) var(--space-6);
+  border-radius: var(--radius-lg);
+  background: var(--surface-raised);
+  box-shadow: inset 6px 0 0 var(--teal);
+  text-align: center;
+}
+
+.plan-start[hidden] {
+  display: none;
+}
+
+.plan-start-text {
+  margin: 0 0 var(--space-2);
+  font-size: 18px;
+}
+
+/* The three sessions */
+.plan-sessions {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.plan-session {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+  padding: 14px var(--space-6);
+  border-radius: var(--radius-lg);
+  background: var(--surface-soft);
+}
+
+.plan-name {
+  font-weight: 600;
+  min-width: 6.5em;
+}
+
+.plan-about {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  color: var(--ink);
+}
+
+.plan-member,
+.plan-note {
+  color: var(--ink-muted);
+  font-size: 14px;
+}
+
+.plan-done .plan-about {
+  color: var(--ink-muted);
+}
+
+/* Choosing a time */
+.plan-choose {
+  width: 100%;
+  padding: var(--space-4) var(--space-6);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface-raised);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.plan-choose[hidden] {
+  display: none;
+}
+
+.plan-choose-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 22px;
+}
+
+.plan-day-name {
+  margin: 0 0 var(--space-2);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.plan-times {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.plan-time.is-chosen {
+  border-color: var(--teal);
+  color: var(--teal);
+  font-weight: 600;
+}
+
+.plan-confirm {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.plan-confirm[hidden] {
+  display: none;
+}
+
+.plan-confirm-text {
+  width: 100%;
+  margin: 0;
+}
+
+.plan-close {
+  align-self: flex-start;
+}
+
+.plan-message {
+  margin: 0;
+  color: var(--teal);
+}
+
+.plan-help {
+  font-size: 15px;
+  color: var(--ink-muted);
+}
+
+/* login.css centres the text of the page; the lists read from the left */
+.plan-sessions,
+.plan-choose {
+  text-align: left;
+}
+
+/* The buttons are drawn again at each choice: no «appear» animation (session.css), no flicker */
+.plan .quiet-button {
+  animation: none;
+}
+
+/* «None of these times suits me» (12 Dec 2026) */
+.plan-ask-open { margin-top: var(--space-4); }
+.plan-ask {
+  display: grid;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+  padding: var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface-raised);
+  max-width: 440px;
+}
+.plan-ask-title { margin: 0 0 var(--space-2); font-size: 1.15rem; }
+.plan-ask-field { display: grid; gap: 4px; }
+.plan-ask-field input, .plan-ask-field select { font: inherit; padding: 8px 10px; border: 1px solid var(--line); border-radius: var(--radius-sm); }
+.plan-ask-note { margin: 0; font-size: 0.85rem; color: var(--ink-muted); }
+.plan-ask-state { margin-top: var(--space-4); padding: var(--space-2) var(--space-4); border-left: 3px solid var(--turquoise); background: var(--surface-soft); border-radius: var(--radius-sm); }
+.plan-ask-state .login-text { margin: 0 0 var(--space-2); }
+.plan-ask-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2); }
+.plan-ask-item .login-text { margin: 0 0 4px; }
+.plan-calendar { display: inline-block; margin-top: var(--space-2); text-decoration: none; }
+.plan-calendar[hidden] { display: none; }
+.plan-mail { margin-top: var(--space-3); font-size: 0.9em; color: var(--ink-muted); }
+.plan-mail[hidden] { display: none; }
+
+/* The small clock for «None of these times suits me» (12 Dec 2026): the time in Turkey now, hours and minutes */
+.plan-clock { display: grid; gap: 6px; margin: 4px 0 8px; padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--surface-raised, #fff); }
+.plan-clock-now { margin: 0; font-family: var(--font-mono); font-size: 0.95rem; }
+.plan-clock-title { margin: 4px 0 0; font-size: 0.8rem; color: var(--ink-muted); }
+.plan-clock-grid { display: grid; gap: 4px; }
+.plan-clock-hours { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+.plan-clock-minutes { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.plan-clock-button { padding: 6px 0; border: 1px solid var(--line); border-radius: var(--radius-sm); background: none; color: var(--ink); font: inherit; font-family: var(--font-mono); font-size: 0.9rem; cursor: pointer; }
+.plan-clock-button:hover, .plan-clock-button:focus-visible { border-color: var(--ink-muted); }
+.plan-clock-button.chosen { background: var(--teal); border-color: var(--teal); color: var(--sand); }
+@media (max-width: 480px) { .plan-clock-hours { grid-template-columns: repeat(6, minmax(0, 1fr)); } }

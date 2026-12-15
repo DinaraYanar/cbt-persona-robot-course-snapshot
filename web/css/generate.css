@@ -1,0 +1,66 @@
+/* The page of a GENERATE task. It uses the session window styles (session.css) and changes:
+   1. two columns instead of three: the chat and the client card (no face)
+   2. links that look like quiet buttons
+   3. the client card keeps the line breaks of its text */
+
+/* 1. Two columns, with the grip between them (session.css, js/columns.js): the card's width can be changed */
+@media (min-width: 1181px) {
+  .session.no-face {
+    grid-template-columns: minmax(360px, 1fr) 12px var(--card-width, 420px);
+    grid-template-areas: "chat grip card";
+  }
+}
+
+/* The task line above the card stays; the card under it fits in the rest of the window */
+.task-line + .card {
+  max-height: calc(100vh - 2 * var(--space-6) - 40px);
+}
+
+/* A narrow window: the card on top, the chat under it */
+@media (max-width: 1180px) {
+  .session.no-face {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    grid-template-areas:
+      "card"
+      "chat";
+  }
+}
+
+/* With a persona the page uses the three columns of the session window (session.css):
+   the face, the chat, the card. Nothing to add here: generate.js only removes "no-face". */
+
+/* The task, named above the card when the top of the chat shows the persona */
+.task-line {
+  margin: var(--space-6) 0 0;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.task-line + .card {
+  margin-top: var(--space-2);
+}
+
+/* 2. A link that looks like a quiet button */
+a.quiet-button {
+  display: inline-block;
+  text-decoration: none;
+}
+
+.ended-text {
+  margin-top: var(--space-2);
+  display: flex;
+  gap: var(--space-4);
+}
+
+/* 3. The card's text comes from a text file: keep its lines */
+.card-text {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 15px;
+  line-height: 1.45;
+}

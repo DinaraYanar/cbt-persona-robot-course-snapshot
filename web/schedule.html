@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- The main fonts at once, before the styles ask for them (no flash of a stand-in font) -->
+  <link rel="preload" href="fonts/nunito-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/nunito-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/playfair-display-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <title>Schedule · Sessions · CBT Persona Robot</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="icon" href="img/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/team.css">
+  <link rel="stylesheet" href="css/schedule.css">
+  <script src="js/team-nav.js" defer></script>
+  <script src="js/ask.js" defer></script>
+  <script src="js/info.js" defer></script>
+  <script src="js/schedule.js" defer></script>
+  <script src="js/alerts.js" defer></script>
+  <script src="js/supervising.js" defer></script>
+  <link rel="stylesheet" href="css/report.css">
+  <script src="js/report.js" defer></script>
+</head>
+<body class="team-page">
+
+  <!-- The session schedule (decisions of 3 Dec 2026): the team books each participant's next session.
+       Each slot has its own supervisor (11 Dec: not always who booked it). A session opens only in its slot (the lock).
+       Participant codes only: never an internal ID or a condition. -->
+
+  <header class="site-top">
+    <nav class="top-links" aria-label="Team pages">
+      <a class="pill" href="home.html">My page</a>
+      <a class="pill pill-current" href="team.html" aria-current="page">Sessions</a>
+      <a class="pill" href="sandbox.html">Sandbox</a>
+      <a class="pill" href="notes.html">Transcript notes</a>
+    </nav>
+
+    <a class="site-mark" href="home.html">
+      <img src="img/logo-mark.svg" alt="" width="64" height="64">
+      <span class="site-name">CBT Persona Robot</span>
+    </a>
+
+    <div class="top-right">
+      <button class="pill logout" type="button">Log out</button>
+    </div>
+  </header>
+
+  <main class="team-main schedule-main">
+    <!-- alerts.js: the browser plays sound only after a click on the page -->
+    <p class="sound-hint" hidden>Alert sounds start after your first click on this page.</p>
+    <p class="team-problem" role="alert" hidden></p>
+
+    <!-- A sub-tab of Sessions since 11 Dec 2026: while it is open, your sessions stay supervised
+         (js/supervising.js), and the alerts sound here too (js/alerts.js) -->
+    <h1 data-info="Six sub-tabs. Supervision: who waits and who is in a session now. Schedule: the booked times, as a list or as a calendar week. Availability: when the team can supervise; participants book from it. Requests: times participants asked for. Flags: every flag of the helpers and the team's decision on it. Ended: finished sessions. While any of them is open, your sessions count as supervised." class="home-hello">Sessions</h1>
+    <div class="subtabs" role="tablist" aria-label="Sessions">
+      <a class="pill subtab" href="team.html" role="tab" aria-selected="false">Supervision</a>
+      <a class="pill subtab schedule-subtab pill-current" href="schedule.html" role="tab" aria-selected="true" aria-current="page">Schedule</a>
+      <a class="pill subtab" href="availability.html" role="tab" aria-selected="false">Availability</a>
+      <a class="pill subtab" href="requests.html" role="tab" aria-selected="false">Requests</a>
+      <a class="pill subtab" href="flags.html" role="tab" aria-selected="false">Flags</a>
+      <a class="pill subtab" href="team.html#ended" role="tab" aria-selected="false">Ended</a>
+    </div>
+    <!-- Schedule and Calendar are one sub-tab with two views (Dinara, 13 Dec 2026: «как в notion»); the last view is
+         remembered in this browser (js/team-nav.js) -->
+    <div class="view-switch" role="group" aria-label="View">
+      <a class="pill view-pill pill-current" href="schedule.html" data-view="list" aria-current="page">List</a>
+      <a class="pill view-pill" href="calendar.html" data-view="calendar">Calendar</a>
+    </div>
+    <p class="home-sub schedule-rule"></p>
+
+    <!-- Book the next session of a participant -->
+    <section class="team-section">
+      <h2 data-info="Give a participant&#x27;s next session a time. «At a time» opens 10 minutes before the start and closes 30 minutes after it. Supervisor: who watches the session and gets the letter; «Not decided yet» lets someone volunteer." class="team-heading">Book a session</h2>
+      <form class="book-form">
+        <label class="book-field">
+          <span>Participant</span>
+          <select class="book-who" required></select>
+        </label>
+        <label class="book-field">
+          <span>When</span>
+          <select class="book-kind">
+            <option value="time">At a time</option>
+            <option value="day">Any time on a day (tentative)</option>
+            <option value="open">Any time, until cancelled</option>
+          </select>
+        </label>
+        <label class="book-field book-day-field">
+          <span>Date</span>
+          <input class="book-day" type="date" required>
+        </label>
+        <label class="book-field book-time-field">
+          <span>Time (Turkey)</span>
+          <input class="book-time" type="time" step="300" required>
+        </label>
+        <!-- Who supervises this session (11 Dec 2026: booking and supervising are two things).
+             «Not decided yet»: someone takes it later with «Volunteer to supervise» in the list below. -->
+        <label class="book-field">
+          <span>Supervisor</span>
+          <select class="book-supervisor"></select>
+        </label>
+        <label class="book-field book-note-field">
+          <span>Note (optional)</span>
+          <input class="book-note" type="text" maxlength="300" placeholder="For example: in the lab, room 2">
+        </label>
+        <button class="admit book-submit" type="submit">Book</button>
+      </form>
+      <p class="book-error" role="alert" hidden></p>
+      <p class="rows-empty book-nobody" hidden>Every participant's next session is booked.</p>
+    </section>
+
+    <!-- The booked slots, by day -->
+    <section class="team-section">
+      <h2 data-info="Every booked time, by day. «Volunteer to supervise», «Take this slot» and «Give it up» change who supervises; «Move» changes the time (the supervisor stays); «Cancel slot» removes it." class="team-heading">Booked <span class="heading-count slots-count"></span></h2>
+      <div class="slot-filters">
+        <label><input class="only-mine" type="checkbox"> Only my slots</label>
+        <label><input class="show-past" type="checkbox"> Show past slots</label>
+      </div>
+      <div class="slot-days"></div>
+      <p class="rows-empty slots-empty" hidden>No slot is booked.</p>
+    </section>
+
+    <!-- Test participants (P900-P999): no schedule needed, sessions on the same day, start again -->
+    <!-- Every change: who, when, what -->
+    <section class="team-section">
+      <details class="schedule-history">
+        <summary data-info="Who booked, moved or cancelled a slot, or changed its supervisor, and when." class="team-heading">Latest changes</summary>
+        <ul class="history-rows"></ul>
+      </details>
+    </section>
+  </main>
+
+</body>
+</html>

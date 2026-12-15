@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- The main fonts at once, before the styles ask for them (no flash of a stand-in font) -->
+  <link rel="preload" href="fonts/nunito-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/nunito-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/playfair-display-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <title>Support · CBT Persona Robot</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="icon" href="img/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/team.css">
+  <link rel="stylesheet" href="css/schedule.css">
+  <script src="js/team-nav.js" defer></script>
+  <script src="js/info.js" defer></script>
+  <script src="js/support-team.js" defer></script>
+  <link rel="stylesheet" href="css/report.css">
+  <script src="js/report.js" defer></script>
+</head>
+<body class="team-page">
+
+  <!-- Everyone in the study in one place (decision of 3 Dec 2026): the pilot participants, the decisions
+       about people, the withdrawn, the test participants. What happens now is on the Sessions tab,
+       the slots on the Schedule tab. -->
+
+  <header class="site-top">
+    <nav class="top-links" aria-label="Team pages">
+      <a class="pill" href="home.html">My page</a>
+    </nav>
+
+    <a class="site-mark" href="home.html">
+      <img src="img/logo-mark.svg" alt="" width="64" height="64">
+      <span class="site-name">CBT Persona Robot</span>
+    </a>
+
+    <div class="top-right">
+      <button class="pill logout" type="button">Log out</button>
+    </div>
+  </header>
+
+  <main class="team-main">
+    <p class="team-problem" role="alert" hidden></p>
+
+    <!-- «Technical help» (Dinara, 12 Dec 2026; server/support.py): what participants write from the floating
+         button on their pages. For now only the project lead answers. -->
+    <h1 data-info="Everything that waits for you, in one place. Inbox: all of it, newest first. Tasks: tasks someone asks you to take, and the answers to your own requests. Supervise: sessions without a supervisor and times participants asked for. Problems: what went wrong in the system. Support: the participants' technical help (the lead)." class="home-hello">Messages</h1>
+    <div class="subtabs" role="tablist" aria-label="Messages">
+      <a class="pill subtab" href="messages.html" role="tab" aria-selected="false">Inbox <span class="heading-count inbox-tab-count"></span></a>
+      <a class="pill subtab" href="messages-tasks.html" role="tab" aria-selected="false">Tasks</a>
+      <a class="pill subtab" href="messages-supervise.html" role="tab" data-needs="supervise" aria-selected="false">Supervise</a>
+      <a class="pill subtab" href="problems.html" role="tab" data-needs="supervise" aria-selected="false">Problems</a>
+      <a class="pill subtab pill-current" href="support.html" role="tab" data-needs="admin" aria-selected="true" aria-current="page">Support</a>
+    </div>
+    <p class="home-sub">Messages to «Technical help» from the participant's pages: problems with the site, not moral support (in a session that is «Talk to a human»). Your answer appears in their chat window; if they left an e-mail, it goes there too, once.</p>
+
+    <section class="team-section">
+      <h2 data-info="Waiting ones first. A participant who was logged in shows their code; someone who was not is «not logged in». Answer in the box under a conversation; «Close» when it is done (a new message from them opens a new one)." class="team-heading">Conversations <span class="heading-count support-count"></span></h2>
+      <p class="rows-empty support-empty" hidden>No messages yet.</p>
+      <div class="support-threads"></div>
+    </section>
+  </main>
+
+</body>
+</html>

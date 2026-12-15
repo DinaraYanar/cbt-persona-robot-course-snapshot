@@ -1,0 +1,7 @@
+# The prompt files are read on Linux and sent to the model as they are.
+# Keep one kind of line ending (LF) in them on every computer,
+# so a frozen prompt is the same text everywhere.
+prompts/** text eol=lf
+
+# Shell scripts run in WSL or on the server: LF only, or bash stops at the first line (13 Dec 2026)
+*.sh text eol=lf

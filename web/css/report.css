@@ -1,0 +1,211 @@
+/* «Report a problem» (js/report.js): a quiet link-like button, and a small window. Every page loads it. */
+
+.report-button {
+  padding: 4px var(--space-2);
+  border: 0;
+  background: none;
+  color: var(--ink-muted);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.report-button:hover,
+.report-button:focus-visible {
+  color: var(--ink);
+  text-decoration-color: var(--ink-muted);
+}
+
+/* Floating on every page (5 Dec 2026): the bottom right corner, always in view */
+.report-button.report-fixed {
+  position: fixed;
+  right: var(--space-4);
+  bottom: var(--space-4);
+  z-index: 50;
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface-raised);
+  color: var(--ink);
+  text-decoration: none;
+  box-shadow: 0 2px 10px rgba(43, 43, 46, 0.15);
+}
+
+.report-button.report-fixed::before {
+  content: "⚑ ";
+  color: var(--berry);
+}
+
+.report-button.report-fixed:hover,
+.report-button.report-fixed:focus-visible {
+  border-color: var(--ink-muted);
+}
+
+/* A phone: «Report a problem» and «Technical help» at the end of the page, never over the input field or the
+   conversation (12 Dec 2026: on an iPhone they covered the field; this rule used to keep them floating). */
+@media (max-width: 640px) {
+  body .report-button.report-fixed,
+  body .support-button.support-fixed {
+    position: static;
+    display: inline-block;
+    margin: 12px 0 16px 16px;
+    padding: 6px 12px;
+    font-size: 13px;
+  }
+}
+
+/* On the session page: a short line under the input field */
+.report-line {
+  margin: var(--space-2) 0 0;
+  text-align: right;
+}
+
+.report-dialog {
+  width: min(460px, calc(100vw - 32px));
+  box-sizing: border-box;
+  padding: var(--space-6);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface-raised);
+  color: var(--ink);
+}
+
+.report-dialog::backdrop {
+  background: rgba(43, 43, 46, 0.35);
+}
+
+.report-title {
+  margin: 0 0 var(--space-2);
+  font-family: var(--font-display);
+  font-size: 22px;
+}
+
+.report-help {
+  margin: 0 0 var(--space-4);
+  color: var(--ink-muted);
+  font-size: 14px;
+}
+
+.report-text {
+  width: 100%;
+  box-sizing: border-box;
+  padding: var(--space-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface-raised);
+  color: var(--ink);
+  font: inherit;
+  resize: vertical;
+}
+
+.report-line-state {
+  min-height: 1.4em;
+  margin: var(--space-2) 0;
+  font-size: 14px;
+}
+
+.report-buttons {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.report-send,
+.report-cancel {
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--teal);
+  border-radius: var(--radius-md);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.report-send {
+  background: var(--teal);
+  color: var(--sand);
+}
+
+.report-send:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.report-cancel {
+  border-color: var(--line);
+  background: var(--surface-raised);
+  color: var(--ink);
+}
+
+/* A phone: «Report a problem» at the end of the page, not over the text (4 Dec 2026) */
+@media (max-width: 640px) {
+  .report-fixed {
+    position: static;
+    display: inline-block;
+    margin: 12px 16px 16px;
+  }
+}
+
+/* «Technical help» (js/support.js, 12 Dec 2026): above «Report a problem», with its own small chat */
+.support-button.support-fixed {
+  position: fixed;
+  right: var(--space-4);
+  bottom: calc(var(--space-4) + 48px);
+  z-index: 50;
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface-raised);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  cursor: pointer;
+  box-shadow: 0 2px 10px rgba(43, 43, 46, 0.15);
+}
+.support-button.support-fixed::before { content: "? "; color: var(--berry); font-weight: 700; }
+.support-button.support-fixed:hover, .support-button.support-fixed:focus-visible { border-color: var(--ink-muted); }
+.support-dot { display: inline-block; width: 8px; height: 8px; margin-left: 6px; border-radius: 50%; background: var(--berry); }
+.support-dot[hidden] { display: none; }
+
+.support-panel {
+  position: fixed;
+  right: var(--space-4);
+  bottom: calc(var(--space-4) + 96px);
+  z-index: 60;
+  width: min(360px, calc(100vw - 32px));
+  max-height: min(520px, calc(100vh - 140px));
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface-raised);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  box-shadow: 0 8px 30px rgba(43, 43, 46, 0.2);
+}
+.support-panel[hidden] { display: none; }
+.support-head { display: flex; align-items: center; justify-content: space-between; }
+.support-title { margin: 0; font-size: 1.05rem; }
+.support-close { border: 0; background: none; font-size: 1.4rem; line-height: 1; cursor: pointer; color: var(--ink-muted); }
+.support-intro { margin: 0; font-size: 0.85rem; color: var(--ink-muted); }
+.support-messages { list-style: none; margin: 0; padding: 0; overflow-y: auto; display: grid; gap: 6px; min-height: 0; }
+.support-message { display: grid; gap: 2px; padding: 6px 10px; border-radius: var(--radius-md); font-size: 0.9rem; }
+.support-person { background: var(--surface-soft); justify-self: end; max-width: 85%; }
+.support-team { background: #E3EFEC; justify-self: start; max-width: 85%; }
+.support-who { font-size: 0.72rem; color: var(--ink-muted); }
+.support-body { white-space: pre-wrap; }
+.support-form { display: grid; gap: 6px; }
+.support-text, .support-email { font: inherit; font-size: 0.9rem; padding: 6px 8px; border: 1px solid var(--line); border-radius: var(--radius-sm); }
+.support-email-label { display: grid; gap: 4px; font-size: 0.75rem; color: var(--ink-muted); }
+.support-email-label[hidden] { display: none; }
+.support-line { margin: 0; min-height: 1em; font-size: 0.8rem; color: var(--ink-muted); }
+.support-send { justify-self: end; padding: 6px 16px; border: 0; border-radius: 999px; background: var(--teal); color: var(--sand); font: inherit; cursor: pointer; }
+
+/* A phone: like «Report a problem», at the end of the page; the chat over the whole width */
+@media (max-width: 640px) {
+  .support-button.support-fixed { position: static; display: inline-block; margin: 12px 0 16px 16px; }
+  .support-panel { right: 8px; left: 8px; bottom: 8px; width: auto; }
+}
